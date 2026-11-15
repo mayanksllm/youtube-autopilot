@@ -1729,6 +1729,35 @@
         "Cinematic 3D hyper-realism, octane 3D render style, futuristic cyan holographic stress-line CAD telemetry projected onto ancient stone pillar demonstrating anti-seismic balance joint, high-tech archaeological inspection, vertical 9:16, 8k, dynamic lighting",
         "Cinematic 3D hyper-realism, octane 3D render style, extreme vertical panoramic vista of Lepakshi temple silhouette under starry cosmic night sky with deep purple nebula and glowing golden aura tracing the temple gopuram, vertical 9:16, 8k, dynamic lighting"
       ]
+    },
+    {
+      "timestamp": "2026-11-15 10:01:14",
+      "video_id": "6my4V5CJVCo",
+      "topic": "The Phantom Mole That Paralyzed the CIA",
+      "title": "The CIA Traitor Who Never Existed 🕵️‍♂️💥 #Shorts",
+      "category": "unexplained_history_enigmas",
+      "hook_format": "classified_declassified_reveal",
+      "visual_style": "national_geographic_macro",
+      "camera_move": "parallax_subtle_pan_right",
+      "caption_style": "golden_amber_spotlight",
+      "voice": "hi_madhur_dynamic",
+      "music_mood": "dark_sub_bass_pulse",
+      "thumbnail_layout": "split_bottom_contrast",
+      "thumbnail_font": "cinematic_serif",
+      "thumbnail_badge": "caution_hazard_tape",
+      "image_prompts": [
+        "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16, extreme macro close-up of vintage classified paper document texture with red stamp in warm golden sunlight.",
+        "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16, intricate spider web glistening with dew drops during golden hour sunset.",
+        "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16, extreme close-up of soil particles breaking as small creature burrows underground.",
+        "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16, macro telephoto view of chameleon eye rotating suspiciously in dense foliage.",
+        "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16, macro shot of red ants conflicting on a dry leaf under intense natural sunlight.",
+        "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16, close-up shot of decaying autumn leaf veins crumbling on moist forest soil.",
+        "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16, macro low-angle view of dry cracked dirt earth under harsh golden hour sun.",
+        "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16, golden dust particles floating gracefully in a warm sunlight beam through dark woods.",
+        "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16, macro detail of empty delicate bird nest swaying gently on mossy tree branch.",
+        "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16, praying mantis standing victorious in tall golden grass macro.",
+        "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16, macro view of long predator shadow casting across golden grass stems."
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -1802,7 +1831,8 @@
       "ancient_indian_monolith",
       "cinematic_35mm_portra",
       "ancient_indian_monolith",
-      "cosmic_james_webb_deep_space"
+      "cosmic_james_webb_deep_space",
+      "national_geographic_macro"
     ],
     "hook_format": [
       "shocking_metric",
@@ -1873,7 +1903,8 @@
       "shocking_metric",
       "negative_constraint",
       "impossible_claim_in_media_res",
-      "direct_provocative_question"
+      "direct_provocative_question",
+      "classified_declassified_reveal"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -1944,7 +1975,8 @@
       "parallax_subtle_pan_right",
       "ken_burns_slow_dolly_in",
       "smooth_vertical_pedestal",
-      "dramatic_pull_out_reveal"
+      "dramatic_pull_out_reveal",
+      "parallax_subtle_pan_right"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2015,6 +2047,7 @@
       "pure_white_heavy_stroke",
       "electric_yellow_active_badge",
       "neon_cyan_glow",
+      "golden_amber_spotlight",
       "golden_amber_spotlight"
     ],
     "music_mood": [
@@ -2086,7 +2119,8 @@
       "mysterious_cyber_synth",
       "epic_orchestral_crescendo",
       "ancient_tribal_reverberation",
-      "suspense_ticking_clock"
+      "suspense_ticking_clock",
+      "dark_sub_bass_pulse"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -2156,6 +2190,7 @@
       "hi_swara_expressive",
       "hi_madhur_dynamic",
       "hi_swara_expressive",
+      "hi_madhur_dynamic",
       "hi_madhur_dynamic",
       "hi_madhur_dynamic"
     ],
@@ -2228,7 +2263,8 @@
       "high_stakes_heists_scandals",
       "how_it_actually_works",
       "dark_psychology_behavior",
-      "bizarre_biology_anomalies"
+      "bizarre_biology_anomalies",
+      "unexplained_history_enigmas"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -2299,7 +2335,8 @@
       "split_bottom_contrast",
       "centered_punch",
       "lower_third_bar",
-      "top_header_banner"
+      "top_header_banner",
+      "split_bottom_contrast"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -2370,6 +2407,7 @@
       "modern_neo_grotesque",
       "impact_bebas",
       "modern_neo_grotesque",
+      "cinematic_serif",
       "cinematic_serif"
     ],
     "thumbnail_badge": [
@@ -2441,11 +2479,12 @@
       "caution_hazard_tape",
       "clean_minimalist",
       "neon_pill_badge",
-      "glowing_brackets"
+      "glowing_brackets",
+      "caution_hazard_tape"
     ]
   },
   "quota_tracking": {
-    "date": "2026-11-14",
-    "used_units": 3302
+    "date": "2026-11-15",
+    "used_units": 1651
   }
 }
