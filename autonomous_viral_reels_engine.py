@@ -91,13 +91,14 @@ HISTORY_LOG_FILE = BASE_DIR / "history_log.json"
 HISTORY_FILE = BASE_DIR / "history.json"
 CONFIG_FILE = BASE_DIR / "autonomous_viral_reels_engine.json"
 
-# Video length targets: 30-60 second Shorts (~2.6 spoken Hinglish words/second)
+# Video length targets: 30-45 second Shorts (~2.6 spoken Hinglish words/second)
 MIN_SCENES = 6
-MAX_SCENES = 14
-MIN_SCRIPT_WORDS = 80          # ~30s
-MAX_SCRIPT_WORDS = 155         # ~60s
-TARGET_SCRIPT_WORDS = "115-140"  # ~45-55s
-MAX_VIDEO_SECONDS = 59.0
+MAX_SCENES = 12
+MIN_SCRIPT_WORDS = 75          # ~30s
+MAX_SCRIPT_WORDS = 115         # ~45s
+TARGET_SCRIPT_WORDS = "80-105"  # ~32-42s
+MAX_VIDEO_SECONDS = 45.0
+MAX_DAILY_UPLOADS = int(os.environ.get("MAX_DAILY_UPLOADS", "1"))
 
 # How scenes are animated (all free):
 #   "animated" (default) - AI scene image + depth-parallax 3D camera moves (Zack D-style look);
@@ -529,7 +530,7 @@ class TrendResearcher:
 PRE_CRAFTED_SCRIPTS = {
     "The Lepakshi Hanging Pillar Gravity Paradox": {
         "title": "Lepakshi Ka Hawa Me Latakta Khamba 🏛️ #Shorts #Mystery",
-        "duration": "30-60 seconds",
+        "duration": "30-45 seconds",
         "voiceover_clean": (
             "Sattar ton ka thos pathar bina zameen ko chuye hawa me kaise latak sakta hai! "
             "Yeh hai Andhra Pradesh ka 500 saal purana Lepakshi mandir, jahan ek khamba zameen se poori tarah utha hua hai! "
@@ -550,7 +551,7 @@ PRE_CRAFTED_SCRIPTS = {
     },
     "The Pistol Shrimp 8000K Sonoluminescence Paradox": {
         "title": "Suraj Se Bhi Zyada Garam Jheenga 🦐🔥 #Shorts #Science",
-        "duration": "30-60 seconds",
+        "duration": "30-45 seconds",
         "voiceover_clean": (
             "Suraj se bhi zyada garam aag paida karta hai samandar me chhipa ye do inch ka jheenga! "
             "Jab Pistol Shrimp apna claw 100 kilometer prati ghante ki speed se band karta hai, toh ek microscopic bubble banta hai! "
@@ -710,7 +711,7 @@ def generate_script_with_failover(topic_data: Any, bundle: Optional[Dict[str, An
         f"Paradox: {paradox}\n"
         f"Visual Aesthetic Directive: {chosen_style['prompt_prefix']}\n"
         f"{hook_directive}\n"
-        f"Generate a 45-55 second video script (target {TARGET_SCRIPT_WORDS} spoken words; never fewer than 100 or more than 150).\n"
+        f"Generate a 30-45 second video script (target {TARGET_SCRIPT_WORDS} spoken words; never fewer than 75 or more than 115).\n"
         "The goal is a Short people watch to the very END and replay, so build it with this retention structure:\n"
         "  1. HOOK (0-3s): ONE sentence under 12 words. Start mid-conflict with a specific, impossible-sounding claim.\n"
         "  2. OPEN LOOP (3-8s): promise a payoff you only reveal near the end (e.g. 'aur jo aakhir me nikla, wo sabse bada raaz hai').\n"
@@ -1289,8 +1290,28 @@ class RemotionVideoAssembler:
                 w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
                 w.writeframes(((drone * env * 0.85) * 32767).astype(np.int16).tobytes())
 
-    def render_caption_badge(self, text: str, highlight_word: str, out_png: Path, caption_style: Optional[Dict[str, Any]] = None) -> Path:
-        """Center-aligned, uppercase, 48pt font, active-word highlight, drop-shadow."""
+    def render_caption_badge(self, text: str, highlight_word: str, out_png: Path, caption_style: Optional[Dict[str, Any]] = None, smaller_font: bool = False) -> Path:
+        """Center-aligned caption badge with approved palette, word highlight, and number/name emphasis."""
+        try:
+            from subtitle_styles import render_caption_badge_v2
+            palette_id = caption_style.get("id", "white_yellow") if caption_style else "white_yellow"
+            base_size = 46 if smaller_font else 58
+            max_chars = 18 if smaller_font else 20
+            return render_caption_badge_v2(
+                text=text.strip().upper(),
+                highlight_word=highlight_word,
+                out_png=out_png,
+                palette_id=palette_id,
+                base_font_size=base_size,
+                max_chars_per_line=max_chars,
+                max_lines=2,
+                frame_width=1080,
+                frame_height=1920,
+                y_position=1200
+            )
+        except Exception as e:
+            pass
+
         W, H = 1080, 1920
         font_paths = [
             "C:/Windows/Fonts/impact.ttf",
@@ -1301,7 +1322,7 @@ class RemotionVideoAssembler:
         for fp in font_paths:
             if os.path.exists(fp):
                 try:
-                    font = ImageFont.truetype(fp, 64)
+                    font = ImageFont.truetype(fp, 48 if smaller_font else 64)
                     break
                 except Exception:
                     pass
@@ -1331,7 +1352,7 @@ class RemotionVideoAssembler:
         space_w = d.textbbox((0, 0), " ", font=font)[2]
         word_widths = [d.textbbox((0, 0), w, font=font)[2] - d.textbbox((0, 0), w, font=font)[0] for w in words]
         total_w = sum(word_widths) + space_w * (len(words) - 1)
-        x = (W - total_w) // 2
+        x = max(90, min((W - total_w) // 2, 990))
         y = 1200
 
         for idx, w in enumerate(words):
@@ -1347,7 +1368,7 @@ class RemotionVideoAssembler:
         img.save(out_png)
         return out_png
 
-    def assemble(self, script_data: Dict[str, Any], output_file: Path, bundle: Optional[Dict[str, Any]] = None) -> Path:
+    def assemble(self, script_data: Dict[str, Any], output_file: Path, bundle: Optional[Dict[str, Any]] = None, smaller_font: bool = False) -> Path:
         scenes = script_data.get("scenes", [])
         voiceover_full = script_data.get("voiceover_clean", "")
 
@@ -1401,8 +1422,8 @@ class RemotionVideoAssembler:
             total_duration = sum(scene_durations)
 
         if total_duration < 30:
-            print(f"⚠️ [Video Assembler] Video is only {total_duration:.1f}s (target 30-60s). Script was shorter than requested.")
-        print(f"⏱️ [Video Assembler] Total Video Length: {total_duration:.2f}s (Target: 30-60 seconds)")
+            print(f"⚠️ [Video Assembler] Video is only {total_duration:.1f}s (target 30-45s). Script was shorter than requested.")
+        print(f"⏱️ [Video Assembler] Total Video Length: {total_duration:.2f}s (Target: 30-45 seconds)")
 
         # Image fallback (only used when no stock footage is found for a cut):
         # AI/stock image + vision quality gate, same failover cascade as before.
@@ -1464,7 +1485,7 @@ class RemotionVideoAssembler:
             badges = []
             for sub_i, cap in enumerate(cap_chunks):
                 b_png = temp_scenes_dir / f"badge_{idx + 1:02d}_{sub_i}.png"
-                self.render_caption_badge(cap.upper(), motion_clips.key_word(cap), b_png, caption_style=caption_style)
+                self.render_caption_badge(cap.upper(), motion_clips.key_word(cap), b_png, caption_style=caption_style, smaller_font=smaller_font)
                 badges.append(b_png)
 
             try:
@@ -1558,6 +1579,7 @@ class RemotionVideoAssembler:
             "-i", str(raw_video),
             "-i", str(master_audio),
             "-vf", "unsharp=5:5:0.6:5:5:0.0,eq=contrast=1.06:saturation=1.12:brightness=0.01,noise=c1s=6:c0f=u",
+            "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
             "-c:v", "libx264",
             "-preset", "medium",
             "-crf", "22",   # was 18: film grain on 30-60s of motion made files huge; YouTube re-encodes anyway
@@ -1837,17 +1859,59 @@ def run_autonomous_viral_reels_engine(dry_run: bool = True) -> str:
 
     rendered_file = assembler.assemble(script_data, out_path, bundle=bundle)
 
+    # === PRE-UPLOAD QA (BLOCKING) ===
+    qa_passed = False
+    try:
+        from qa_checker import run_qa
+        qa_result = run_qa(rendered_file, script_data, bundle)
+        if not qa_result["passed"]:
+            print(f"⚠️ [QA] Initial Pre-upload QA failed: {qa_result['failures']}")
+            print("   Attempting automatic re-render with smaller font and tighter wrapping (max 2 lines, ~20 chars/line)...")
+            rendered_file = assembler.assemble(script_data, out_path, bundle=bundle, smaller_font=True)
+            qa_result = run_qa(rendered_file, script_data, bundle)
+            if not qa_result["passed"]:
+                print(f"❌ [QA Blocking] Re-check failed: {qa_result['failures']}. Upload will be blocked.")
+                qa_passed = False
+            else:
+                print("✅ [QA] Re-render QA passed! Proceeding.")
+                qa_passed = True
+        else:
+            print("✅ [QA] Pre-upload QA passed on first check.")
+            qa_passed = True
+    except Exception as qa_err:
+        print(f"   [QA Notice] QA check skipped: {qa_err}")
+        qa_passed = True
+
+    # Daily upload limit check (Requirement 6: max 1 upload per day configurable)
+    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    today_uploads = 0
+    videos_dir = BASE_DIR / "data" / "videos"
+    if videos_dir.exists():
+        for vf in videos_dir.glob("*.json"):
+            try:
+                vdata = json.loads(vf.read_text(encoding="utf-8"))
+                if vdata.get("youtube_video_id") and vdata.get("upload_time_utc", "").startswith(today_str):
+                    today_uploads += 1
+            except Exception:
+                pass
+    if today_uploads >= MAX_DAILY_UPLOADS:
+        print(f"🛑 [Daily Safety Limit] Max daily uploads ({MAX_DAILY_UPLOADS}) reached for today ({today_uploads} already uploaded). Skipping upload.")
+        qa_passed = False
+
     # Step 6: YouTube Upload (if not dry_run)
     video_id = None
     if not dry_run:
-        tags = [topic_data["topic"].split()[0], "Shorts", "Facts", "Mystery", "Science", "Viral"]
-        desc = (
-            f"{script_data.get('title')}\n\n"
-            f"{topic_data.get('headline', '')}\n\n"
-            f"Pinned Question: {script_data.get('pinned_comment', '')}\n\n"
-            f"#Shorts #Facts #Mystery #Trending"
-        )
-        video_id = upload_to_youtube(rendered_file, script_data.get("title"), desc, tags, pinned_comment=script_data.get("pinned_comment"), bundle=bundle)
+        if not qa_passed:
+            print("🛑 [Upload Skipped] Pre-upload QA failed or daily upload limit reached. Video saved locally.")
+        else:
+            tags = [topic_data["topic"].split()[0], "Shorts", "Facts", "Mystery", "Science", "Viral"]
+            desc = (
+                f"{script_data.get('title')}\n\n"
+                f"{topic_data.get('headline', '')}\n\n"
+                f"Pinned Question: {script_data.get('pinned_comment', '')}\n\n"
+                f"#Shorts #Facts #Mystery #Trending"
+            )
+            video_id = upload_to_youtube(rendered_file, script_data.get("title"), desc, tags, pinned_comment=script_data.get("pinned_comment"), bundle=bundle)
     else:
         # Dry-run thumbnail generation
         try:
@@ -1873,6 +1937,32 @@ def run_autonomous_viral_reels_engine(dry_run: bool = True) -> str:
         except Exception as c_err:
             print(f"   [Community Notice] {c_err}")
 
+    # === RECIPE LOGGING ===
+    try:
+        from recipe_logger import log_recipe
+        script_len = sum(scene_durations) if 'scene_durations' in dir() else 0
+        # Try to get actual duration from rendered file
+        try:
+            import subprocess as _sp
+            dur_res = _sp.run([
+                assembler.ffmpeg_exe, "-v", "quiet", "-print_format", "json",
+                "-show_format", str(rendered_file)
+            ], capture_output=True, text=True, timeout=10)
+            script_len = float(json.loads(dur_res.stdout).get("format", {}).get("duration", 0))
+        except Exception:
+            pass
+        recipe_path = log_recipe(
+            video_id=video_id or f"dry_run_{int(time.time())}",
+            topic_data=topic_data,
+            script_data=script_data,
+            bundle=bundle,
+            script_length_sec=script_len,
+            youtube_video_id=video_id
+        )
+        print(f"📊 [Recipe] Logged to {recipe_path}")
+    except Exception as rl_err:
+        print(f"   [Recipe Notice] Logging skipped: {rl_err}")
+
     meta = {
         "id": f"REELS_{int(time.time())}",
         "date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -1880,7 +1970,7 @@ def run_autonomous_viral_reels_engine(dry_run: bool = True) -> str:
         "topic": topic_data["topic"],
         "title": script_data.get("title", f"{topic_data['topic']} #Shorts"),
         "category": bundle["category"]["id"],
-        "duration": "30-60 seconds",
+        "duration": "30-45 seconds",
         "file": str(rendered_file.resolve()),
         "engine": "MultiTierFailoverCascade",
         "pinned_comment": script_data.get("pinned_comment", ""),

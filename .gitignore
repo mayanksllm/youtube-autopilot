@@ -52,6 +52,10 @@ wheels/
 !autopilot_state.json
 !daily_report.json
 !variety_store.json
+!data/
+!data/**
+!reports/
+!reports/**
 batch_log.json
 variety_store.sqlite
 

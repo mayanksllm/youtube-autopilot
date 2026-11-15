@@ -86,6 +86,8 @@ jobs:
             autopilot_state.json
             history_log.json
             asset_history.json
+            data/videos/*.json
+            data/stats/*.json
           key: variety-quota-state-${{ runner.os }}-${{ github.run_id }}
           restore-keys: |
             variety-quota-state-${{ runner.os }}-
@@ -125,7 +127,7 @@ jobs:
           CLIENT_SECRETS_JSON: ${{ secrets.CLIENT_SECRETS_JSON }}
           YOUTUBE_CLIENT_SECRET_BASE64: ${{ secrets.YOUTUBE_CLIENT_SECRET_BASE64 }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          MAX_DAILY_UPLOADS: "5"
+          MAX_DAILY_UPLOADS: ${{ vars.MAX_DAILY_UPLOADS || '1' }}
           PYTHONUNBUFFERED: "1"
         run: |
           DRY_RUN_ARG=""
@@ -162,6 +164,8 @@ jobs:
             autopilot_state.json
             history_log.json
             asset_history.json
+            data/videos/*.json
+            data/stats/*.json
           key: variety-quota-state-${{ runner.os }}-${{ github.run_id }}
 
       - name: Commit & Push Daily Production State & Variety Memory
@@ -169,4 +173,4 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Auto: Autopilot run completed & state synchronized [skip ci]"
-          file_pattern: "history.json history_log.json daily_report.json autopilot_state.json variety_store.json asset_history.json"
+          file_pattern: "history.json history_log.json daily_report.json autopilot_state.json variety_store.json asset_history.json data/videos/*.json"

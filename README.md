@@ -160,3 +160,70 @@ python autonomous_viral_reels_engine.py --dry-run
 - **Every video unique.** `asset_history.py` remembers used stock clips and a perceptual hash of every scene
   image (`asset_history.json`); look-alike images are regenerated and used clips are never reused.
 - Optional secret: `PIXABAY_API_KEY`. If the depth model cannot load, a built-in pseudo-depth is used.
+
+---
+
+## 🔁 Performance Feedback Loop & Analytics Setup
+
+The automated performance feedback loop turns your YouTube channel into a self-improving content engine:
+1. **Recipe Logging (`recipe_logger.py`)**: Records every video's production recipe to `data/videos/<video_id>.json` (topic, hook type, duration, subtitle style palette, voice, visual style, ending type, upload time).
+2. **Pre-Upload QA (`qa_checker.py`)**: Blocking quality gate before upload. Checks 4 extracted frames for text margins (90px left/right, not in bottom 480px, inside frame), 2s hook existence, duration (30-45s), and loudness (-14 LUFS). Auto-rerenders with smaller font/tighter wrapping if subtitle bounds fail. Logs all attempts to `data/qa_log.json`.
+3. **Daily Stats Collector (`stats_collector.py`)**: Separate daily workflow (`stats_collector.yml`) at 06:00 UTC. Queries YouTube Data API v3 and YouTube Analytics API to snapshot views, likes, comments, `averageViewDuration`, and `averageViewPercentage` at ~24h, 72h, and 7d into `data/stats/<video_id>.json`.
+4. **Performance Analyzer (`analyzer.py`)**: Evaluates recipe fields with at least 10 videos per option. Calculates softmax weights favoring higher `averageViewPercentage` and views, outputs `data/strategy.json`, and writes a human-readable markdown summary to `reports/weekly.md`.
+5. **Strategy Application (`strategy_reader.py`)**: Bundle and subtitle selection follow learned weights with 20% reserved exploration. Only changes ONE variable per experiment cycle.
+6. **Safety & Auto-Revert (`data/changes.md`)**: Caps uploads at max 1/day (`MAX_DAILY_UPLOADS`), never modifies/deletes existing videos or channel settings, and automatically reverts the last strategy change if the next 10 videos perform >10% worse.
+7. **Approved Subtitle Palettes (`subtitle_styles.py`)**: 4 high-contrast palettes (`white_yellow`, `white_green`, `yellow_white`, `white_cyan`), all with thick black outline (`stroke_width=5`), word-by-word active highlight, and 1.25x larger emphasis on numbers and proper names.
+
+---
+
+### 🔑 Google Cloud & YouTube API Setup (GitHub Secrets Only)
+
+All credentials must be stored strictly in **GitHub Secrets** (never committed to git).
+
+#### Step 1: Create Google Cloud Project & Enable APIs
+1. Go to the [Google Cloud Console](https://console.cloud.google.com/).
+2. Create a new project (e.g. `youtube-shorts-autopilot`).
+3. In **APIs & Services > Library**, search for and **Enable** both:
+   - **YouTube Data API v3** (for uploading and retrieving video statistics)
+   - **YouTube Analytics API** (for retention and averageViewPercentage metrics)
+
+#### Step 2: Configure OAuth Consent Screen
+1. Navigate to **APIs & Services > OAuth consent screen**.
+2. Select **External** user type and click **Create**.
+3. Fill in required App name and Support email.
+4. In **Scopes**, add:
+   - `https://www.googleapis.com/auth/youtube.upload`
+   - `https://www.googleapis.com/auth/youtube.readonly`
+   - `https://www.googleapis.com/auth/yt-analytics.readonly`
+5. **Important**: Under **Publishing status**, click **Publish App** (or add your YouTube Google account under **Test users**). *Publishing ensures the refresh token does not expire after 7 days.*
+
+#### Step 3: Create OAuth 2.0 Client Credentials
+1. Go to **APIs & Services > Credentials > Create Credentials > OAuth client ID**.
+2. Select **Desktop app** as the Application type.
+3. Name it (e.g. `YouTube Autopilot CLI`) and click **Create**.
+4. Download the JSON file and save it locally as `client_secret.json`.
+
+#### Step 4: Authorize & Generate Refresh Token
+Run the local authentication helper:
+```bash
+python auth_youtube.py
+```
+This opens your browser to sign in to your YouTube channel account and grants access. It saves `token.json` containing your `refresh_token`.
+
+#### Step 5: Configure GitHub Repository Secrets
+Go to your GitHub repository: **Settings > Secrets and variables > Actions > Secrets**:
+
+| Secret Name | Value Description |
+|---|---|
+| `CLIENT_SECRETS_JSON` | Full raw text content of `client_secret.json` |
+| `YOUTUBE_TOKEN_JSON` | Full raw text content of `token.json` |
+| `YOUTUBE_REFRESH_TOKEN` | The `refresh_token` string extracted from `token.json` |
+| `YOUTUBE_CLIENT_SECRET_BASE64` | Base64-encoded content of `client_secret.json` |
+| `GEMINI_API_KEY` | Google Gemini API key (for script generation & visual quality gate) |
+| `GROQ_API_KEY` | Groq API key (optional failover tier) |
+| `PEXELS_API_KEY` | Pexels API key (optional for stock footage clips) |
+| `PIXABAY_API_KEY` | Pixabay API key (optional for stock footage clips) |
+
+*(Optional Repository Variables under **Settings > Secrets and variables > Actions > Variables**):*
+- `MAX_DAILY_UPLOADS`: Set to `1` (default: 1 upload per day).
+- `VIDEO_VISUAL_MODE`: `animated` (3D parallax, default) or `stock` (b-roll footage).

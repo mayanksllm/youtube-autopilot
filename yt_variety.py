@@ -235,36 +235,44 @@ CAMERA_MOVES = [
 
 CAPTION_STYLES = [
     {
-        "id": "electric_yellow_active_badge",
-        "name": "Electric Yellow Active Word",
-        "font_color": (255, 235, 30),
+        "id": "white_yellow",
+        "name": "White/Yellow High-Contrast",
+        "font_color": (255, 255, 255),
+        "highlight_color": (255, 255, 0),
         "stroke_color": (0, 0, 0),
         "stroke_width": 5,
-        "badge_bg": (0, 0, 0, 160)
+        "badge_bg": (0, 0, 0, 160),
+        "highlight_mode": "word_by_word"
     },
     {
-        "id": "neon_cyan_glow",
-        "name": "Neon Cyan High-Visibility",
-        "font_color": (0, 245, 255),
-        "stroke_color": (10, 10, 20),
-        "stroke_width": 6,
-        "badge_bg": (15, 20, 35, 175)
-    },
-    {
-        "id": "pure_white_heavy_stroke",
-        "name": "Pure White Heavy Stroke",
+        "id": "white_green",
+        "name": "White/Green Energy",
         "font_color": (255, 255, 255),
+        "highlight_color": (0, 255, 100),
         "stroke_color": (0, 0, 0),
-        "stroke_width": 7,
-        "badge_bg": (0, 0, 0, 150)
+        "stroke_width": 5,
+        "badge_bg": (0, 0, 0, 160),
+        "highlight_mode": "word_by_word"
     },
     {
-        "id": "golden_amber_spotlight",
-        "name": "Golden Amber Spotlight",
-        "font_color": (255, 205, 50),
-        "stroke_color": (20, 10, 5),
-        "stroke_width": 6,
-        "badge_bg": (30, 20, 10, 180)
+        "id": "yellow_white",
+        "name": "Yellow/White Neon",
+        "font_color": (255, 255, 0),
+        "highlight_color": (255, 255, 255),
+        "stroke_color": (0, 0, 0),
+        "stroke_width": 5,
+        "badge_bg": (0, 0, 0, 160),
+        "highlight_mode": "word_by_word"
+    },
+    {
+        "id": "white_cyan",
+        "name": "White/Cyan Neon",
+        "font_color": (255, 255, 255),
+        "highlight_color": (0, 255, 255),
+        "stroke_color": (0, 0, 0),
+        "stroke_width": 5,
+        "badge_bg": (0, 0, 0, 160),
+        "highlight_mode": "word_by_word"
     }
 ]
 
@@ -585,20 +593,22 @@ class YouTubeVarietyEngine:
             id_key="id"
         )
 
-        # 2. Hook Format (Cooldown: 4)
+        # 2. Hook Format (Cooldown: 4 + Strategy)
         hook = self._pick_with_cooldown(
             items=HOOK_FORMATS,
             key_history=last_used.setdefault("hook_format", []),
             cooldown_count=COOLDOWNS.get("hook_format", 4),
-            id_key="id"
+            id_key="id",
+            strategy_field="hook_type"
         )
 
-        # 3. Visual Style Reference DNA (Cooldown: 15)
+        # 3. Visual Style Reference DNA (Cooldown: 15 + Strategy)
         style = self._pick_with_cooldown(
             items=VISUAL_STYLES,
             key_history=last_used.setdefault("visual_style", []),
             cooldown_count=COOLDOWNS.get("visual_style", 15),
-            id_key="id"
+            id_key="id",
+            strategy_field="visual_style"
         )
 
         # 4. Camera Move (Cooldown: 3)
@@ -609,15 +619,16 @@ class YouTubeVarietyEngine:
             id_key="id"
         )
 
-        # 5. Caption Style (Cooldown: 4)
+        # 5. Caption Style (Cooldown: 4 + Strategy)
         caption = self._pick_with_cooldown(
             items=CAPTION_STYLES,
             key_history=last_used.setdefault("caption_style", []),
             cooldown_count=COOLDOWNS.get("caption_style", 4),
-            id_key="id"
+            id_key="id",
+            strategy_field="subtitle_style.color_palette"
         )
 
-        # 6. Voice Model (Cooldown: 3, matching lang_preference)
+        # 6. Voice Model (Cooldown: 3 + Strategy, matching lang_preference)
         matching_voices = [v for v in VOICE_PERSONALITIES if v.get("lang") == lang_preference]
         if not matching_voices:
             matching_voices = VOICE_PERSONALITIES
@@ -625,7 +636,8 @@ class YouTubeVarietyEngine:
             items=matching_voices,
             key_history=last_used.setdefault("voice", []),
             cooldown_count=COOLDOWNS.get("voice", 3),
-            id_key="id"
+            id_key="id",
+            strategy_field="voice"
         )
 
         # 7. Music Mood (Cooldown: 4)
@@ -681,14 +693,24 @@ class YouTubeVarietyEngine:
         items: List[Dict[str, Any]],
         key_history: List[str],
         cooldown_count: int,
-        id_key: str = "id"
+        id_key: str = "id",
+        strategy_field: Optional[str] = None
     ) -> Dict[str, Any]:
-        """Filters out recently used keys within the cooldown window, then selects one."""
+        """Filters out recently used keys within the cooldown window, then selects via strategy weights or random."""
         recent_window = key_history[-cooldown_count:] if cooldown_count > 0 else []
         candidates = [item for item in items if item[id_key] not in recent_window]
         if not candidates:
             # If all are cooling down, fall back to the least recently used
             candidates = items
+
+        if strategy_field:
+            try:
+                from strategy_reader import pick_option
+                chosen = pick_option(strategy_field, candidates)
+                if chosen:
+                    return chosen
+            except Exception:
+                pass
 
         chosen = random.choice(candidates)
         return chosen
