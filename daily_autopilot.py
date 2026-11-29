@@ -108,7 +108,7 @@ ai_client = genai.Client(
         retry_options=types.HttpRetryOptions(attempts=1)
     )
 )
-GEMINI_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-latest"]
+GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-2.5-flash-lite"]
 
 # ─── 10 Hindi batch topics (cycle through daily) ─────────────────────────────
 HINDI_BATCH_TOPICS = [
@@ -621,7 +621,7 @@ def _generate_mythology_storyboard(topic: str, deity: str) -> dict:
         " \"scenes\": [{\"scene_id\": 1, \"voiceover\": \"...\", \"subtitle_display\": \"...\","
         " \"highlight_words\": [...], \"pollinations_prompt\": \"...\"}]}"
     )
-    GEMINI_MODELS_LOCAL = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-latest"]
+    GEMINI_MODELS_LOCAL = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-2.5-flash-lite"]
     for model in GEMINI_MODELS_LOCAL:
         try:
             resp = ai_client.models.generate_content(model=model, contents=prompt)

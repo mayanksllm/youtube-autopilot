@@ -106,16 +106,15 @@ YOUTUBE_SCOPES = [
 ]
 
 ai_client = genai.Client(api_key=GEMINI_API_KEY)
-PRIMARY_MODEL = "gemini-3.8-flash"
-FALLBACK_MODEL = "gemini-3.5-flash"
+PRIMARY_MODEL = "gemini-2.5-flash"
+FALLBACK_MODEL = "gemini-1.5-flash"
 GEMINI_MODELS_POOL = [
-    "gemini-3.8-flash",
-    "gemini-3.6-flash",
-    "gemini-3.5-flash",
-    "gemini-flash-latest",
-    "gemini-3.5-flash-lite",
-    "gemini-flash-lite-latest",
-    "gemini-pro-latest"
+    "gemini-2.5-flash",
+    "gemini-2.0-flash",
+    "gemini-1.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-2.0-flash-lite",
+    "gemini-1.5-flash-8b"
 ]
 
 
@@ -461,7 +460,7 @@ def optimize_channel_seo(niche_description: str = "") -> str:
     """
 
     data = None
-    for model_name in [PRIMARY_MODEL, FALLBACK_MODEL, "gemini-flash-latest"]:
+    for model_name in [PRIMARY_MODEL, FALLBACK_MODEL, "gemini-2.0-flash-lite"]:
         try:
             res = ai_client.models.generate_content(model=model_name, contents=prompt)
             raw = res.text.strip().replace("```json", "").replace("```", "").strip()

@@ -488,7 +488,7 @@ class TrendResearcher:
         )
         # Tier A: Gemini with resilient model pool
         if GEMINI_API_KEY:
-            for g_model in ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-latest"]:
+            for g_model in ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-2.5-flash-lite"]:
                 try:
                     from google import genai
                     client = genai.Client(api_key=GEMINI_API_KEY)
@@ -746,7 +746,7 @@ def generate_script_with_failover(topic_data: Any, bundle: Optional[Dict[str, An
     # Tier 1: Google Gemini Flash API (Confirmed models pool)
     # -------------------------------------------------------------------------
     if GEMINI_API_KEY:
-        for g_model in ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-latest"]:
+        for g_model in ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-2.5-flash-lite"]:
             try:
                 from google import genai
                 client = genai.Client(api_key=GEMINI_API_KEY)

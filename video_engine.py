@@ -68,12 +68,12 @@ PEXELS_API_KEY = os.environ.get("PEXELS_API_KEY", "")
 from google import genai
 ai_client = genai.Client(api_key=GEMINI_API_KEY)
 GEMINI_MODELS_POOL = [
-    "gemini-3.8-flash",
-    "gemini-3.6-flash",
-    "gemini-3.5-flash",
-    "gemini-flash-latest",
-    "gemini-3.5-flash-lite",
-    "gemini-pro-latest"
+    "gemini-2.5-flash",
+    "gemini-2.0-flash",
+    "gemini-1.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-2.0-flash-lite",
+    "gemini-1.5-flash-8b"
 ]
 
 # Edge TTS

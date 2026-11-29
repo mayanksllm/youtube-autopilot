@@ -105,7 +105,7 @@ VIDEOS_DIR.mkdir(parents=True, exist_ok=True)
 ai_client = genai.Client(api_key=GEMINI_API_KEY)
 
 # Preferred active Gemini models in priority order
-GEMINI_MODELS = ["gemini-3.6-flash", "gemini-flash-latest", "gemini-3.8-flash"]
+GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
 
 
 # =====================================================================
