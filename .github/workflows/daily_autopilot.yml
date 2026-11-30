@@ -173,4 +173,4 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Auto: Autopilot run completed & state synchronized [skip ci]"
-          file_pattern: "history.json history_log.json daily_report.json autopilot_state.json variety_store.json asset_history.json data/videos/*.json"
+          file_pattern: "history.json history_log.json daily_report.json autopilot_state.json variety_store.json asset_history.json data/videos/"
