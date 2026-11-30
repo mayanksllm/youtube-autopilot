@@ -40,7 +40,7 @@ import asyncio
 import argparse
 import subprocess
 import urllib.parse
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import List, Dict, Any, Tuple, Optional
 
