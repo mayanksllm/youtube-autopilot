@@ -979,6 +979,20 @@
       "pinned_comment": "Kya aapko lagta hai CIA Chief James Angleton khud KGB ke jaal me phans gaye the? Share your thoughts below! 👇",
       "youtube_video_id": "6my4V5CJVCo",
       "status": "PUBLISHED"
+    },
+    {
+      "id": "REELS_1796070252",
+      "date": "2026-11-30 20:24:12",
+      "project": "AutonomousViralReelsEngine",
+      "topic": "The Ocean’s Hidden Football Stadium",
+      "title": "Lepakshi Ka Hawa Me Latakta Khamba 🏛️ #Shorts #Mystery",
+      "category": "deep_ocean_abyss",
+      "duration": "30-45 seconds",
+      "file": "/home/runner/work/youtube-autopilot/youtube-autopilot/assets/output/reels_engine_short_1796069950.mp4",
+      "engine": "MultiTierFailoverCascade",
+      "pinned_comment": "Kya aapko lagta hai pracheen Bharat ke paas aisi takneek thi jo aaj kho chuki hai? Comment me batao! 👇 #shorts",
+      "youtube_video_id": null,
+      "status": "RENDER_COMPLETE"
     }
   ]
 }

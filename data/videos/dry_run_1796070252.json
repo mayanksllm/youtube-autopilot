@@ -1,0 +1,19 @@
+{
+  "video_id": "dry_run_1796070252",
+  "topic": "The Ocean’s Hidden Football Stadium",
+  "hook_type": "shocking_metric",
+  "script_length_sec": 0.0,
+  "subtitle_style": {
+    "font": "White/Green Energy",
+    "color_palette": "white_green",
+    "highlight_mode": "word_by_word"
+  },
+  "voice": "hi-IN-SwaraNeural",
+  "visual_style": "3d_anatomical_zackd",
+  "ending_type": "loop_ending",
+  "upload_time_utc": "2026-11-30T20:24:12.509393+00:00",
+  "youtube_video_id": null,
+  "category": "deep_ocean_abyss",
+  "music_mood": "mysterious_cyber_synth",
+  "camera_move": "ken_burns_slow_dolly_in"
+}
