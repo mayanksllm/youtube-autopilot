@@ -1,0 +1,19 @@
+{
+  "video_id": "dry_run_1796151998",
+  "topic": "The Drug-Discovery Data Heist That Isn’t a Heist",
+  "hook_type": "impossible_claim_in_media_res",
+  "script_length_sec": 0.0,
+  "subtitle_style": {
+    "font": "White/Cyan Neon",
+    "color_palette": "white_cyan",
+    "highlight_mode": "word_by_word"
+  },
+  "voice": "hi-IN-MadhurNeural",
+  "visual_style": "investigative_noir_magnates",
+  "ending_type": "loop_ending",
+  "upload_time_utc": "2026-12-01T19:06:38.720607+00:00",
+  "youtube_video_id": null,
+  "category": "high_stakes_heists_scandals",
+  "music_mood": "ancient_tribal_reverberation",
+  "camera_move": "dramatic_pull_out_reveal"
+}

@@ -1806,6 +1806,30 @@
         "Cinematic 3D hyper-realism, octane 3D render style, futuristic cyan holographic stress-line CAD telemetry projected onto ancient stone pillar demonstrating anti-seismic balance joint, high-tech archaeological inspection, vertical 9:16, 8k, dynamic lighting",
         "Cinematic 3D hyper-realism, octane 3D render style, extreme vertical panoramic vista of Lepakshi temple silhouette under starry cosmic night sky with deep purple nebula and glowing golden aura tracing the temple gopuram, vertical 9:16, 8k, dynamic lighting"
       ]
+    },
+    {
+      "timestamp": "2026-12-01 19:06:38",
+      "video_id": "LOCAL_RENDER",
+      "topic": "The Drug-Discovery Data Heist That Isn’t a Heist",
+      "title": "Lepakshi Ka Hawa Me Latakta Khamba 🏛️ #Shorts #Mystery",
+      "category": "high_stakes_heists_scandals",
+      "hook_format": "impossible_claim_in_media_res",
+      "visual_style": "investigative_noir_magnates",
+      "camera_move": "dramatic_pull_out_reveal",
+      "caption_style": "white_cyan",
+      "voice": "hi_madhur_dynamic",
+      "music_mood": "ancient_tribal_reverberation",
+      "thumbnail_layout": "top_header_banner",
+      "thumbnail_font": "modern_neo_grotesque",
+      "thumbnail_badge": "glowing_brackets",
+      "image_prompts": [
+        "Cinematic 3D hyper-realism, octane 3D render style, extreme macro shot of the base of an ancient carved monolithic stone pillar floating 2 inches above a smooth granite floor, visible gap with dramatic dust particles, vertical 9:16, 8k, dynamic dramatic volumetric lighting, ancient Sanskrit carvings",
+        "Cinematic 3D hyper-realism, octane 3D render style, majestic wide eye-level perspective inside Veerabhadra temple at Lepakshi, towering Vijayanagara stone pillars, flickering brass oil lamps casting warm amber glow on dark weathered stone, vertical 9:16, 8k, dynamic lighting",
+        "Cinematic 3D hyper-realism, octane 3D render style, low-angle dynamic close-up of a crimson silk cloth smoothly sliding completely underneath the floating stone pillar without touching the floor, ray-traced shadows, vertical 9:16, 8k, dynamic volumetric lighting",
+        "Cinematic 3D hyper-realism, octane 3D render style, historical colonial engineer in 1800s trying to move the hanging pillar with iron crowbars, ceiling stones groaning with dynamic dust falling from above, high-contrast cinematic chiaroscuro lighting, vertical 9:16, 8k, dynamic camera angle",
+        "Cinematic 3D hyper-realism, octane 3D render style, futuristic cyan holographic stress-line CAD telemetry projected onto ancient stone pillar demonstrating anti-seismic balance joint, high-tech archaeological inspection, vertical 9:16, 8k, dynamic lighting",
+        "Cinematic 3D hyper-realism, octane 3D render style, extreme vertical panoramic vista of Lepakshi temple silhouette under starry cosmic night sky with deep purple nebula and glowing golden aura tracing the temple gopuram, vertical 9:16, 8k, dynamic lighting"
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -1882,7 +1906,8 @@
       "cosmic_james_webb_deep_space",
       "national_geographic_macro",
       "3d_anatomical_zackd",
-      "cyberpunk_neon_matrix"
+      "cyberpunk_neon_matrix",
+      "investigative_noir_magnates"
     ],
     "hook_format": [
       "shocking_metric",
@@ -1956,7 +1981,8 @@
       "direct_provocative_question",
       "classified_declassified_reveal",
       "shocking_metric",
-      "negative_constraint"
+      "negative_constraint",
+      "impossible_claim_in_media_res"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2030,7 +2056,8 @@
       "dramatic_pull_out_reveal",
       "parallax_subtle_pan_right",
       "ken_burns_slow_dolly_in",
-      "smooth_vertical_pedestal"
+      "smooth_vertical_pedestal",
+      "dramatic_pull_out_reveal"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2104,7 +2131,8 @@
       "golden_amber_spotlight",
       "golden_amber_spotlight",
       "white_green",
-      "white_yellow"
+      "white_yellow",
+      "white_cyan"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -2178,7 +2206,8 @@
       "suspense_ticking_clock",
       "dark_sub_bass_pulse",
       "mysterious_cyber_synth",
-      "epic_orchestral_crescendo"
+      "epic_orchestral_crescendo",
+      "ancient_tribal_reverberation"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -2252,7 +2281,8 @@
       "hi_madhur_dynamic",
       "hi_madhur_dynamic",
       "hi_swara_expressive",
-      "hi_swara_expressive"
+      "hi_swara_expressive",
+      "hi_madhur_dynamic"
     ],
     "category": [
       "bizarre_biology_anomalies",
@@ -2326,7 +2356,8 @@
       "bizarre_biology_anomalies",
       "unexplained_history_enigmas",
       "deep_ocean_abyss",
-      "extreme_physics_space"
+      "extreme_physics_space",
+      "high_stakes_heists_scandals"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -2400,7 +2431,8 @@
       "top_header_banner",
       "split_bottom_contrast",
       "centered_punch",
-      "lower_third_bar"
+      "lower_third_bar",
+      "top_header_banner"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -2474,6 +2506,7 @@
       "cinematic_serif",
       "cinematic_serif",
       "impact_bebas",
+      "modern_neo_grotesque",
       "modern_neo_grotesque"
     ],
     "thumbnail_badge": [
@@ -2548,7 +2581,8 @@
       "glowing_brackets",
       "caution_hazard_tape",
       "clean_minimalist",
-      "neon_pill_badge"
+      "neon_pill_badge",
+      "glowing_brackets"
     ]
   },
   "quota_tracking": {
