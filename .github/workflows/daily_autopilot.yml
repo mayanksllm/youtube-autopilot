@@ -61,7 +61,7 @@ jobs:
       - name: Install Python Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r requirements.txt "schedule>=1.2.0"
 
       # Free 3D-parallax animation: Depth-Anything-V2-Small (Apache-2.0) on the CPU runner.
       # If this step fails the engine still works (it falls back to built-in pseudo-depth).
