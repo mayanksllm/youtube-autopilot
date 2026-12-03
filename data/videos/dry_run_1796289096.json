@@ -1,0 +1,19 @@
+{
+  "video_id": "dry_run_1796289096",
+  "topic": "The Game That Never Left Your Phone",
+  "hook_type": "negative_constraint",
+  "script_length_sec": 0.0,
+  "subtitle_style": {
+    "font": "White/Yellow High-Contrast",
+    "color_palette": "white_yellow",
+    "highlight_mode": "word_by_word"
+  },
+  "voice": "hi-IN-SwaraNeural",
+  "visual_style": "cyberpunk_neon_matrix",
+  "ending_type": "loop_ending",
+  "upload_time_utc": "2026-12-03T09:11:36.654118+00:00",
+  "youtube_video_id": null,
+  "category": "bizarre_biology_anomalies",
+  "music_mood": "epic_orchestral_crescendo",
+  "camera_move": "dramatic_pull_out_reveal"
+}
