@@ -1,0 +1,19 @@
+{
+  "video_id": "dry_run_1796303199",
+  "topic": "Why GTA VI’s Silence Is Part of the Marketing",
+  "hook_type": "impossible_claim_in_media_res",
+  "script_length_sec": 0.0,
+  "subtitle_style": {
+    "font": "Yellow/White Neon",
+    "color_palette": "yellow_white",
+    "highlight_mode": "word_by_word"
+  },
+  "voice": "hi-IN-SwaraNeural",
+  "visual_style": "3d_anatomical_zackd",
+  "ending_type": "loop_ending",
+  "upload_time_utc": "2026-12-03T13:06:39.503758+00:00",
+  "youtube_video_id": null,
+  "category": "how_it_actually_works",
+  "music_mood": "ancient_tribal_reverberation",
+  "camera_move": "dynamic_dutch_push"
+}
