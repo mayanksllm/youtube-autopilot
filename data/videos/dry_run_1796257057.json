@@ -1,0 +1,19 @@
+{
+  "video_id": "dry_run_1796257057",
+  "topic": "A Star’s Light Is Older Than Its Discovery",
+  "hook_type": "shocking_metric",
+  "script_length_sec": 0.0,
+  "subtitle_style": {
+    "font": "White/Green Energy",
+    "color_palette": "white_green",
+    "highlight_mode": "word_by_word"
+  },
+  "voice": "hi-IN-SwaraNeural",
+  "visual_style": "cyberpunk_neon_matrix",
+  "ending_type": "loop_ending",
+  "upload_time_utc": "2026-12-03T00:17:37.754019+00:00",
+  "youtube_video_id": null,
+  "category": "extreme_physics_space",
+  "music_mood": "mysterious_cyber_synth",
+  "camera_move": "smooth_vertical_pedestal"
+}
