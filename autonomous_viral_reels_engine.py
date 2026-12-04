@@ -851,30 +851,50 @@ def generate_script_with_failover(topic_data: Any, bundle: Optional[Dict[str, An
         print("[WARNING] Provider Cohere API key not set. Falling back to Provider Pollinations AI Text...")
 
     # -------------------------------------------------------------------------
-    # Tier 5 (Keyless Emergency): Pollinations AI Text
+    # Tier 5 (Keyless Emergency): Pollinations AI Text (handles 45s per-IP cooldown)
     # -------------------------------------------------------------------------
-    try:
-        payload = {
-            "messages": [
-                {"role": "system", "content": "You are a viral YouTube Shorts scriptwriter. Respond in strict JSON only."},
-                {"role": "user", "content": script_prompt}
-            ],
-            "jsonMode": True,
-            "seed": random.randint(100, 99999)
-        }
-        r = requests.post("https://text.pollinations.ai/", json=payload, timeout=25)
-        if r.status_code == 200:
-            data = _sanitize_script_response(r.text, topic_name)
-            if data:
-                print("   [Tier 5: Pollinations AI Text] Script generated successfully without any API keys.")
-                return _apply_critic_pass(data, topic_name, bundle=bundle)
-        print(f"[WARNING] Provider Pollinations AI Text returned HTTP {r.status_code}. Falling back to Pre-Crafted Vault...")
-    except Exception as e:
-        print(f"[WARNING] Provider Pollinations AI Text failed. Falling back to Pre-Crafted Vault... (Error: {e})")
+    for p_attempt in range(2):
+        try:
+            payload = {
+                "messages": [
+                    {"role": "system", "content": "You are a viral YouTube Shorts scriptwriter. Respond in strict JSON only."},
+                    {"role": "user", "content": script_prompt}
+                ],
+                "jsonMode": True,
+                "seed": random.randint(100, 99999)
+            }
+            r = requests.post("https://text.pollinations.ai/", json=payload, timeout=35)
+            body_low = (r.text or "").lower()
+            if r.status_code == 429 or "free limit reached" in body_low or "please wait" in body_low:
+                m_wait = re.search(r"wait\s+(\d+)\s+seconds", body_low)
+                wait_sec = min(50, int(m_wait.group(1)) + 2) if m_wait else 46
+                if p_attempt == 0:
+                    print(f"   [Tier 5: Pollinations] Cooldown hit; waiting {wait_sec}s for fresh script...")
+                    time.sleep(wait_sec)
+                    continue
+            if r.status_code == 200:
+                data = _sanitize_script_response(r.text, topic_name)
+                if data:
+                    print("   [Tier 5: Pollinations AI Text] Script generated successfully without any API keys.")
+                    return _apply_critic_pass(data, topic_name, bundle=bundle)
+            print(f"[WARNING] Provider Pollinations AI Text returned HTTP {r.status_code}. Falling back to Pre-Crafted Vault...")
+            break
+        except Exception as e:
+            print(f"[WARNING] Provider Pollinations AI Text failed. Falling back to Pre-Crafted Vault... (Error: {e})")
+            break
 
-    # Final Safety Net: Pre-crafted script from vault
+    # Final Safety Net: Rotate through pre-crafted scripts so we don't repeat the same fallback
     print("   [Script Fallback] Selecting pre-crafted master viral script.")
-    fallback = PRE_CRAFTED_SCRIPTS.get("The Lepakshi Hanging Pillar Gravity Paradox") or next(iter(PRE_CRAFTED_SCRIPTS.values()))
+    vault_keys = list(PRE_CRAFTED_SCRIPTS.keys())
+    recent_titles = set(TrendResearcher.get_recent_topics(10))
+    fallback = None
+    for vk in vault_keys:
+        cand = PRE_CRAFTED_SCRIPTS[vk]
+        if cand.get("title") not in recent_titles:
+            fallback = cand
+            break
+    if fallback is None:
+        fallback = PRE_CRAFTED_SCRIPTS.get("The Pistol Shrimp 8000K Sonoluminescence Paradox") or next(iter(PRE_CRAFTED_SCRIPTS.values()))
     return _apply_critic_pass(fallback, topic_name, bundle=bundle)
 
 

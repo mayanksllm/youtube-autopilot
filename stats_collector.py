@@ -155,6 +155,10 @@ def _api_call_with_retry(fn, *args, quota: QuotaCounter, units: int = 1, **kwarg
                 status_code = int(m.group(1)) if m else None
 
             if status_code == 403:
+                low = exc_str.lower()
+                if any(tok in low for tok in ("accessnotconfigured", "insufficientpermissions", "forbidden")):
+                    log.warning("403 permission/API not enabled: %s", exc_str[:180])
+                    return None, "access_denied"
                 log.warning("403 quota error (attempt %d). Sleeping %ds.", attempt, QUOTA_SLEEP_SECONDS)
                 time.sleep(QUOTA_SLEEP_SECONDS)
                 return None, "quota_exceeded"
@@ -212,6 +216,8 @@ def _fetch_data_api_stats(yt, video_id: str, quota: QuotaCounter) -> dict[str, A
         quota=quota,
         units=1,
     )
+    if err == "access_denied":
+        return {"_disable_analytics": True, "averageViewDuration": 0.0, "averageViewPercentage": 0.0}
     if err or not result:
         return None
 
@@ -228,11 +234,18 @@ def _fetch_data_api_stats(yt, video_id: str, quota: QuotaCounter) -> dict[str, A
     }
 
 
+_ANALYTICS_DISABLED = False
+
+
 def _fetch_analytics_stats(yta, video_id: str, upload_time: datetime, quota: QuotaCounter) -> dict[str, Any] | None:
     """
     Fetch averageViewDuration and averageViewPercentage from YouTube Analytics API.
     Counts as 1 quota unit.
     """
+    global _ANALYTICS_DISABLED
+    if _ANALYTICS_DISABLED or yta is None:
+        return {"averageViewDuration": 0.0, "averageViewPercentage": 0.0}
+
     start_date = upload_time.strftime("%Y-%m-%d")
     end_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
@@ -246,6 +259,10 @@ def _fetch_analytics_stats(yta, video_id: str, upload_time: datetime, quota: Quo
         quota=quota,
         units=1,
     )
+    if err == "access_denied":
+        _ANALYTICS_DISABLED = True
+        log.warning("YouTube Analytics API disabled/unauthorized for this project; using Data API metrics only.")
+        return {"averageViewDuration": 0.0, "averageViewPercentage": 0.0}
     if err or not result:
         return None
 
@@ -352,7 +369,7 @@ def process_video(yt, yta, video_id: str, upload_time: datetime, quota: QuotaCou
         log.warning("Skipping video_id=%s due to Data API error.", video_id)
         return False
 
-    # Fetch Analytics API stats (optional when yt-analytics.readonly scope isn't granted yet)
+    # Fetch Analytics API stats (optional when yt-analytics.readonly / Analytics API isn't enabled)
     if yta is not None:
         analytics = _fetch_analytics_stats(yta, video_id, upload_time, quota)
         if analytics is None:
