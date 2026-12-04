@@ -35,7 +35,8 @@ load_dotenv()
 from autopilot_config import (
     GEMINI_MODELS,
     CRITIC_MIN_SCORE,
-    MAX_SCRIPT_REVISIONS
+    MAX_SCRIPT_REVISIONS,
+    get_gemini_client,
 )
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
@@ -46,10 +47,9 @@ def _call_llm_json(prompt: str, system_prompt: str = "Output strict JSON only.")
     """Resilient JSON LLM caller with backoff retry on 429 and multi-provider failover."""
     # Tier 1: Gemini Flash Models with 429 fast skip
     if GEMINI_API_KEY:
+        client = get_gemini_client(GEMINI_API_KEY)
         for g_model in GEMINI_MODELS:
             try:
-                from google import genai
-                client = genai.Client(api_key=GEMINI_API_KEY)
                 resp = client.models.generate_content(
                     model=g_model,
                     contents=f"{system_prompt}\n\n{prompt}"
@@ -133,7 +133,7 @@ class ScriptCriticEngine:
             f"Pinned Engagement Question: \"{pinned}\"\n\n"
             "Score this script strictly on three metrics (integer or float 1.0 to 10.0):\n"
             "1. hook_score: Does sentence 1 drop the viewer directly into high-stakes conflict/paradox with zero fluff or greeting? (1=boring 'Did you know', 10=impossible mind-melt)\n"
-            "2. pacing_score: Is the word count 105-145 words (a 45-55 second Short)? Does every 7-9 second beat add a NEW, more surprising fact and end on a mini-cliffhanger, with no filler or repetition? (1=dragging/repetitive, 10=razor sharp rhythm that never lets the viewer swipe)\n"
+            "2. pacing_score: Is the word count 75-115 words (a 30-45 second Short)? Does every 5-8 second beat add a NEW, more surprising fact and end on a mini-cliffhanger, with no filler or repetition? (1=dragging/repetitive, 10=razor sharp rhythm that never lets the viewer swipe)\n"
             "3. retention_score: Is there an open loop early that is paid off clearly near the end? Does the voiceover end by looping back to the opening so replay feels seamless? (1=flat ending, 10=seamless infinite loop)\n\n"
             "Respond in STRICT JSON ONLY:\n"
             "{\n"
@@ -149,7 +149,7 @@ class ScriptCriticEngine:
         if not critique_result:
             # Fallback heuristic evaluation
             h_score = 7.5 if not any(w in voiceover.lower() for w in ["hello", "namaste", "did you know", "aaj hum"]) else 5.0
-            p_score = 8.5 if 100 <= word_count <= 150 else 6.0
+            p_score = 8.5 if 75 <= word_count <= 115 else 6.0
             r_score = 7.5
             critique_result = {
                 "hook_score": h_score,
@@ -192,7 +192,7 @@ class ScriptCriticEngine:
             f"Visual Style: {chosen_style.get('name', 'Cinematic')}\n"
             f"Hook Formula: {hook_format.get('name', 'Impossible Claim')} -> {hook_format.get('formula', '')}\n\n"
             "RULES FOR REWRITE:\n"
-            "- 'voiceover_clean': 115-140 words (a 45-55 second Short) in pure spoken conversational Hindi/Hinglish. Never under 100 words.\n"
+            "- 'voiceover_clean': 80-108 words (strictly between 75 and 115 words, a 30-45 second Short) in pure spoken conversational Hindi/Hinglish. Never under 75 or over 115 words.\n"
             "- Structure: hook (one sentence under 12 words) -> open loop -> 4-5 escalating beats, each ending on a mini-cliffhanger -> clear payoff -> final sentence loops back to the first.\n"
             "- First 2 seconds MUST drop viewer into the conflict. Zero greetings ('Namaste', 'Hello', 'Kya aap jaante hain' are strictly forbidden).\n"
             "- 10 to 12 scenes. Each scene has 'narration' (the 8-16 words spoken in it), 'visual_query' (2-4 plain English words to search stock VIDEO footage, concrete and filmable, never brands or real people) and 'prompt' (fallback image prompt).\n"
@@ -222,7 +222,7 @@ class ScriptCriticEngine:
             )
             if well_formed:
                 revised["voiceover_clean"] = " ".join(str(s["narration"]).strip() for s in scenes)
-                if len(revised["voiceover_clean"].split()) >= 80:
+                if 75 <= len(revised["voiceover_clean"].split()) <= 115:
                     return revised
         return original_script
 

@@ -66,7 +66,8 @@ ai_client      = genai.Client(
         retry_options=types.HttpRetryOptions(attempts=1)
     )
 )
-GEMINI_MODELS  = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-2.5-flash-lite"]
+from autopilot_config import GEMINI_MODELS as _CFG_GEMINI_MODELS
+GEMINI_MODELS  = list(_CFG_GEMINI_MODELS)
 HISTORY_FILE   = BASE_DIR / "history.json"
 AVATAR_PATH    = ASSETS_DIR / "max_avatar.jpg"
 PEXELS_API_KEY = os.environ.get("PEXELS_API_KEY", "")

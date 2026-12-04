@@ -84,21 +84,17 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 ELEVENLABS_API_KEY = os.environ.get("ELEVENLABS_API_KEY", "")
 PEXELS_API_KEY = os.environ.get("PEXELS_API_KEY", "")
 
+from autopilot_config import GEMINI_MODELS, get_gemini_client
+
 # Gemini Client Setup
 ai_client = None
 if GEMINI_API_KEY:
     try:
-        from google import genai
-        ai_client = genai.Client(api_key=GEMINI_API_KEY)
+        ai_client = get_gemini_client(GEMINI_API_KEY)
     except Exception as e:
         print(f"[Gemini Init Warning] {e}")
 
-GEMINI_MODELS_POOL = [
-    "gemini-2.5-flash",
-    "gemini-2.0-flash",
-    "gemini-1.5-flash",
-    "gemini-2.5-flash-lite"
-]
+GEMINI_MODELS_POOL = list(GEMINI_MODELS)
 
 import edge_tts
 

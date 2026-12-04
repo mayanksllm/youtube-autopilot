@@ -54,47 +54,55 @@ _LABEL_WINDOWS = [
 # Auth helpers
 # ---------------------------------------------------------------------------
 
-def _get_credentials():
-    """Return refreshed google.oauth2.credentials.Credentials from env vars."""
+def _get_credentials(include_analytics: bool = True):
+    """Return refreshed google.oauth2.credentials.Credentials from env vars or token.json."""
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
+    from autopilot_config import restore_youtube_credentials, BASE_DIR
 
-    cs_json = os.environ.get("CLIENT_SECRETS_JSON", "{}")
-    try:
-        cs = json.loads(cs_json)
-    except json.JSONDecodeError:
-        log.error("CLIENT_SECRETS_JSON is not valid JSON.")
-        raise
+    restore_youtube_credentials(force=os.environ.get("GITHUB_ACTIONS") == "true")
 
-    app = cs.get("installed") or cs.get("web") or {}
-    client_id = app.get("client_id", "")
-    client_secret = app.get("client_secret", "")
-    refresh_token = os.environ.get("YOUTUBE_REFRESH_TOKEN", "")
+    scopes = ["https://www.googleapis.com/auth/youtube.readonly"]
+    if include_analytics:
+        scopes.append("https://www.googleapis.com/auth/yt-analytics.readonly")
 
-    creds = Credentials(
-        token=None,
-        refresh_token=refresh_token,
-        token_uri="https://oauth2.googleapis.com/token",
-        client_id=client_id,
-        client_secret=client_secret,
-        scopes=[
-            "https://www.googleapis.com/auth/youtube.readonly",
-            "https://www.googleapis.com/auth/yt-analytics.readonly",
-        ],
-    )
+    token_file = BASE_DIR / "token.json"
+    if token_file.exists():
+        creds = Credentials.from_authorized_user_file(str(token_file), scopes)
+    else:
+        cs_json = os.environ.get("CLIENT_SECRETS_JSON", "{}")
+        cs = json.loads(cs_json) if cs_json.strip() else {}
+        app = cs.get("installed") or cs.get("web") or {}
+        creds = Credentials(
+            token=None,
+            refresh_token=os.environ.get("YOUTUBE_REFRESH_TOKEN", ""),
+            token_uri="https://oauth2.googleapis.com/token",
+            client_id=app.get("client_id", ""),
+            client_secret=app.get("client_secret", ""),
+            scopes=scopes,
+        )
+
     if not creds.valid or creds.expired:
         creds.refresh(Request())
     return creds
 
 
 def _build_services():
-    """Return (youtube_v3_service, youtubeAnalytics_v2_service)."""
+    """Return (youtube_v3_service, youtubeAnalytics_v2_service_or_None)."""
     from googleapiclient.discovery import build
 
-    creds = _get_credentials()
-    yt = build("youtube", "v3", credentials=creds)
-    yta = build("youtubeAnalytics", "v2", credentials=creds)
-    return yt, yta
+    try:
+        creds = _get_credentials(include_analytics=True)
+        yt = build("youtube", "v3", credentials=creds)
+        yta = build("youtubeAnalytics", "v2", credentials=creds)
+        return yt, yta
+    except Exception as exc:
+        if "invalid_scope" in str(exc).lower():
+            log.warning("yt-analytics.readonly scope not authorized on current token; falling back to youtube.readonly.")
+            creds = _get_credentials(include_analytics=False)
+            yt = build("youtube", "v3", credentials=creds)
+            return yt, None
+        raise
 
 
 # ---------------------------------------------------------------------------
@@ -302,10 +310,10 @@ def _discover_recent_videos() -> list[dict]:
             log.warning("Skipping %s: %s", path.name, exc)
             continue
 
-        video_id = recipe.get("video_id")
+        video_id = recipe.get("youtube_video_id") or recipe.get("video_id")
         upload_str = recipe.get("upload_time_utc")
-        if not video_id or not upload_str:
-            log.warning("Skipping %s: missing video_id or upload_time_utc.", path.name)
+        if not video_id or str(video_id).startswith(("dry_run_", "LOCAL", "SIM_")) or not upload_str:
+            log.info("Skipping non-uploaded recipe %s.", path.name)
             continue
 
         try:
@@ -344,10 +352,13 @@ def process_video(yt, yta, video_id: str, upload_time: datetime, quota: QuotaCou
         log.warning("Skipping video_id=%s due to Data API error.", video_id)
         return False
 
-    # Fetch Analytics API stats
-    analytics = _fetch_analytics_stats(yta, video_id, upload_time, quota)
-    if analytics is None:
-        log.warning("Analytics fetch failed for video_id=%s; using zeros.", video_id)
+    # Fetch Analytics API stats (optional when yt-analytics.readonly scope isn't granted yet)
+    if yta is not None:
+        analytics = _fetch_analytics_stats(yta, video_id, upload_time, quota)
+        if analytics is None:
+            log.warning("Analytics fetch failed for video_id=%s; using zeros.", video_id)
+            analytics = {"averageViewDuration": 0.0, "averageViewPercentage": 0.0}
+    else:
         analytics = {"averageViewDuration": 0.0, "averageViewPercentage": 0.0}
 
     # Build snapshot

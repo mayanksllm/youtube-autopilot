@@ -43,7 +43,8 @@ from autopilot_config import (
     BASE_DIR,
     MAX_REPLIES_PER_RUN,
     QUOTA_COSTS,
-    GEMINI_MODELS
+    GEMINI_MODELS,
+    get_gemini_client,
 )
 from yt_variety import variety_engine
 
@@ -162,10 +163,9 @@ class CommunityManager:
         Guarantees that identical sentences are never repeated.
         """
         if GEMINI_API_KEY:
+            client = get_gemini_client(GEMINI_API_KEY)
             for g_model in GEMINI_MODELS:
                 try:
-                    from google import genai
-                    client = genai.Client(api_key=GEMINI_API_KEY)
                     prompt = (
                         "You are a friendly, humble YouTube creator responding to a fan comment.\n"
                         f"Fan Name: {author_name}\n"

@@ -90,16 +90,10 @@ STATE_FILE = BASE_DIR / "autopilot_state.json"
 
 # API Keys & Gemini Client
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
-from google import genai
-ai_client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
+from autopilot_config import GEMINI_MODELS, get_gemini_client
+ai_client = get_gemini_client(GEMINI_API_KEY) if GEMINI_API_KEY else None
 
-GEMINI_MODELS_POOL = [
-    "gemini-2.5-flash",
-    "gemini-2.0-flash",
-    "gemini-1.5-flash",
-    "gemini-2.5-flash-lite",
-    "gemini-2.0-flash-lite"
-]
+GEMINI_MODELS_POOL = list(GEMINI_MODELS)
 
 # Edge TTS
 import edge_tts

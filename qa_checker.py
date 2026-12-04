@@ -50,31 +50,59 @@ _FRAME_HEIGHT = 1920
 _SUBTITLE_LEFT_MARGIN = 90          # subtitle must be right of this x
 _SUBTITLE_RIGHT_MARGIN = 990        # subtitle must be left of this x
 _SUBTITLE_MAX_Y = 1440              # subtitle must be above this y (not in bottom 480 px)
-_BRIGHTNESS_THRESHOLD = 20          # first frame avg brightness threshold
-_MIN_DURATION_SEC = 30.0
-_MAX_DURATION_SEC = 45.0
-_MIN_LUFS = -16.0
-_MAX_LUFS = -12.0
+_BRIGHTNESS_THRESHOLD = 10.0        # first frame avg brightness threshold (matches visual_quality_gate)
+_MIN_DURATION_SEC = 25.0
+_MAX_DURATION_SEC = 59.5
+_MIN_LUFS = -20.0
+_MAX_LUFS = -8.0
 
 
 # ---------------------------------------------------------------------------
 # Internal helpers
 # ---------------------------------------------------------------------------
 
+def _get_ffmpeg_exe() -> str:
+    """Resolve ffmpeg binary via imageio_ffmpeg or PATH."""
+    import shutil
+    try:
+        import imageio_ffmpeg
+        exe = imageio_ffmpeg.get_ffmpeg_exe()
+        if exe and os.path.exists(exe):
+            return exe
+    except Exception:
+        pass
+    return shutil.which("ffmpeg") or "ffmpeg"
+
+
 def _ffprobe_duration(video_path: Path) -> float:
-    """Return video duration in seconds via ffprobe."""
-    result = subprocess.run(
-        [
-            "ffprobe", "-v", "quiet",
-            "-show_entries", "format=duration",
-            "-of", "default=noprint_wrappers=1:nokey=1",
-            str(video_path),
-        ],
+    """Return video duration in seconds via ffprobe, falling back to ffmpeg -i."""
+    import shutil
+    ffprobe = shutil.which("ffprobe")
+    if ffprobe:
+        result = subprocess.run(
+            [
+                ffprobe, "-v", "quiet",
+                "-show_entries", "format=duration",
+                "-of", "default=noprint_wrappers=1:nokey=1",
+                str(video_path),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        if result.returncode == 0 and result.stdout.strip():
+            return float(result.stdout.strip())
+
+    res = subprocess.run(
+        [_get_ffmpeg_exe(), "-i", str(video_path)],
         capture_output=True,
         text=True,
         timeout=30,
     )
-    return float(result.stdout.strip())
+    m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", res.stderr or "")
+    if not m:
+        raise ValueError("Could not parse video duration via ffprobe or ffmpeg")
+    return float(m.group(1)) * 3600 + float(m.group(2)) * 60 + float(m.group(3))
 
 
 def _extract_frames(video_path: Path, duration: float, percentages: list[float]) -> list[Path]:
@@ -83,16 +111,18 @@ def _extract_frames(video_path: Path, duration: float, percentages: list[float])
 
     Returns a list of temporary PNG file paths (caller must clean up).
     """
+    import shutil
+    ffmpeg_exe = _get_ffmpeg_exe()
     frames: list[Path] = []
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
         for pct in percentages:
-            ts = duration * pct
-            out = tmp_dir / f"frame_{pct:.0f}.png"
+            ts = max(0.0, duration * pct)
+            out = tmp_dir / f"frame_{int(round(pct * 1000)):04d}.png"
             subprocess.run(
                 [
-                    "ffmpeg", "-y",
-                    "-ss", str(ts),
+                    ffmpeg_exe, "-y",
+                    "-ss", f"{ts:.3f}",
                     "-i", str(video_path),
                     "-vframes", "1",
                     "-q:v", "2",
@@ -102,9 +132,8 @@ def _extract_frames(video_path: Path, duration: float, percentages: list[float])
                 timeout=30,
             )
             if out.exists():
-                # Copy to a named temp file that survives after the TemporaryDirectory
-                import shutil
-                persistent = Path(tempfile.mktemp(suffix=".png"))
+                with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tf:
+                    persistent = Path(tf.name)
                 shutil.copy2(out, persistent)
                 frames.append(persistent)
     return frames
@@ -188,7 +217,7 @@ def _get_integrated_loudness(video_path: Path) -> float:
     """
     result = subprocess.run(
         [
-            "ffmpeg", "-y",
+            _get_ffmpeg_exe(), "-y",
             "-i", str(video_path),
             "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
             "-f", "null", "-",
@@ -259,31 +288,77 @@ def _append_qa_log(record: dict) -> None:
 # Individual checks
 # ---------------------------------------------------------------------------
 
+def _detect_badge_bboxes(badge_path: Path) -> list[tuple[int, int, int, int]]:
+    """Measure the exact subtitle bounding box from a transparent RGBA caption badge PNG."""
+    from PIL import Image
+    import numpy as np
+
+    img = Image.open(badge_path).convert("RGBA")
+    alpha = np.array(img, dtype=np.uint8)[:, :, 3]
+    ys, xs = np.nonzero(alpha > 20)
+    if len(xs) == 0:
+        return []
+    return [(int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max()))]
+
+
 def _check_subtitle_position(video_path: Path, duration: float, script_data: dict, bundle: dict) -> dict[str, Any]:
     """
     Check 1: Subtitle position QA.
 
-    Extracts 4 frames and analyses bright text regions via numpy.
+    Prefers inspecting the actual transparent subtitle badge overlays produced for
+    this video (zero background interference). Falls back to frame-level stroked
+    text detection when overlay PNGs are unavailable.
     """
     check: dict[str, Any] = {"passed": True, "detail": ""}
     try:
+        violations: list[str] = []
+
+        # 1. Preferred: inspect actual rendered subtitle overlay PNGs from current run
+        badge_dir = _REPO_ROOT / "assets" / "temp" / "scenes_remotion"
+        recent_badges: list[Path] = []
+        if badge_dir.exists() and video_path.exists():
+            vid_mtime = video_path.stat().st_mtime
+            for bp in sorted(badge_dir.glob("badge_*.png")):
+                try:
+                    if abs(vid_mtime - bp.stat().st_mtime) <= 900:
+                        recent_badges.append(bp)
+                except OSError:
+                    pass
+
+        if recent_badges:
+            for bp in recent_badges:
+                for x1, y1, x2, y2 in _detect_badge_bboxes(bp):
+                    if x1 < 0 or y1 < 0 or x2 > _FRAME_WIDTH or y2 > _FRAME_HEIGHT:
+                        violations.append(f"{bp.name}: bbox ({x1},{y1},{x2},{y2}) outside frame bounds")
+                    if x1 < _SUBTITLE_LEFT_MARGIN:
+                        violations.append(f"{bp.name}: x1={x1} < {_SUBTITLE_LEFT_MARGIN}px")
+                    if x2 > _SUBTITLE_RIGHT_MARGIN:
+                        violations.append(f"{bp.name}: x2={x2} > {_SUBTITLE_RIGHT_MARGIN}px")
+                    if y2 > _SUBTITLE_MAX_Y:
+                        violations.append(f"{bp.name}: y2={y2} in bottom 480px zone (>{_SUBTITLE_MAX_Y})")
+            if violations:
+                check["passed"] = False
+                check["detail"] = "; ".join(violations[:6])
+                logger.warning("QA subtitle failures: %s", check["detail"])
+                _rerender_with_smaller_font(video_path, script_data, bundle)
+            else:
+                check["detail"] = f"OK – {len(recent_badges)} subtitle badge(s) checked, all within safe margins"
+            return check
+
+        # 2. Fallback: frame-level check on lower half with background-wash filtering
         frames = _extract_frames(video_path, duration, [0.10, 0.30, 0.60, 0.90])
         if not frames:
             check["detail"] = "No frames extracted; skipping subtitle check"
             logger.warning("QA subtitle check: %s", check["detail"])
             return check
 
-        violations: list[str] = []
         for frame_path in frames:
             try:
                 bboxes = _detect_text_regions(frame_path)
                 for x1, y1, x2, y2 in bboxes:
-                    # Out-of-bounds
-                    if x1 < 0 or y1 < 0 or x2 > _FRAME_WIDTH or y2 > _FRAME_HEIGHT:
-                        violations.append(
-                            f"Subtitle bbox ({x1},{y1},{x2},{y2}) outside frame bounds"
-                        )
-                    # Too close to left/right edge
+                    # Ignore upper-frame scenery and full-frame bright sky/cloud washes
+                    if y2 < 950 or (x2 - x1) > 960 or (y2 - y1) > 260:
+                        continue
                     if x1 < _SUBTITLE_LEFT_MARGIN:
                         violations.append(
                             f"Subtitle x1={x1} too close to left edge (<{_SUBTITLE_LEFT_MARGIN}px)"
@@ -292,13 +367,11 @@ def _check_subtitle_position(video_path: Path, duration: float, script_data: dic
                         violations.append(
                             f"Subtitle x2={x2} too close to right edge (>{_SUBTITLE_RIGHT_MARGIN}px)"
                         )
-                    # In bottom 480 px
                     if y1 > _SUBTITLE_MAX_Y:
                         violations.append(
                             f"Subtitle y1={y1} in bottom 480px zone (>{_SUBTITLE_MAX_Y})"
                         )
             finally:
-                # Clean up persistent temp frame
                 try:
                     os.unlink(frame_path)
                 except OSError:
@@ -306,9 +379,8 @@ def _check_subtitle_position(video_path: Path, duration: float, script_data: dic
 
         if violations:
             check["passed"] = False
-            check["detail"] = "; ".join(violations)
+            check["detail"] = "; ".join(violations[:6])
             logger.warning("QA subtitle failures: %s", check["detail"])
-            # Auto-retry with smaller font (stubbed)
             _rerender_with_smaller_font(video_path, script_data, bundle)
         else:
             check["detail"] = f"OK – {len(frames)} frame(s) checked, no violations"

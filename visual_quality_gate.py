@@ -41,7 +41,8 @@ load_dotenv()
 
 from autopilot_config import (
     GEMINI_MODELS,
-    BROWSER_HEADERS
+    BROWSER_HEADERS,
+    get_gemini_client,
 )
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
@@ -127,12 +128,10 @@ class VisualQualityGate:
             "}"
         )
 
+        client = get_gemini_client(GEMINI_API_KEY)
         for g_model in GEMINI_MODELS:
             try:
-                from google import genai
                 from google.genai import types
-
-                client = genai.Client(api_key=GEMINI_API_KEY)
                 with open(img_path, "rb") as f:
                     img_bytes = f.read()
 

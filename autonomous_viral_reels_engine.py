@@ -68,7 +68,8 @@ from autopilot_config import (
     SIMILARITY_THRESHOLD,
     COOLDOWNS,
     BROWSER_HEADERS,
-    GEMINI_MODELS
+    GEMINI_MODELS,
+    get_gemini_client,
 )
 from yt_variety import variety_engine
 import motion_clips
@@ -477,21 +478,21 @@ class TrendResearcher:
 
 
     @classmethod
-    def _generate_fresh_llm_topic(cls, recent_30: List[str]) -> Optional[Dict[str, Any]]:
+    def _generate_fresh_llm_topic(cls, recent_30: List[str], category_id: Optional[str] = None) -> Optional[Dict[str, Any]]:
+        cat_hint = f" in category '{category_id}'" if category_id else ""
         prompt = (
             "You are an investigative documentary researcher for viral science/history YouTube Shorts.\n"
             f"Here are the last 30 topics already used: {json.dumps(recent_30[:15])}\n"
-            "Generate 1 COMPLETELY NEW, verified, mind-blowing topic in Indian architectural enigmas, "
+            f"Generate 1 COMPLETELY NEW, verified, mind-blowing topic{cat_hint} in Indian architectural enigmas, "
             "bizarre biological phenomena, or epic historical paradoxes that is NOT in the used list.\n"
             "Respond ONLY with valid JSON:\n"
             "{\"topic\": \"...\", \"category\": \"...\", \"headline\": \"...\", \"paradox\": \"...\"}"
         )
         # Tier A: Gemini with resilient model pool
         if GEMINI_API_KEY:
-            for g_model in ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-2.5-flash-lite"]:
+            client = get_gemini_client(GEMINI_API_KEY)
+            for g_model in GEMINI_MODELS:
                 try:
-                    from google import genai
-                    client = genai.Client(api_key=GEMINI_API_KEY)
                     resp = client.models.generate_content(model=g_model, contents=prompt)
                     raw = resp.text.strip().replace("```json", "").replace("```", "").strip()
                     s, e = raw.find("{"), raw.rfind("}")
@@ -746,10 +747,9 @@ def generate_script_with_failover(topic_data: Any, bundle: Optional[Dict[str, An
     # Tier 1: Google Gemini Flash API (Confirmed models pool)
     # -------------------------------------------------------------------------
     if GEMINI_API_KEY:
-        for g_model in ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-2.5-flash-lite"]:
+        client = get_gemini_client(GEMINI_API_KEY)
+        for g_model in GEMINI_MODELS:
             try:
-                from google import genai
-                client = genai.Client(api_key=GEMINI_API_KEY)
                 resp = client.models.generate_content(
                     model=g_model,
                     contents=script_prompt
@@ -874,8 +874,8 @@ def generate_script_with_failover(topic_data: Any, bundle: Optional[Dict[str, An
 
     # Final Safety Net: Pre-crafted script from vault
     print("   [Script Fallback] Selecting pre-crafted master viral script.")
-    fallback = PRE_CRAFTED_SCRIPTS.get("The Lepakshi Hanging Pillar Gravity Paradox")
-    return _apply_critic_pass(fallback, topic_name, bundle=bundle) if fallback else data
+    fallback = PRE_CRAFTED_SCRIPTS.get("The Lepakshi Hanging Pillar Gravity Paradox") or next(iter(PRE_CRAFTED_SCRIPTS.values()))
+    return _apply_critic_pass(fallback, topic_name, bundle=bundle)
 
 
 class ScriptGenerator:
@@ -1001,7 +1001,10 @@ def _generate_procedural_fallback_frame(prompt: str, scene_idx: int, out_path: P
     return out_path
 
 
-def generate_scene_image_with_failover(prompt: str, scene_idx: int, topic_name: Optional[str] = None, allow_generic: bool = True) -> str:
+_USED_PEXELS_PHOTO_IDS = set()
+
+
+def generate_scene_image_with_failover(prompt: str, scene_idx: int, topic_name: Optional[str] = None, allow_generic: bool = True, visual_query: str = "") -> str:
     """
     allow_generic=False stops after the topic-relevant tiers (1-3) and returns "" instead of
     falling back to random/generic pictures (tiers 4-6), so the caller can choose a better fallback.
@@ -1043,18 +1046,38 @@ def generate_scene_image_with_failover(prompt: str, scene_idx: int, topic_name: 
     # -------------------------------------------------------------------------
     if PEXELS_API_KEY:
         try:
-            q = re.sub(r'[^a-zA-Z0-9 ]', '', clean_prompt.split(',')[0])[:50].strip() or "cinematic dramatic portrait"
-            p_url = f"https://api.pexels.com/v1/search?query={urllib.parse.quote(q)}&orientation=portrait&per_page=3"
+            q = (visual_query or "").strip()
+            if not q:
+                stop_words = {
+                    "masterpiece", "raw", "candid", "photograph", "shot", "kodak", "portra",
+                    "anamorphic", "lens", "arri", "alexa", "sensor", "focus", "film", "grain",
+                    "moody", "chiaroscuro", "lighting", "volumetric", "vertical", "cinematic",
+                    "hyper", "realism", "octane", "render", "style", "extreme", "macro",
+                    "ancient", "indian", "monolithic", "temple", "architecture", "dark",
+                    "investigative", "documentary", "noir", "aesthetic", "stylized", "graphic",
+                    "novel", "illustration", "high", "contrast", "dramatic", "scene", "different",
+                    "camera", "angle", "view", "detail",
+                }
+                subject_words = [
+                    w for w in re.findall(r'[a-zA-Z]{3,}', clean_prompt)
+                    if w.lower() not in stop_words
+                ]
+                q = " ".join(subject_words[:4]) or (topic_name[:40] if topic_name else "cinematic mystery")
+            p_url = f"https://api.pexels.com/v1/search?query={urllib.parse.quote(q[:50])}&orientation=portrait&per_page=15"
             pr = requests.get(p_url, headers={"Authorization": PEXELS_API_KEY}, timeout=12).json()
             photos = pr.get("photos", [])
             if photos:
-                p_img_url = photos[scene_idx % len(photos)]["src"].get("large2x") or photos[scene_idx % len(photos)]["src"].get("original")
+                fresh_photos = [ph for ph in photos if ph.get("id") not in _USED_PEXELS_PHOTO_IDS] or photos
+                chosen_photo = fresh_photos[scene_idx % len(fresh_photos)]
+                if chosen_photo.get("id"):
+                    _USED_PEXELS_PHOTO_IDS.add(chosen_photo["id"])
+                p_img_url = chosen_photo["src"].get("large2x") or chosen_photo["src"].get("original")
                 c = requests.get(p_img_url, headers=BROWSER_HEADERS, timeout=15).content
                 if len(c) > 20 * 1024:
                     with Image.open(_io.BytesIO(c)) as p_im:
                         p_im.convert("RGB").resize((1080, 1920), Image.Resampling.LANCZOS).save(target_path, quality=93)
                     if _validate_image_file(target_path):
-                        print(f"   [Tier 2: Pexels 4K Photo] Scene {scene_idx:02d} sourced ({target_path.stat().st_size // 1024} KB).")
+                        print(f"   [Tier 2: Pexels 4K Photo] Scene {scene_idx:02d} sourced via '{q}' ({target_path.stat().st_size // 1024} KB).")
                         return str(target_path)
         except Exception as e:
             print(f"   [Tier 2 Pexels Warning] {e}")
@@ -1155,12 +1178,16 @@ def _get_audio_duration_seconds(path: Path) -> float:
 
 
 async def _synthesize_edge_tts(text: str, voice: str, rate: str, out_path: Path) -> bool:
-    try:
-        tts = edge_tts.Communicate(text, voice, rate=rate)
-        await tts.save(str(out_path))
-        return out_path.exists() and out_path.stat().st_size > 2000
-    except Exception:
-        return False
+    for attempt in range(2):
+        try:
+            tts = edge_tts.Communicate(text, voice, rate=rate)
+            await tts.save(str(out_path))
+            if out_path.exists() and out_path.stat().st_size > 2000:
+                return True
+        except Exception:
+            if attempt == 0:
+                await asyncio.sleep(0.4)
+    return False
 
 
 def generate_voice_with_failover(text: str, out_path: Optional[Path] = None, voice_id: Optional[str] = None, rate: str = "+10%") -> str:
@@ -1228,6 +1255,20 @@ def generate_voice_with_failover(text: str, out_path: Optional[Path] = None, voi
         from gtts import gTTS
         tts = gTTS(text=clean_text, lang="hi", slow=False)
         tts.save(str(out_path))
+        # Apply speed factor via ffmpeg atempo when rate requests speedup (e.g. "+10%", "+22%")
+        m_rate = re.match(r"^\+?(\d+(?:\.\d+)?)%$", (rate or "").strip())
+        if m_rate:
+            pct = float(m_rate.group(1))
+            factor = 1.0 + pct / 100.0
+            if 1.02 <= factor <= 2.0:
+                sped_path = out_path.with_suffix(".sped.mp3")
+                ffmpeg_exe = get_ffmpeg_binary()
+                res_spd = subprocess.run(
+                    [ffmpeg_exe, "-y", "-i", str(out_path), "-filter:a", f"atempo={factor:.3f}", str(sped_path)],
+                    capture_output=True, text=True, timeout=30
+                )
+                if res_spd.returncode == 0 and sped_path.exists() and sped_path.stat().st_size > 1500:
+                    sped_path.replace(out_path)
         print("   [Tier 3: Local gTTS Hindi] Audio synthesized successfully.")
         return str(out_path)
     except Exception as e:
@@ -1298,7 +1339,7 @@ class RemotionVideoAssembler:
             base_size = 46 if smaller_font else 58
             max_chars = 18 if smaller_font else 20
             return render_caption_badge_v2(
-                text=text.strip().upper(),
+                text=text.strip(),
                 highlight_word=highlight_word,
                 out_png=out_png,
                 palette_id=palette_id,
@@ -1352,7 +1393,7 @@ class RemotionVideoAssembler:
         space_w = d.textbbox((0, 0), " ", font=font)[2]
         word_widths = [d.textbbox((0, 0), w, font=font)[2] - d.textbbox((0, 0), w, font=font)[0] for w in words]
         total_w = sum(word_widths) + space_w * (len(words) - 1)
-        x = max(90, min((W - total_w) // 2, 990))
+        x = max(96, min((W - total_w) // 2, 984 - total_w))
         y = 1200
 
         for idx, w in enumerate(words):
@@ -1389,6 +1430,17 @@ class RemotionVideoAssembler:
         temp_scenes_dir = TEMP_DIR / "scenes_remotion"
         temp_audio_dir.mkdir(parents=True, exist_ok=True)
         temp_scenes_dir.mkdir(parents=True, exist_ok=True)
+        # Clear stale badges/clips from previous runs so QA only inspects current artifacts
+        for stale in list(temp_scenes_dir.glob("badge_*.png")) + list(temp_scenes_dir.glob("clip_*.mp4")) + list(temp_scenes_dir.glob("anim*.mp4")):
+            try:
+                stale.unlink()
+            except OSError:
+                pass
+        for stale in list(temp_audio_dir.glob("scene_*.mp3")):
+            try:
+                stale.unlink()
+            except OSError:
+                pass
 
         # Narration per scene: use the scene's own narration when the script provides it,
         # otherwise fall back to splitting the full voiceover into sentences.
@@ -1421,6 +1473,23 @@ class RemotionVideoAssembler:
             scene_durations, scene_audio_files = _synthesize_all("+22%")
             total_duration = sum(scene_durations)
 
+        # Hard Shorts cap (<56s) via gentle ffmpeg atempo if still long
+        if total_duration > 55.0:
+            atempo = min(1.45, total_duration / 52.0)
+            print(f"   Video still {total_duration:.1f}s (>55s). Applying {atempo:.2f}x audio tempo to fit YouTube Shorts...")
+            new_durs = []
+            for a_path in scene_audio_files:
+                sped = a_path.with_suffix(".cap.mp3")
+                res_cap = subprocess.run(
+                    [self.ffmpeg_exe, "-y", "-i", str(a_path), "-filter:a", f"atempo={atempo:.3f}", str(sped)],
+                    capture_output=True, text=True, timeout=30
+                )
+                if res_cap.returncode == 0 and sped.exists() and sped.stat().st_size > 1500:
+                    sped.replace(a_path)
+                new_durs.append(max(2.0, _get_audio_duration_seconds(a_path) + 0.2))
+            scene_durations = new_durs
+            total_duration = sum(scene_durations)
+
         if total_duration < 30:
             print(f"⚠️ [Video Assembler] Video is only {total_duration:.1f}s (target 30-45s). Script was shorter than requested.")
         print(f"⏱️ [Video Assembler] Total Video Length: {total_duration:.2f}s (Target: 30-45 seconds)")
@@ -1432,14 +1501,16 @@ class RemotionVideoAssembler:
             "dramatic low angle", "aerial overhead view", "different lighting and time of day",
         ]
 
-        def _image_fn(prompt: str, scene_num: int, allow_generic: bool = True) -> str:
+        def _image_fn(prompt: str, scene_num: int, allow_generic: bool = True, visual_query: str = "") -> str:
             """
             Scene image with quality gate + uniqueness check: an image that looks like one used
             in ANY earlier video (or earlier in this one) is regenerated with a varied prompt.
             allow_generic=False -> only topic-relevant sources; raises if none is available.
             """
             def _gen(pr: str, i: int) -> str:
-                return generate_scene_image_with_failover(pr, i, allow_generic=allow_generic)
+                return generate_scene_image_with_failover(
+                    pr, i, topic_name=script_data.get("title", ""), allow_generic=allow_generic, visual_query=visual_query
+                )
 
             last = ""
             for attempt in range(4):
@@ -1485,7 +1556,7 @@ class RemotionVideoAssembler:
             badges = []
             for sub_i, cap in enumerate(cap_chunks):
                 b_png = temp_scenes_dir / f"badge_{idx + 1:02d}_{sub_i}.png"
-                self.render_caption_badge(cap.upper(), motion_clips.key_word(cap), b_png, caption_style=caption_style, smaller_font=smaller_font)
+                self.render_caption_badge(cap, motion_clips.key_word(cap), b_png, caption_style=caption_style, smaller_font=smaller_font)
                 badges.append(b_png)
 
             try:
@@ -1501,7 +1572,7 @@ class RemotionVideoAssembler:
                             badge_paths=badges,
                             out_path=out_scene_mp4,
                             work_dir=temp_scenes_dir,
-                            image_fn=lambda pr, n: _image_fn(pr, n, allow_generic=False),
+                            image_fn=lambda pr, n, vq=visual_query: _image_fn(pr, n, allow_generic=False, visual_query=vq),
                         )
                         stats = {"stock": 0, "image": 0, "animated": a_stats["animated"]}
                     except Exception as anim_err:
@@ -1517,7 +1588,7 @@ class RemotionVideoAssembler:
                         out_path=out_scene_mp4,
                         work_dir=temp_scenes_dir,
                         used_ids=used_clip_ids,
-                        image_fn=_image_fn,
+                        image_fn=lambda pr, n, vq=visual_query: _image_fn(pr, n, visual_query=vq),
                     )
                     stats["animated"] = 0
             except Exception as err:
@@ -1832,6 +1903,22 @@ def run_autonomous_viral_reels_engine(dry_run: bool = True) -> str:
         print("   Stopping gracefully to preserve YouTube quota. Next quota reset at 00:00 PT.")
         return ""
 
+    # Daily upload limit check (before expensive AI generation & rendering)
+    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    today_uploads = 0
+    videos_dir = BASE_DIR / "data" / "videos"
+    if videos_dir.exists():
+        for vf in videos_dir.glob("*.json"):
+            try:
+                vdata = json.loads(vf.read_text(encoding="utf-8"))
+                if vdata.get("youtube_video_id") and vdata.get("upload_time_utc", "").startswith(today_str):
+                    today_uploads += 1
+            except Exception:
+                pass
+    if not dry_run and today_uploads >= MAX_DAILY_UPLOADS:
+        print(f"🛑 [Daily Safety Limit] Max daily uploads ({MAX_DAILY_UPLOADS}) already reached today ({today_uploads} uploaded). Skipping render & upload.")
+        return ""
+
     # Variety Engine: Pick Production Bundle with full cooldowns
     bundle = variety_engine.pick_production_bundle()
     print("\n✨ [Variety Bundle Selected]:")
@@ -1882,27 +1969,13 @@ def run_autonomous_viral_reels_engine(dry_run: bool = True) -> str:
         print(f"   [QA Notice] QA check skipped: {qa_err}")
         qa_passed = True
 
-    # Daily upload limit check (Requirement 6: max 1 upload per day configurable)
-    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    today_uploads = 0
-    videos_dir = BASE_DIR / "data" / "videos"
-    if videos_dir.exists():
-        for vf in videos_dir.glob("*.json"):
-            try:
-                vdata = json.loads(vf.read_text(encoding="utf-8"))
-                if vdata.get("youtube_video_id") and vdata.get("upload_time_utc", "").startswith(today_str):
-                    today_uploads += 1
-            except Exception:
-                pass
-    if today_uploads >= MAX_DAILY_UPLOADS:
-        print(f"🛑 [Daily Safety Limit] Max daily uploads ({MAX_DAILY_UPLOADS}) reached for today ({today_uploads} already uploaded). Skipping upload.")
-        qa_passed = False
-
     # Step 6: YouTube Upload (if not dry_run)
     video_id = None
     if not dry_run:
         if not qa_passed:
-            print("🛑 [Upload Skipped] Pre-upload QA failed or daily upload limit reached. Video saved locally.")
+            print("🛑 [Upload Skipped] Pre-upload QA failed. Video saved locally.")
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                raise RuntimeError("Pre-upload QA failed in CI; aborting instead of silently skipping upload.")
         else:
             tags = [topic_data["topic"].split()[0], "Shorts", "Facts", "Mystery", "Science", "Viral"]
             desc = (
@@ -1938,30 +2011,21 @@ def run_autonomous_viral_reels_engine(dry_run: bool = True) -> str:
             print(f"   [Community Notice] {c_err}")
 
     # === RECIPE LOGGING ===
-    try:
-        from recipe_logger import log_recipe
-        script_len = sum(scene_durations) if 'scene_durations' in dir() else 0
-        # Try to get actual duration from rendered file
+    if video_id or dry_run:
         try:
-            import subprocess as _sp
-            dur_res = _sp.run([
-                assembler.ffmpeg_exe, "-v", "quiet", "-print_format", "json",
-                "-show_format", str(rendered_file)
-            ], capture_output=True, text=True, timeout=10)
-            script_len = float(json.loads(dur_res.stdout).get("format", {}).get("duration", 0))
-        except Exception:
-            pass
-        recipe_path = log_recipe(
-            video_id=video_id or f"dry_run_{int(time.time())}",
-            topic_data=topic_data,
-            script_data=script_data,
-            bundle=bundle,
-            script_length_sec=script_len,
-            youtube_video_id=video_id
-        )
-        print(f"📊 [Recipe] Logged to {recipe_path}")
-    except Exception as rl_err:
-        print(f"   [Recipe Notice] Logging skipped: {rl_err}")
+            from recipe_logger import log_recipe
+            script_len = _get_audio_duration_seconds(rendered_file)
+            recipe_path = log_recipe(
+                video_id=video_id or f"dry_run_{int(time.time())}",
+                topic_data=topic_data,
+                script_data=script_data,
+                bundle=bundle,
+                script_length_sec=script_len,
+                youtube_video_id=video_id
+            )
+            print(f"📊 [Recipe] Logged to {recipe_path}")
+        except Exception as rl_err:
+            print(f"   [Recipe Notice] Logging skipped: {rl_err}")
 
     meta = {
         "id": f"REELS_{int(time.time())}",

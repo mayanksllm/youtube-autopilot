@@ -72,11 +72,27 @@ MAX_SCRIPT_REVISIONS = int(os.environ.get("MAX_SCRIPT_REVISIONS", "2"))
 # 5. Gemini & AI Model Cascades
 # -----------------------------------------------------------------------------
 GEMINI_MODELS = [
-    "gemini-2.5-flash",
-    "gemini-2.0-flash",
-    "gemini-1.5-flash",
-    "gemini-2.5-flash-lite"
+    "gemini-3.6-flash",
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemini-3.8-flash",
 ]
+
+
+def get_gemini_client(api_key: str = ""):
+    """Build a Gemini client with short HTTP timeout and 1 retry so 503/504 fails fast."""
+    from google import genai
+    from google.genai import types
+    key = api_key or os.environ.get("GEMINI_API_KEY", "")
+    return genai.Client(
+        api_key=key,
+        http_options=types.HttpOptions(
+            timeout=25000,
+            retry_options=types.HttpRetryOptions(attempts=1),
+        ),
+    )
 
 # -----------------------------------------------------------------------------
 # 6. Global Browser User-Agent Header

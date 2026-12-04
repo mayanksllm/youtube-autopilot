@@ -46,7 +46,8 @@ from autopilot_config import (
     BASE_DIR,
     THUMBNAILS_DIR,
     BROWSER_HEADERS,
-    GEMINI_MODELS
+    GEMINI_MODELS,
+    get_gemini_client,
 )
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
@@ -140,6 +141,30 @@ class ThumbnailGenerator:
                 return img.resize((1280, 720), Image.Resampling.LANCZOS)
         except Exception as e:
             print(f"   [Thumb Bg Notice ({variant_id})]: {e}")
+
+        # Pexels 4K landscape fallback before procedural gradient
+        pexels_key = os.environ.get("PEXELS_API_KEY", "")
+        if pexels_key:
+            try:
+                import io
+                parts = [p.strip() for p in prompt.split(",") if p.strip()]
+                raw_q = parts[1] if len(parts) > 1 else (parts[0] if parts else "cinematic mystery")
+                q = re.sub(r"[^a-zA-Z0-9 ]", " ", raw_q).strip()[:40] or "cinematic mystery"
+                pr = requests.get(
+                    f"https://api.pexels.com/v1/search?query={urllib.parse.quote(q)}&orientation=landscape&per_page=8",
+                    headers={"Authorization": pexels_key},
+                    timeout=12,
+                ).json()
+                photos = pr.get("photos", [])
+                if photos:
+                    idx = {"v1": 0, "v2": 1, "v3": 2}.get(variant_id, 0) % len(photos)
+                    img_url = photos[idx]["src"].get("large2x") or photos[idx]["src"].get("original")
+                    img_bytes = requests.get(img_url, headers=BROWSER_HEADERS, timeout=15).content
+                    if len(img_bytes) > 20 * 1024:
+                        img = Image.open(io.BytesIO(img_bytes)).convert("RGB")
+                        return img.resize((1280, 720), Image.Resampling.LANCZOS)
+            except Exception as e:
+                print(f"   [Thumb Pexels Notice ({variant_id})]: {e}")
 
         # Procedural cinematic gradient fallback
         img = Image.new("RGB", (1280, 720), (15, 12, 28))
@@ -343,12 +368,10 @@ class ThumbnailGenerator:
         print(f"\n🧠 [Thumbnail Ranker] Evaluating {len(variants)} composition variants via Vision AI...")
 
         if GEMINI_API_KEY:
+            client = get_gemini_client(GEMINI_API_KEY)
             for g_model in GEMINI_MODELS:
                 try:
-                    from google import genai
                     from google.genai import types
-
-                    client = genai.Client(api_key=GEMINI_API_KEY)
                     contents = [
                         f"You are a YouTube CTR optimization algorithm. Topic: '{topic}'. "
                         "Evaluate these 3 thumbnail image variants. Which one has the highest click-through rate, "

@@ -78,11 +78,14 @@ def get_palette(palette_id: str) -> dict:
 
 
 def is_number_or_name(word: str) -> bool:
-    """Return True if word is a number or looks like a proper noun."""
+    """Return True if word is a number or a mixed-case proper noun (not ALL-CAPS)."""
     cleaned = re.sub(r"[^\w]", "", word)
-    return bool(re.match(r"^\d+", cleaned)) or (
-        len(cleaned) > 2 and cleaned[0].isupper()
-    )
+    if not cleaned:
+        return False
+    if re.match(r"^\d+", cleaned):
+        return True
+    # Only treat mixed-case capitalized words as proper nouns so ALL-CAPS captions aren't all enlarged
+    return len(cleaned) > 2 and cleaned[0].isupper() and not cleaned.isupper()
 
 
 # ---------------------------------------------------------------------------
@@ -103,29 +106,45 @@ def _load_font(size: int) -> ImageFont.FreeTypeFont:
 
 def _wrap_text(text: str, max_chars: int, max_lines: int) -> list[list[str]]:
     """
-    Split *text* into at most *max_lines* lines, each holding at most
-    *max_chars* characters. Returns a list of lists-of-words (one list per line).
+    Split *text* into at most *max_lines* balanced lines without dropping words.
     """
     words = text.split()
+    if not words:
+        return []
+    if max_lines <= 1 or len(" ".join(words)) <= max_chars or len(words) == 1:
+        return [words]
+
+    # Try balanced 2-line split first when max_lines == 2 so captions never drop words
+    if max_lines == 2:
+        total_chars = len(" ".join(words))
+        target = total_chars / 2.0
+        best_idx = 1
+        best_diff = float("inf")
+        running = 0
+        for idx in range(1, len(words)):
+            running += len(words[idx - 1]) + (1 if idx > 1 else 0)
+            diff = abs(running - target)
+            if diff < best_diff:
+                best_diff = diff
+                best_idx = idx
+        return [words[:best_idx], words[best_idx:]]
+
     lines: list[list[str]] = []
     current_line: list[str] = []
     current_len = 0
 
     for word in words:
         word_len = len(word)
-        # +1 for the space between words
         needed = current_len + word_len + (1 if current_line else 0)
-        if needed <= max_chars or not current_line:
+        if needed <= max_chars or not current_line or len(lines) + 1 >= max_lines:
             current_line.append(word)
             current_len = needed
         else:
             lines.append(current_line)
-            if len(lines) >= max_lines:
-                break
             current_line = [word]
             current_len = word_len
 
-    if current_line and len(lines) < max_lines:
+    if current_line:
         lines.append(current_line)
 
     return lines
@@ -184,69 +203,80 @@ def render_caption_badge_v2(
     stroke_color: tuple = palette["stroke_color"]
     stroke_width: int = palette["stroke_width"]
 
-    # Fonts
-    base_font = _load_font(base_font_size)
-    large_font = _load_font(int(base_font_size * 1.25))
+    # Safe horizontal and vertical bounds (leave room for stroke_width + margin)
+    safe_left = 96
+    safe_right = frame_width - 96
+    max_line_px = safe_right - safe_left - (stroke_width * 2)
 
-    # Wrap text into lines of words
+    # Wrap text into lines of words (keep original casing until measuring/drawing)
     lines_of_words = _wrap_text(text, max_chars_per_line, max_lines)
 
     # Create transparent RGBA image
     img = Image.new("RGBA", (frame_width, frame_height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
-    # Clamp y_position to safe range
-    y_pos = max(100, min(y_position, 1350))
-
-    # --- Render each line ---
-    line_height = int(base_font_size * 1.5)
+    # Measure and shrink font size if any line exceeds safe horizontal width
     highlight_norm = highlight_word.strip().lower()
+    fitted_size = base_font_size
+    measured_lines: list[tuple[list[tuple], int, int]] = []
 
-    for line_idx, word_list in enumerate(lines_of_words):
-        # Measure total line width to center it
-        total_width = 0
-        word_metrics: list[tuple] = []  # (word, font, fill, w, h)
-
-        for word in word_list:
-            word_clean = re.sub(r"[^\w]", "", word).lower()
-            if word_clean == highlight_norm or word.strip().lower() == highlight_norm:
-                chosen_font = base_font
-                chosen_color = highlight_color
-            elif is_number_or_name(word):
-                chosen_font = large_font
-                chosen_color = font_color
-            else:
-                chosen_font = base_font
-                chosen_color = font_color
-
-            bbox = draw.textbbox((0, 0), word, font=chosen_font)
-            w = bbox[2] - bbox[0]
-            h = bbox[3] - bbox[1]
-            word_metrics.append((word, chosen_font, chosen_color, w, h))
-            total_width += w
-
-        # Add inter-word spacing (use a space glyph width)
+    while fitted_size >= 28:
+        base_font = _load_font(fitted_size)
+        large_font = _load_font(int(fitted_size * 1.25))
         space_bbox = draw.textbbox((0, 0), " ", font=base_font)
-        space_w = space_bbox[2] - space_bbox[0]
-        gap_total = space_w * max(0, len(word_list) - 1)
-        total_width += gap_total
+        space_w = max(8, space_bbox[2] - space_bbox[0])
 
-        # Starting x — clamped to safe margins [90, 990]
+        candidate_lines = []
+        too_wide = False
+        for word_list in lines_of_words:
+            total_width = 0
+            word_metrics: list[tuple] = []
+            for word in word_list:
+                word_clean = re.sub(r"[^\w]", "", word).lower()
+                draw_word = word.upper()
+                if word_clean == highlight_norm or word.strip().lower() == highlight_norm:
+                    chosen_font = base_font
+                    chosen_color = highlight_color
+                elif is_number_or_name(word):
+                    chosen_font = large_font
+                    chosen_color = font_color
+                else:
+                    chosen_font = base_font
+                    chosen_color = font_color
+
+                bbox = draw.textbbox((0, 0), draw_word, font=chosen_font)
+                w = bbox[2] - bbox[0]
+                h = bbox[3] - bbox[1]
+                word_metrics.append((draw_word, chosen_font, chosen_color, w, h))
+                total_width += w
+            total_width += space_w * max(0, len(word_list) - 1)
+            if total_width > max_line_px:
+                too_wide = True
+            candidate_lines.append((word_metrics, total_width, space_w))
+
+        measured_lines = candidate_lines
+        if not too_wide:
+            break
+        fitted_size -= 4
+
+    line_height = int(fitted_size * 1.45)
+    total_text_h = line_height * max(1, len(measured_lines))
+    # Clamp y_position so all lines + stroke stay well above bottom 480px zone (y < 1440)
+    max_y_pos = max(100, 1420 - total_text_h - stroke_width)
+    y_pos = max(100, min(y_position, max_y_pos))
+
+    for line_idx, (word_metrics, total_width, space_w) in enumerate(measured_lines):
         start_x = (frame_width - total_width) // 2
-        start_x = max(90, min(start_x, 990))
-
-        # y for this line
+        start_x = max(safe_left, min(start_x, safe_right - total_width))
         y = y_pos + line_idx * line_height
 
         x = start_x
-        for word, chosen_font, chosen_color, w, h in word_metrics:
-            # Clamp x to [90, 990]
-            x_clamped = max(90, min(x, 990))
+        for draw_word, chosen_font, chosen_color, w, h in word_metrics:
             _draw_word_with_stroke(
                 draw,
-                x_clamped,
+                x,
                 y,
-                word,
+                draw_word,
                 chosen_font,
                 chosen_color,
                 stroke_color,

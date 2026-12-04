@@ -101,11 +101,11 @@ YOUTUBE_SCOPES = [
 PHOTOS_DIR.mkdir(parents=True, exist_ok=True)
 VIDEOS_DIR.mkdir(parents=True, exist_ok=True)
 
-# Initialize Gemini Client
-ai_client = genai.Client(api_key=GEMINI_API_KEY)
+from autopilot_config import GEMINI_MODELS as _CFG_GEMINI_MODELS, get_gemini_client
+ai_client = get_gemini_client(GEMINI_API_KEY)
 
 # Preferred active Gemini models in priority order
-GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
+GEMINI_MODELS = list(_CFG_GEMINI_MODELS)
 
 
 # =====================================================================

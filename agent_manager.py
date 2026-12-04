@@ -105,17 +105,11 @@ YOUTUBE_SCOPES = [
     "https://www.googleapis.com/auth/youtube.force-ssl"
 ]
 
-ai_client = genai.Client(api_key=GEMINI_API_KEY)
-PRIMARY_MODEL = "gemini-2.5-flash"
-FALLBACK_MODEL = "gemini-1.5-flash"
-GEMINI_MODELS_POOL = [
-    "gemini-2.5-flash",
-    "gemini-2.0-flash",
-    "gemini-1.5-flash",
-    "gemini-2.5-flash-lite",
-    "gemini-2.0-flash-lite",
-    "gemini-1.5-flash-8b"
-]
+from autopilot_config import GEMINI_MODELS, get_gemini_client
+ai_client = get_gemini_client(GEMINI_API_KEY)
+PRIMARY_MODEL = GEMINI_MODELS[0]
+FALLBACK_MODEL = GEMINI_MODELS[1]
+GEMINI_MODELS_POOL = list(GEMINI_MODELS)
 
 
 # ---------------------------------------------------------------------
@@ -460,7 +454,7 @@ def optimize_channel_seo(niche_description: str = "") -> str:
     """
 
     data = None
-    for model_name in [PRIMARY_MODEL, FALLBACK_MODEL, "gemini-2.0-flash-lite"]:
+    for model_name in GEMINI_MODELS_POOL:
         try:
             res = ai_client.models.generate_content(model=model_name, contents=prompt)
             raw = res.text.strip().replace("```json", "").replace("```", "").strip()

@@ -48,7 +48,8 @@ from autopilot_config import (
     BASE_DIR,
     BROWSER_HEADERS,
     GEMINI_MODELS,
-    SIMILARITY_THRESHOLD
+    SIMILARITY_THRESHOLD,
+    get_gemini_client,
 )
 from yt_variety import variety_engine
 
@@ -325,10 +326,9 @@ class TrendAggregator:
 
         # Tier 1: Gemini Flash Models
         if GEMINI_API_KEY:
+            client = get_gemini_client(GEMINI_API_KEY)
             for g_model in GEMINI_MODELS:
                 try:
-                    from google import genai
-                    client = genai.Client(api_key=GEMINI_API_KEY)
                     resp = client.models.generate_content(model=g_model, contents=prompt)
                     raw_text = resp.text.strip().replace("```json", "").replace("```", "").strip()
                     s, e = raw_text.find("{"), raw_text.rfind("}")
@@ -494,10 +494,9 @@ class TrendAggregator:
             "{\"topic\": \"...\", \"category\": \"...\", \"headline\": \"...\", \"paradox\": \"...\"}"
         )
         if GEMINI_API_KEY:
+            client = get_gemini_client(GEMINI_API_KEY)
             for g_model in GEMINI_MODELS:
                 try:
-                    from google import genai
-                    client = genai.Client(api_key=GEMINI_API_KEY)
                     resp = client.models.generate_content(model=g_model, contents=prompt)
                     raw_text = resp.text.strip().replace("```json", "").replace("```", "").strip()
                     s, e = raw_text.find("{"), raw_text.rfind("}")

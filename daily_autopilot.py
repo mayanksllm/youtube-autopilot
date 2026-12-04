@@ -108,7 +108,8 @@ ai_client = genai.Client(
         retry_options=types.HttpRetryOptions(attempts=1)
     )
 )
-GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-2.5-flash-lite"]
+from autopilot_config import GEMINI_MODELS as _CFG_GEMINI_MODELS
+GEMINI_MODELS = list(_CFG_GEMINI_MODELS)
 
 # ─── 10 Hindi batch topics (cycle through daily) ─────────────────────────────
 HINDI_BATCH_TOPICS = [
@@ -621,7 +622,7 @@ def _generate_mythology_storyboard(topic: str, deity: str) -> dict:
         " \"scenes\": [{\"scene_id\": 1, \"voiceover\": \"...\", \"subtitle_display\": \"...\","
         " \"highlight_words\": [...], \"pollinations_prompt\": \"...\"}]}"
     )
-    GEMINI_MODELS_LOCAL = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-2.5-flash-lite"]
+    GEMINI_MODELS_LOCAL = GEMINI_MODELS
     for model in GEMINI_MODELS_LOCAL:
         try:
             resp = ai_client.models.generate_content(model=model, contents=prompt)
