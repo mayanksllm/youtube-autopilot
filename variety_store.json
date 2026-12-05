@@ -1998,6 +1998,34 @@
         "Cinematic 3D hyper-realism, octane 3D render style, futuristic cyan holographic stress-line CAD telemetry projected onto ancient stone pillar demonstrating anti-seismic balance joint, high-tech archaeological inspection, vertical 9:16, 8k, dynamic lighting",
         "Cinematic 3D hyper-realism, octane 3D render style, extreme vertical panoramic vista of Lepakshi temple silhouette under starry cosmic night sky with deep purple nebula and glowing golden aura tracing the temple gopuram, vertical 9:16, 8k, dynamic lighting"
       ]
+    },
+    {
+      "timestamp": "2026-12-05 10:34:57",
+      "video_id": "I8LdCDTPM3A",
+      "topic": "The Brainless Dancing Paradox",
+      "title": "The Brainless Dancing Paradox 🤯 #Shorts",
+      "category": "bizarre_biology_anomalies",
+      "hook_format": "shocking_metric",
+      "visual_style": "cinematic_35mm_portra",
+      "camera_move": "dramatic_pull_out_reveal",
+      "caption_style": "white_green",
+      "voice": "hi_swara_expressive",
+      "music_mood": "mysterious_cyber_synth",
+      "thumbnail_layout": "top_header_banner",
+      "thumbnail_font": "modern_neo_grotesque",
+      "thumbnail_badge": "glowing_brackets",
+      "image_prompts": [
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16, extreme macro shot of a green male praying mantis head in a dark tropical forest, vertical 9:16",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16, modern biology lab with moody dim lighting looking at insect samples under microscope, vertical 9:16",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16, male praying mantis swaying rhythmically on a green leaf, dramatic shadows, vertical 9:16",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16, female praying mantis striking violently in macro detail, intense cinematic atmosphere, vertical 9:16",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16, motion blur close-up of decapitated praying mantis body performing intense erratic dance movements, vertical 9:16",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16, extreme macro detail of praying mantis abdomen nerve centers glowing subtly under light, vertical 9:16",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16, close up photograph of insect head internal neural pathways depicted in moody laboratory light, vertical 9:16",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16, ultra close up of mantis limbs twitching relentlessly on dark moss, vertical 9:16",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16, decapitated mantis moving endlessly under moonlight in dark jungle, volumetric light beams, vertical 9:16",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16, male praying mantis standing quietly right before the courtship ritual, mysterious mood, vertical 9:16"
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2082,7 +2110,8 @@
       "cyberpunk_neon_matrix",
       "3d_anatomical_zackd",
       "cinematic_35mm_portra",
-      "ancient_indian_monolith"
+      "ancient_indian_monolith",
+      "cinematic_35mm_portra"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2164,7 +2193,8 @@
       "negative_constraint",
       "impossible_claim_in_media_res",
       "direct_provocative_question",
-      "classified_declassified_reveal"
+      "classified_declassified_reveal",
+      "shocking_metric"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2246,7 +2276,8 @@
       "dramatic_pull_out_reveal",
       "dynamic_dutch_push",
       "ken_burns_slow_dolly_in",
-      "smooth_vertical_pedestal"
+      "smooth_vertical_pedestal",
+      "dramatic_pull_out_reveal"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2328,7 +2359,8 @@
       "white_yellow",
       "yellow_white",
       "yellow_white",
-      "white_cyan"
+      "white_cyan",
+      "white_green"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -2410,7 +2442,8 @@
       "epic_orchestral_crescendo",
       "ancient_tribal_reverberation",
       "suspense_ticking_clock",
-      "dark_sub_bass_pulse"
+      "dark_sub_bass_pulse",
+      "mysterious_cyber_synth"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -2492,7 +2525,8 @@
       "hi_swara_expressive",
       "hi_swara_expressive",
       "hi_madhur_dynamic",
-      "hi_madhur_dynamic"
+      "hi_madhur_dynamic",
+      "hi_swara_expressive"
     ],
     "category": [
       "bizarre_biology_anomalies",
@@ -2574,7 +2608,8 @@
       "bizarre_biology_anomalies",
       "how_it_actually_works",
       "high_stakes_heists_scandals",
-      "dark_psychology_behavior"
+      "dark_psychology_behavior",
+      "bizarre_biology_anomalies"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -2656,7 +2691,8 @@
       "top_header_banner",
       "split_bottom_contrast",
       "centered_punch",
-      "lower_third_bar"
+      "lower_third_bar",
+      "top_header_banner"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -2738,6 +2774,7 @@
       "impact_bebas",
       "cinematic_serif",
       "impact_bebas",
+      "modern_neo_grotesque",
       "modern_neo_grotesque"
     ],
     "thumbnail_badge": [
@@ -2820,11 +2857,12 @@
       "glowing_brackets",
       "caution_hazard_tape",
       "clean_minimalist",
-      "neon_pill_badge"
+      "neon_pill_badge",
+      "glowing_brackets"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-04",
+    "date": "2026-12-05",
     "used_units": 1651
   }
 }
