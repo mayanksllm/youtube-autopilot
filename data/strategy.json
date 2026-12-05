@@ -1,0 +1,33 @@
+{
+  "last_updated": "2026-12-05T14:49:19.710401+00:00",
+  "min_sample_size": 10,
+  "field_weights": {
+    "hook_type": {
+      "has_enough_data": false,
+      "options": {}
+    },
+    "length_bracket": {
+      "has_enough_data": false,
+      "options": {}
+    },
+    "visual_style": {
+      "has_enough_data": false,
+      "options": {}
+    },
+    "voice": {
+      "has_enough_data": false,
+      "options": {}
+    },
+    "ending_type": {
+      "has_enough_data": false,
+      "options": {}
+    },
+    "subtitle_style.color_palette": {
+      "has_enough_data": false,
+      "options": {}
+    }
+  },
+  "exploration_rate": 0.2,
+  "experiment_cycle": 1,
+  "current_experiment_field": null
+}
