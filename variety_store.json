@@ -2050,6 +2050,34 @@
         "Cinematic 3D hyper-realism, octane 3D render style, futuristic cyan holographic stress-line CAD telemetry projected onto ancient stone pillar demonstrating anti-seismic balance joint, high-tech archaeological inspection, vertical 9:16, 8k, dynamic lighting",
         "Cinematic 3D hyper-realism, octane 3D render style, extreme vertical panoramic vista of Lepakshi temple silhouette under starry cosmic night sky with deep purple nebula and glowing golden aura tracing the temple gopuram, vertical 9:16, 8k, dynamic lighting"
       ]
+    },
+    {
+      "timestamp": "2026-12-07 11:28:27",
+      "video_id": "Zvvnqhq5834",
+      "topic": "The Math That Catches Hidden Wealth",
+      "title": "Unexplained Wealth Ka Asli Sach 💸🔍 #Shorts",
+      "category": "how_it_actually_works",
+      "hook_format": "impossible_claim_in_media_res",
+      "visual_style": "cyberpunk_neon_matrix",
+      "camera_move": "dynamic_dutch_push",
+      "caption_style": "white_green",
+      "voice": "hi_swara_expressive",
+      "music_mood": "ancient_tribal_reverberation",
+      "thumbnail_layout": "centered_punch",
+      "thumbnail_font": "impact_bebas",
+      "thumbnail_badge": "clean_minimalist",
+      "image_prompts": [
+        "Cyberpunk futuristic concept art, neon cyan and electric magenta volumetric fog, rain-slicked reflective surfaces, Blade Runner 2049 aesthetic, intricate micro-circuitry, 8k vertical 9:16, a mysterious man silhouette in shadows, vertical 9:16",
+        "Cyberpunk futuristic concept art, neon cyan and electric magenta volumetric fog, rain-slicked reflective surfaces, Blade Runner 2049 aesthetic, intricate micro-circuitry, 8k vertical 9:16, holographic data streams, vertical 9:16",
+        "Cyberpunk futuristic concept art, neon cyan and electric magenta volumetric fog, rain-slicked reflective surfaces, Blade Runner 2049 aesthetic, intricate micro-circuitry, 8k vertical 9:16, close up of futuristic digital calculator, vertical 9:16",
+        "Cyberpunk futuristic concept art, neon cyan and electric magenta volumetric fog, rain-slicked reflective surfaces, Blade Runner 2049 aesthetic, intricate micro-circuitry, 8k vertical 9:16, rain of glowing currency symbols, vertical 9:16",
+        "Cyberpunk futuristic concept art, neon cyan and electric magenta volumetric fog, rain-slicked reflective surfaces, Blade Runner 2049 aesthetic, intricate micro-circuitry, 8k vertical 9:16, electronic digital scales, vertical 9:16",
+        "Cyberpunk futuristic concept art, neon cyan and electric magenta volumetric fog, rain-slicked reflective surfaces, Blade Runner 2049 aesthetic, intricate micro-circuitry, 8k vertical 9:16, glowing data files, vertical 9:16",
+        "Cyberpunk futuristic concept art, neon cyan and electric magenta volumetric fog, rain-slicked reflective surfaces, Blade Runner 2049 aesthetic, intricate micro-circuitry, 8k vertical 9:16, intense surveillance lens, vertical 9:16",
+        "Cyberpunk futuristic concept art, neon cyan and electric magenta volumetric fog, rain-slicked reflective surfaces, Blade Runner 2049 aesthetic, intricate micro-circuitry, 8k vertical 9:16, neon shards breaking, vertical 9:16",
+        "Cyberpunk futuristic concept art, neon cyan and electric magenta volumetric fog, rain-slicked reflective surfaces, Blade Runner 2049 aesthetic, intricate micro-circuitry, 8k vertical 9:16, scrolling mathematical symbols, vertical 9:16",
+        "Cyberpunk futuristic concept art, neon cyan and electric magenta volumetric fog, rain-slicked reflective surfaces, Blade Runner 2049 aesthetic, intricate micro-circuitry, 8k vertical 9:16, rainy dark city alley, vertical 9:16"
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2136,7 +2164,8 @@
       "cinematic_35mm_portra",
       "ancient_indian_monolith",
       "cinematic_35mm_portra",
-      "graphic_novel_neo_noir"
+      "graphic_novel_neo_noir",
+      "cyberpunk_neon_matrix"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2220,7 +2249,8 @@
       "direct_provocative_question",
       "classified_declassified_reveal",
       "shocking_metric",
-      "negative_constraint"
+      "negative_constraint",
+      "impossible_claim_in_media_res"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2304,7 +2334,8 @@
       "ken_burns_slow_dolly_in",
       "smooth_vertical_pedestal",
       "dramatic_pull_out_reveal",
-      "parallax_subtle_pan_right"
+      "parallax_subtle_pan_right",
+      "dynamic_dutch_push"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2388,7 +2419,8 @@
       "yellow_white",
       "white_cyan",
       "white_green",
-      "white_yellow"
+      "white_yellow",
+      "white_green"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -2472,7 +2504,8 @@
       "suspense_ticking_clock",
       "dark_sub_bass_pulse",
       "mysterious_cyber_synth",
-      "epic_orchestral_crescendo"
+      "epic_orchestral_crescendo",
+      "ancient_tribal_reverberation"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -2556,7 +2589,8 @@
       "hi_madhur_dynamic",
       "hi_madhur_dynamic",
       "hi_swara_expressive",
-      "hi_madhur_dynamic"
+      "hi_madhur_dynamic",
+      "hi_swara_expressive"
     ],
     "category": [
       "bizarre_biology_anomalies",
@@ -2640,7 +2674,8 @@
       "high_stakes_heists_scandals",
       "dark_psychology_behavior",
       "bizarre_biology_anomalies",
-      "unexplained_history_enigmas"
+      "unexplained_history_enigmas",
+      "how_it_actually_works"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -2724,7 +2759,8 @@
       "centered_punch",
       "lower_third_bar",
       "top_header_banner",
-      "split_bottom_contrast"
+      "split_bottom_contrast",
+      "centered_punch"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -2808,7 +2844,8 @@
       "impact_bebas",
       "modern_neo_grotesque",
       "modern_neo_grotesque",
-      "cinematic_serif"
+      "cinematic_serif",
+      "impact_bebas"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -2892,11 +2929,12 @@
       "clean_minimalist",
       "neon_pill_badge",
       "glowing_brackets",
-      "caution_hazard_tape"
+      "caution_hazard_tape",
+      "clean_minimalist"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-06",
+    "date": "2026-12-07",
     "used_units": 1651
   }
 }
