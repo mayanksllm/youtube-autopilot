@@ -108,6 +108,8 @@ jobs:
           # "animated" (3D parallax scenes), or "stock" (stock-video clips only).
           # Change it without code: repo Settings > Secrets and variables > Actions > Variables.
           VIDEO_VISUAL_MODE: ${{ vars.VIDEO_VISUAL_MODE || 'hybrid' }}
+          # Target output frame rate (30-60 FPS). Defaults to 60; override via Actions variable VIDEO_FPS.
+          VIDEO_FPS: ${{ vars.VIDEO_FPS || '60' }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           CLIENT_SECRETS_JSON: ${{ secrets.CLIENT_SECRETS_JSON }}
           YOUTUBE_CLIENT_SECRET_BASE64: ${{ secrets.YOUTUBE_CLIENT_SECRET_BASE64 }}

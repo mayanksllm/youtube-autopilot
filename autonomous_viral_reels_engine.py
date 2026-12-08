@@ -69,6 +69,7 @@ from autopilot_config import (
     COOLDOWNS,
     BROWSER_HEADERS,
     GEMINI_MODELS,
+    VIDEO_FPS,
     get_gemini_client,
 )
 from yt_variety import variety_engine
@@ -1489,7 +1490,7 @@ class RemotionVideoAssembler:
             raw_sentences = [voiceover_full]
 
         total_scenes = len(scenes)
-        print(f"\n🎬 [Video Assembler] Assembling reel across {total_scenes} scenes with failover cascades...")
+        print(f"\n🎬 [Video Assembler] Assembling reel across {total_scenes} scenes @ {VIDEO_FPS}fps with failover cascades...")
 
         temp_audio_dir = TEMP_DIR / "audio_remotion"
         temp_scenes_dir = TEMP_DIR / "scenes_remotion"
@@ -1707,12 +1708,13 @@ class RemotionVideoAssembler:
                     self.ffmpeg_exe, "-y",
                     "-loop", "1", "-i", str(img_path),
                     "-loop", "1", "-i", str(badges[0]),
-                    "-filter_complex", "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30[bg]; [bg][1:v]overlay=0:0[outv]",
+                    "-filter_complex", f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps={VIDEO_FPS}[bg]; [bg][1:v]overlay=0:0[outv]",
                     "-map", "[outv]",
                     "-t", f"{dur:.3f}",
                     "-c:v", "libx264",
                     "-preset", "veryfast",
                     "-pix_fmt", "yuv420p",
+                    "-r", str(VIDEO_FPS),
                     str(out_scene_mp4)
                 ]
                 subprocess.run(fb_cmd, capture_output=True, text=True, check=True)
@@ -1754,17 +1756,20 @@ class RemotionVideoAssembler:
         master_audio = temp_audio_dir / "master_remotion_audio.wav"
         self._mix_audio(scene_audio_files, actual_scene_durations, master_audio)
 
-        # Final Render with Cinematic Color Grade + Light 35mm Film Grain
-        print(f"🚀 [Video Assembler] Rendering master reel with color grade & grain: {output_file.name}...")
+        # Final Render with Cinematic Color Grade & Crisp Sharpen at target VIDEO_FPS
+        print(f"🚀 [Video Assembler] Rendering master {VIDEO_FPS}fps reel: {output_file.name}...")
         cmd_final = [
             self.ffmpeg_exe, "-y",
             "-i", str(raw_video),
             "-i", str(master_audio),
-            "-vf", "unsharp=5:5:0.6:5:5:0.0,eq=contrast=1.06:saturation=1.12:brightness=0.01,noise=c1s=6:c0f=u",
+            "-vf", "eq=contrast=1.05:saturation=1.10:brightness=0.01,unsharp=3:3:0.35:3:3:0.0",
             "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
             "-c:v", "libx264",
-            "-preset", "medium",
-            "-crf", "22",   # was 18: film grain on 30-60s of motion made files huge; YouTube re-encodes anyway
+            "-preset", "fast",
+            "-crf", "22",
+            "-pix_fmt", "yuv420p",
+            "-r", str(VIDEO_FPS),
+            "-movflags", "+faststart",
             "-c:a", "aac",
             "-b:a", "192k",
             "-shortest",

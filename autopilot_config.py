@@ -63,10 +63,23 @@ MIN_REMAINING_QUOTA_FOR_RUN = 1750
 MAX_REPLIES_PER_RUN = int(os.environ.get("MAX_REPLIES_PER_RUN", "5"))
 
 # -----------------------------------------------------------------------------
-# 4. Scriptwriter + Critic Quality Engine
+# 4. Scriptwriter + Critic Quality Engine & Video Output
 # -----------------------------------------------------------------------------
 CRITIC_MIN_SCORE = float(os.environ.get("CRITIC_MIN_SCORE", "7.0"))
 MAX_SCRIPT_REVISIONS = int(os.environ.get("MAX_SCRIPT_REVISIONS", "1"))
+
+
+def get_video_fps(default: int = 60) -> int:
+    """Return configured output FPS (clamped cleanly to 30-60 FPS)."""
+    raw = os.environ.get("VIDEO_FPS", str(default)).strip()
+    try:
+        val = int(float(raw))
+    except ValueError:
+        val = default
+    return max(30, min(60, val))
+
+
+VIDEO_FPS = get_video_fps(60)
 
 # -----------------------------------------------------------------------------
 # 5. Gemini & AI Model Cascades

@@ -23,10 +23,15 @@ from typing import Callable, List, Optional, Set
 
 import requests
 
+try:
+    from autopilot_config import VIDEO_FPS
+except Exception:
+    VIDEO_FPS = max(30, min(60, int(os.environ.get("VIDEO_FPS", "60") or 60)))
+
 PEXELS_API_KEY = os.environ.get("PEXELS_API_KEY", "")
 PIXABAY_API_KEY = os.environ.get("PIXABAY_API_KEY", "")
 
-W, H, FPS = 1080, 1920, 30
+W, H, FPS = 1080, 1920, VIDEO_FPS
 TARGET_SUBCLIP_SECONDS = 2.0   # average length of one cut
 MIN_SUBCLIP_SECONDS = 1.2
 
@@ -44,8 +49,11 @@ def _pick_pexels_file(video: dict) -> Optional[dict]:
         return None
     good = [f for f in files if (f.get("height") or 0) >= 1280 and (f.get("width") or 0) <= 1600]
     pool = good or [f for f in files if (f.get("height") or 0) >= 720] or files
-    # Smallest adequate file keeps downloads fast
-    pool.sort(key=lambda f: (f.get("height") or 0) * (f.get("width") or 0))
+    # When targeting 48-60fps output, prefer native high-FPS renditions first, then smallest adequate size
+    if FPS >= 48:
+        pool.sort(key=lambda f: (0 if (f.get("fps") or 0) >= 48 else 1, (f.get("height") or 0) * (f.get("width") or 0)))
+    else:
+        pool.sort(key=lambda f: (f.get("height") or 0) * (f.get("width") or 0))
     return pool[0]
 
 
@@ -160,7 +168,7 @@ def _run(cmd: List[str]) -> None:
 
 
 def _encode_args() -> List[str]:
-    return ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS)]
+    return ["-an", "-c:v", "libx264", "-preset", "superfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS)]
 
 
 def _video_subclip(ffmpeg: str, src: Path, src_dur: float, sub_dur: float, badge: Optional[Path], out: Path, variant: int = 0) -> None:
@@ -168,7 +176,7 @@ def _video_subclip(ffmpeg: str, src: Path, src_dur: float, sub_dur: float, badge
     max_start = max(0.0, src_dur - sub_dur - 0.15)
     start = random.uniform(0.0, max_start) if max_start > 0 else 0.0
     loop_args = ["-stream_loop", "-1"] if src_dur < sub_dur + 0.15 else []
-    # Varied push-in / pull-out / drift on top of real motion keeps cuts visually distinct
+    # Varied push-in / pull-out / drift at target FPS keeps cuts fluid and visually distinct
     frames = max(2, int(sub_dur * FPS))
     motion_modes = [
         f"zoompan=z='1+0.06*on/{frames}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS}",
@@ -176,9 +184,9 @@ def _video_subclip(ffmpeg: str, src: Path, src_dur: float, sub_dur: float, badge
         f"zoompan=z='1.06':d=1:x='(iw-iw/zoom)*on/{frames}':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS}",
     ]
     zp = motion_modes[variant % len(motion_modes)]
+    ow, oh = int(W * 1.08), int(H * 1.08)
     vf = (
-        f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FPS},"
-        f"scale={int(W*1.08)}:{int(H*1.08)},"
+        f"[0:v]scale={ow}:{oh}:force_original_aspect_ratio=increase,crop={ow}:{oh},setsar=1,fps={FPS},"
         f"{zp}[bg]"
     )
     if badge is not None:

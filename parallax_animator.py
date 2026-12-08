@@ -25,8 +25,12 @@ import numpy as np
 from PIL import Image
 
 from motion_clips import _concat
+try:
+    from autopilot_config import VIDEO_FPS
+except Exception:
+    VIDEO_FPS = max(30, min(60, int(os.environ.get("VIDEO_FPS", "60") or 60)))
 
-W, H, FPS = 1080, 1920, 30
+W, H, FPS = 1080, 1920, VIDEO_FPS
 PARALLAX_PIXELS = 34.0   # max shift of the nearest vs farthest layer
 DEPTH_MODEL = os.environ.get("DEPTH_MODEL", "depth-anything/Depth-Anything-V2-Small-hf")
 
@@ -160,7 +164,7 @@ def _encode_frames(ffmpeg: str, frames: Iterator[np.ndarray], n: int, badge: Opt
     if badge is not None:
         cmd += ["-loop", "1", "-i", str(badge),
                 "-filter_complex", "[0:v][1:v]overlay=0:0:shortest=1[outv]", "-map", "[outv]"]
-    cmd += ["-frames:v", str(n), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+    cmd += ["-frames:v", str(n), "-an", "-c:v", "libx264", "-preset", "superfast", "-crf", "18",
             "-pix_fmt", "yuv420p", "-r", str(FPS), str(out)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     try:
