@@ -2078,6 +2078,30 @@
         "Cyberpunk futuristic concept art, neon cyan and electric magenta volumetric fog, rain-slicked reflective surfaces, Blade Runner 2049 aesthetic, intricate micro-circuitry, 8k vertical 9:16, scrolling mathematical symbols, vertical 9:16",
         "Cyberpunk futuristic concept art, neon cyan and electric magenta volumetric fog, rain-slicked reflective surfaces, Blade Runner 2049 aesthetic, intricate micro-circuitry, 8k vertical 9:16, rainy dark city alley, vertical 9:16"
       ]
+    },
+    {
+      "timestamp": "2026-12-08 00:20:20",
+      "video_id": "kf4HKROyjB4",
+      "topic": "The Ocean Floor's Toxic Lakes",
+      "title": "Samundar ke andar maut ka pool! 🌊💀 #Shorts",
+      "category": "deep_ocean_abyss",
+      "hook_format": "direct_provocative_question",
+      "visual_style": "national_geographic_macro",
+      "camera_move": "ken_burns_slow_dolly_in",
+      "caption_style": "yellow_white",
+      "voice": "hi_swara_expressive",
+      "music_mood": "suspense_ticking_clock",
+      "thumbnail_layout": "lower_third_bar",
+      "thumbnail_font": "cinematic_serif",
+      "thumbnail_badge": "neon_pill_badge",
+      "image_prompts": [
+        "National Geographic 8K Macro Wildlife shot of a deadly underwater brine pool on the dark ocean floor.",
+        "National Geographic 8K Macro Wildlife shot showing shimmering dense salty brine layers underwater.",
+        "National Geographic 8K Macro Wildlife shot of dead marine creatures near a toxic underwater lake edge.",
+        "National Geographic 8K Macro Wildlife shot of preserved dead crabs resting on a brine pool border.",
+        "National Geographic 8K Macro Wildlife shot of a dark eerie alien-like landscape at the ocean bottom.",
+        "National Geographic 8K Macro Wildlife cinematic shot of swirling toxic brine water currents in the deep sea."
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2165,7 +2189,8 @@
       "ancient_indian_monolith",
       "cinematic_35mm_portra",
       "graphic_novel_neo_noir",
-      "cyberpunk_neon_matrix"
+      "cyberpunk_neon_matrix",
+      "national_geographic_macro"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2250,7 +2275,8 @@
       "classified_declassified_reveal",
       "shocking_metric",
       "negative_constraint",
-      "impossible_claim_in_media_res"
+      "impossible_claim_in_media_res",
+      "direct_provocative_question"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2335,7 +2361,8 @@
       "smooth_vertical_pedestal",
       "dramatic_pull_out_reveal",
       "parallax_subtle_pan_right",
-      "dynamic_dutch_push"
+      "dynamic_dutch_push",
+      "ken_burns_slow_dolly_in"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2420,7 +2447,8 @@
       "white_cyan",
       "white_green",
       "white_yellow",
-      "white_green"
+      "white_green",
+      "yellow_white"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -2505,7 +2533,8 @@
       "dark_sub_bass_pulse",
       "mysterious_cyber_synth",
       "epic_orchestral_crescendo",
-      "ancient_tribal_reverberation"
+      "ancient_tribal_reverberation",
+      "suspense_ticking_clock"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -2590,6 +2619,7 @@
       "hi_madhur_dynamic",
       "hi_swara_expressive",
       "hi_madhur_dynamic",
+      "hi_swara_expressive",
       "hi_swara_expressive"
     ],
     "category": [
@@ -2675,7 +2705,8 @@
       "dark_psychology_behavior",
       "bizarre_biology_anomalies",
       "unexplained_history_enigmas",
-      "how_it_actually_works"
+      "how_it_actually_works",
+      "deep_ocean_abyss"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -2760,7 +2791,8 @@
       "lower_third_bar",
       "top_header_banner",
       "split_bottom_contrast",
-      "centered_punch"
+      "centered_punch",
+      "lower_third_bar"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -2845,7 +2877,8 @@
       "modern_neo_grotesque",
       "modern_neo_grotesque",
       "cinematic_serif",
-      "impact_bebas"
+      "impact_bebas",
+      "cinematic_serif"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -2930,11 +2963,12 @@
       "neon_pill_badge",
       "glowing_brackets",
       "caution_hazard_tape",
-      "clean_minimalist"
+      "clean_minimalist",
+      "neon_pill_badge"
     ]
   },
   "quota_tracking": {
     "date": "2026-12-07",
-    "used_units": 1651
+    "used_units": 3302
   }
 }
