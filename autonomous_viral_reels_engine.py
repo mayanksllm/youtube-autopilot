@@ -102,10 +102,11 @@ MAX_VIDEO_SECONDS = 45.0
 MAX_DAILY_UPLOADS = int(os.environ.get("MAX_DAILY_UPLOADS", "1"))
 
 # How scenes are animated (all free):
-#   "animated" (default) - AI scene image + depth-parallax 3D camera moves (Zack D-style look);
-#                          falls back to stock footage per scene if no relevant image is available
+#   "hybrid" (default)   - Real HD moving stock video matched to each scene's narration first;
+#                          falls back per-scene to 3D-parallax topic-matched AI/photo animation
+#   "animated"           - AI scene image + depth-parallax 3D camera moves
 #   "stock"              - real stock-video clips (Pexels/Pixabay)
-VISUAL_MODE = os.environ.get("VIDEO_VISUAL_MODE", "animated").strip().lower()
+VISUAL_MODE = os.environ.get("VIDEO_VISUAL_MODE", "hybrid").strip().lower()
 
 # API Keys & Configurations
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
@@ -532,45 +533,107 @@ PRE_CRAFTED_SCRIPTS = {
     "The Lepakshi Hanging Pillar Gravity Paradox": {
         "title": "Lepakshi Ka Hawa Me Latakta Khamba 🏛️ #Shorts #Mystery",
         "duration": "30-45 seconds",
+        "topic_meta": {
+            "topic": "The Lepakshi Hanging Pillar Gravity Paradox",
+            "category": "unexplained_history_enigmas",
+            "headline": "A 16th-century stone temple pillar hangs in mid-air with cloth sliding freely underneath.",
+        },
         "voiceover_clean": (
             "Sattar ton ka thos pathar bina zameen ko chuye hawa me kaise latak sakta hai! "
-            "Yeh hai Andhra Pradesh ka 500 saal purana Lepakshi mandir, jahan ek khamba zameen se poori tarah utha hua hai! "
+            "Yeh hai Andhra Pradesh ka 500 saal purana Lepakshi mandir, jahan ek khamba zameen se utha hua hai! "
             "Log iske neeche se kapda aur akhbaar nikaalte hain aur wo kahin nahi atakta. "
-            "Ek British engineer ne is khambe ko hatane ki koshish ki, lekin poori mandir ki chhat hilti dekh wo khaufzada ho gaya. "
-            "Ancient builders ne isme aisi invisible earthquake load-bearing physics daali hai jo modern engineers ko bhi chaunka deti hai. "
-            "Aur sabse hairani ki baat ye hai ki is 70 ton ke khambe ke neeche..."
+            "1902 me ek British engineer ne is khambe ko hilane ki koshish ki, toh poori mandir ki chhat hilne lagi! "
+            "Ancient builders ne isme aisi seismic load-bearing physics daali jo modern engineers ko bhi hairan kar deti hai. "
+            "Par aaj bhi log sochte hain ki is 70 ton ke khambe ke neeche..."
         ),
         "pinned_comment": "Kya aapko lagta hai pracheen Bharat ke paas aisi takneek thi jo aaj kho chuki hai? Comment me batao! 👇 #shorts",
         "scenes": [
-            {"id": 1, "prompt": "Cinematic 3D hyper-realism, octane 3D render style, extreme macro shot of the base of an ancient carved monolithic stone pillar floating 2 inches above a smooth granite floor, visible gap with dramatic dust particles, vertical 9:16, 8k, dynamic dramatic volumetric lighting, ancient Sanskrit carvings"},
-            {"id": 2, "prompt": "Cinematic 3D hyper-realism, octane 3D render style, majestic wide eye-level perspective inside Veerabhadra temple at Lepakshi, towering Vijayanagara stone pillars, flickering brass oil lamps casting warm amber glow on dark weathered stone, vertical 9:16, 8k, dynamic lighting"},
-            {"id": 3, "prompt": "Cinematic 3D hyper-realism, octane 3D render style, low-angle dynamic close-up of a crimson silk cloth smoothly sliding completely underneath the floating stone pillar without touching the floor, ray-traced shadows, vertical 9:16, 8k, dynamic volumetric lighting"},
-            {"id": 4, "prompt": "Cinematic 3D hyper-realism, octane 3D render style, historical colonial engineer in 1800s trying to move the hanging pillar with iron crowbars, ceiling stones groaning with dynamic dust falling from above, high-contrast cinematic chiaroscuro lighting, vertical 9:16, 8k, dynamic camera angle"},
-            {"id": 5, "prompt": "Cinematic 3D hyper-realism, octane 3D render style, futuristic cyan holographic stress-line CAD telemetry projected onto ancient stone pillar demonstrating anti-seismic balance joint, high-tech archaeological inspection, vertical 9:16, 8k, dynamic lighting"},
-            {"id": 6, "prompt": "Cinematic 3D hyper-realism, octane 3D render style, extreme vertical panoramic vista of Lepakshi temple silhouette under starry cosmic night sky with deep purple nebula and glowing golden aura tracing the temple gopuram, vertical 9:16, 8k, dynamic lighting"}
+            {"id": 1, "narration": "Sattar ton ka thos pathar bina zameen ko chuye hawa me kaise latak sakta hai!", "visual_query": "ancient stone temple pillar", "prompt": "Extreme macro shot of the base of an ancient carved stone temple pillar hovering slightly above a granite floor, golden sunbeam illuminating the narrow gap underneath, photorealistic, vertical 9:16, 8k"},
+            {"id": 2, "narration": "Yeh hai Andhra Pradesh ka 500 saal purana Lepakshi mandir, jahan ek khamba zameen se utha hua hai!", "visual_query": "indian stone temple architecture", "prompt": "Wide interior view of ancient South Indian Vijayanagara carved stone temple corridor, warm brass oil lamps glowing against weathered granite pillars, photorealistic cinematic lighting, vertical 9:16, 8k"},
+            {"id": 3, "narration": "Log iske neeche se kapda aur akhbaar nikaalte hain aur wo kahin nahi atakta.", "visual_query": "crimson silk fabric stone", "prompt": "Close-up of a bright red silk cloth sliding cleanly through a narrow sunlit gap beneath a heavy carved granite pillar, realistic stone floor reflections, vertical 9:16, 8k"},
+            {"id": 4, "narration": "1902 me ek British engineer ne is khambe ko hilane ki koshish ki, toh poori mandir ki chhat hilne lagi!", "visual_query": "old carved stone ceiling", "prompt": "Low-angle dramatic view looking up at massive interlocking stone ceiling beams inside an ancient temple with fine dust falling in sunbeams, moody architectural photography, vertical 9:16, 8k"},
+            {"id": 5, "narration": "Ancient builders ne isme aisi seismic load-bearing physics daali jo modern engineers ko bhi hairan kar deti hai.", "visual_query": "architectural blueprint stone structure", "prompt": "Architectural stone column cross-section showing interlocking roof weight distribution inside an ancient Indian monument, crisp photorealistic daylight, vertical 9:16, 8k"},
+            {"id": 6, "narration": "Par aaj bhi log sochte hain ki is 70 ton ke khambe ke neeche...", "visual_query": "ancient temple sunset silhouette", "prompt": "Majestic ancient South Indian stone temple gopuram silhouette against warm golden twilight sky, cinematic wide shot, vertical 9:16, 8k"},
         ]
     },
     "The Pistol Shrimp 8000K Sonoluminescence Paradox": {
         "title": "Suraj Se Bhi Zyada Garam Jheenga 🦐🔥 #Shorts #Science",
         "duration": "30-45 seconds",
+        "topic_meta": {
+            "topic": "The Pistol Shrimp 8000K Sonoluminescence Paradox",
+            "category": "bizarre_biology_anomalies",
+            "headline": "A 2-inch shrimp snaps its claw to create a bubble hotter than the surface of the Sun.",
+        },
         "voiceover_clean": (
             "Suraj se bhi zyada garam aag paida karta hai samandar me chhipa ye do inch ka jheenga! "
             "Jab Pistol Shrimp apna claw 100 kilometer prati ghante ki speed se band karta hai, toh ek microscopic bubble banta hai! "
             "Yeh bubble itni tez collapse hota hai ki andar ka temperature 8,000 Kelvin tak pahunch jata hai! "
-            "Yeh sooraj ki satah se bhi zyada garam hai aur isse real light flash nikalta hai jise Sonoluminescence kehte hain! "
-            "Iski paida ki hui 218 decibel shockwave shikar ko behosh kar deti hai. "
+            "Isse ek asli light flash nikalta hai jise science me Sonoluminescence kehte hain! "
+            "Iski 218 decibel shockwave shikar ko ek second me behosh kar deti hai. "
             "Aur sabse hairatangez baat ye hai ki samandar ki gehraiyon me..."
         ),
-        "pinned_comment": "Kya aapko pata tha ki ek chhota sa jheenga suraj se zyada heat bana sakta hai? Like karein agar nayi jaankari mili! 👇 #shorts",
+        "pinned_comment": "Kya aapko pata tha ki ek chhota sa jheenga suraj se zyada heat bana sakta hai? Comments me batayein! 👇 #shorts",
         "scenes": [
-            {"id": 1, "prompt": "Cinematic 3D hyper-realism, octane 3D render style, extreme macro shot of an incandescent glowing orange and electric blue Pistol Shrimp claw underwater, miniature underwater solar flare sparks, vertical 9:16, 8k, dynamic volumetric lighting"},
-            {"id": 2, "prompt": "Cinematic 3D hyper-realism, octane 3D render style, high-speed macro freeze frame of claw snapping shut with high-velocity water jet creating a vacuum cavitation bubble, refracted water optics, vertical 9:16, 8k, dynamic lighting"},
-            {"id": 3, "prompt": "Cinematic 3D hyper-realism, octane 3D render style, microscopic cross-section diagram of cavitation bubble collapsing under extreme pressure, incandescent white-hot core temperature visualization, vertical 9:16, 8k, dynamic lighting"},
-            {"id": 4, "prompt": "Cinematic 3D hyper-realism, octane 3D render style, brilliant flash of blue-white light illuminating the pitch black deep sea abyssal ocean floor, sonoluminescence burst, vertical 9:16, 8k, volumetric deep sea lighting"},
-            {"id": 5, "prompt": "Cinematic 3D hyper-realism, octane 3D render style, visual acoustic shockwave rings expanding through seawater stunning passing oceanic prey, rippling kinetic pressure waves, vertical 9:16, 8k, dynamic lighting"},
-            {"id": 6, "prompt": "Cinematic 3D hyper-realism, octane 3D render style, panoramic vertical perspective of abyssal ocean trench with glowing bioluminescent creatures swimming into the deep blue abyss, vertical 9:16, 8k, dynamic lighting"}
+            {"id": 1, "narration": "Suraj se bhi zyada garam aag paida karta hai samandar me chhipa ye do inch ka jheenga!", "visual_query": "colorful shrimp underwater", "prompt": "National Geographic macro photograph of a vibrant snapping shrimp underwater on a coral reef, glowing orange and blue claw, crystal clear seawater, vertical 9:16, 8k"},
+            {"id": 2, "narration": "Jab Pistol Shrimp apna claw 100 kilometer prati ghante ki speed se band karta hai, toh ek microscopic bubble banta hai!", "visual_query": "underwater air bubbles macro", "prompt": "High-speed underwater macro freeze-frame of a shimmering cavitation air bubble jetting forward in deep blue ocean water, sharp water refraction, vertical 9:16, 8k"},
+            {"id": 3, "narration": "Yeh bubble itni tez collapse hota hai ki andar ka temperature 8,000 Kelvin tak pahunch jata hai!", "visual_query": "glowing plasma fire underwater", "prompt": "Extreme macro underwater visualization of a collapsing glowing white-hot plasma bubble surrounded by dark ocean water, intense heat shimmer, vertical 9:16, 8k"},
+            {"id": 4, "narration": "Isse ek asli light flash nikalta hai jise science me Sonoluminescence kehte hain!", "visual_query": "blue light underwater ocean", "prompt": "Brilliant flash of electric blue-white light bursting in dark deep ocean water, dramatic underwater bioluminescent lighting, vertical 9:16, 8k"},
+            {"id": 5, "narration": "Iski 218 decibel shockwave shikar ko ek second me behosh kar deti hai.", "visual_query": "ocean fish coral reef", "prompt": "Rippling underwater pressure shockwave rings moving across a coral reef toward small fish, crisp marine documentary photography, vertical 9:16, 8k"},
+            {"id": 6, "narration": "Aur sabse hairatangez baat ye hai ki samandar ki gehraiyon me...", "visual_query": "deep blue ocean underwater", "prompt": "Deep blue abyssal ocean sunlight rays piercing downward through dark water, cinematic underwater wide shot, vertical 9:16, 8k"},
         ]
-    }
+    },
+    "The Iron Pillar of Delhi 1600-Year Corrosion Paradox": {
+        "title": "1600 Saal Baad Bhi Kyun Nahi Laga Is Lohe Me Zang? 🏛️⚡ #Shorts",
+        "duration": "30-45 seconds",
+        "topic_meta": {
+            "topic": "The Iron Pillar of Delhi 1600-Year Corrosion Paradox",
+            "category": "unexplained_history_enigmas",
+            "headline": "A 6-ton iron pillar forged in 400 CE stands in monsoon rain for 1,600 years without rusting.",
+        },
+        "voiceover_clean": (
+            "1600 saal ki baarish aur dhoop ke baad bhi Delhi ke is 6 ton lohe par ek boond zang nahi laga! "
+            "400 CE me bana ye Iron Pillar modern steel ke saare rules tod deta hai. "
+            "Aam loha kuch hi mahino me kharab ho jata hai, par ye pillar aaj bhi bilkul saaf khada hai! "
+            "IIT Kanpur ke scientists ne jab iska test kiya, toh unhe high phosphorus ki ek natural protective layer mili! "
+            "Ye misawite layer har baarish me khud ko aur mazboot bana leti hai. "
+            "Aur sabse badi paheli ye hai ki 1600 saal pehle..."
+        ),
+        "pinned_comment": "Kya ancient Indian metallurgy modern science se aage thi? Apni rai comments me likhein! 👇 #shorts",
+        "scenes": [
+            {"id": 1, "narration": "1600 saal ki baarish aur dhoop ke baad bhi Delhi ke is 6 ton lohe par ek boond zang nahi laga!", "visual_query": "ancient iron pillar monument", "prompt": "Dramatic upward view of the tall dark forged Iron Pillar standing in historic courtyard in Delhi under moody sky, photorealistic photography, vertical 9:16, 8k"},
+            {"id": 2, "narration": "400 CE me bana ye Iron Pillar modern steel ke saare rules tod deta hai.", "visual_query": "historic sandstone courtyard india", "prompt": "Historic Qutb complex sandstone arches framing a tall dark metallic pillar in warm golden afternoon light, photorealistic travel photography, vertical 9:16, 8k"},
+            {"id": 3, "narration": "Aam loha kuch hi mahino me kharab ho jata hai, par ye pillar aaj bhi bilkul saaf khada hai!", "visual_query": "rusty metal surface closeup", "prompt": "Close-up macro comparison showing flaky orange rusted iron next to smooth dark uncorroded wrought iron metal surface, sharp studio lighting, vertical 9:16, 8k"},
+            {"id": 4, "narration": "IIT Kanpur ke scientists ne jab iska test kiya, toh unhe high phosphorus ki ek natural protective layer mili!", "visual_query": "science laboratory microscope metal", "prompt": "Modern metallurgical scientist inspecting dark metal alloy sample under bright laboratory microscope, crisp clean photography, vertical 9:16, 8k"},
+            {"id": 5, "narration": "Ye misawite layer har baarish me khud ko aur mazboot bana leti hai.", "visual_query": "raindrops falling dark metal", "prompt": "Macro shot of fresh monsoon raindrops beading cleanly on smooth dark unrusted iron surface without staining, cinematic lighting, vertical 9:16, 8k"},
+            {"id": 6, "narration": "Aur sabse badi paheli ye hai ki 1600 saal pehle...", "visual_query": "sunset historic monument silhouette", "prompt": "Silhouette of an ancient Indian monumental pillar against dramatic sunset clouds, cinematic wide photography, vertical 9:16, 8k"},
+        ]
+    },
+    "The Mariana Trench Challenger Deep Pressure Paradox": {
+        "title": "Samandar Ki Wo Gehrai Jahan Titanium Bhi Pighal Jata Hai 🌊😱 #Shorts",
+        "duration": "30-45 seconds",
+        "topic_meta": {
+            "topic": "The Mariana Trench Challenger Deep Pressure Paradox",
+            "category": "deep_ocean_abyss",
+            "headline": "Creatures thrive 11 kilometers deep in the Mariana Trench where pressure crushes steel.",
+        },
+        "voiceover_clean": (
+            "Samandar ke 11 kilometer neeche pressure itna zyada hai ki wahan strong titanium submarine bhi pichak jati hai! "
+            "Yeh hai Mariana Trench ka Challenger Deep, dharti ki sabse gehri aur andheri jagah! "
+            "Yahan har square inch par aath ton se zyada wazan padta hai, jaise aapke sir par pachaas jumbo jets rakhe hon! "
+            "Suraj ki roshni yahan kabhi nahi pahunchti aur paani barf jaisa thanda rehta hai. "
+            "Phir bhi yahan transparent snailfish aur glowing deep-sea jeev aaram se zinda rehte hain! "
+            "Par scientists aaj bhi hairan hain ki itne pressure me..."
+        ),
+        "pinned_comment": "Kya aap kabhi deep ocean submarine me Mariana Trench jana chahoge? Yes ya No comment karein! 👇 #shorts",
+        "scenes": [
+            {"id": 1, "narration": "Samandar ke 11 kilometer neeche pressure itna zyada hai ki wahan strong titanium submarine bhi pichak jati hai!", "visual_query": "deep ocean submarine underwater", "prompt": "Deep sea research submersible with bright floodlights descending into pitch-black abyssal ocean water, photorealistic documentary photography, vertical 9:16, 8k"},
+            {"id": 2, "narration": "Yeh hai Mariana Trench ka Challenger Deep, dharti ki sabse gehri aur andheri jagah!", "visual_query": "deep ocean abyss underwater", "prompt": "Vast dark underwater canyon trench in deep ocean illuminated by faint cyan light, atmospheric marine photography, vertical 9:16, 8k"},
+            {"id": 3, "narration": "Yahan har square inch par aath ton se zyada wazan padta hai, jaise aapke sir par pachaas jumbo jets rakhe hon!", "visual_query": "dark ocean waves storm", "prompt": "Heavy dark deep ocean currents swirling powerfully in underwater abyss, dramatic underwater photography, vertical 9:16, 8k"},
+            {"id": 4, "narration": "Suraj ki roshni yahan kabhi nahi pahunchti aur paani barf jaisa thanda rehta hai.", "visual_query": "dark underwater cold water", "prompt": "Cold pitch dark deep sea water with tiny suspended marine snow particles drifting in faint beam of light, vertical 9:16, 8k"},
+            {"id": 5, "narration": "Phir bhi yahan transparent snailfish aur glowing deep-sea jeev aaram se zinda rehte hain!", "visual_query": "bioluminescent jellyfish deep sea", "prompt": "Glowing bioluminescent deep sea jellyfish floating gracefully in pitch black ocean water, National Geographic macro photography, vertical 9:16, 8k"},
+            {"id": 6, "narration": "Par scientists aaj bhi hairan hain ki itne pressure me...", "visual_query": "ocean surface dark blue", "prompt": "Dramatic dark blue open Pacific Ocean aerial view fading downward into deep mystery, cinematic photography, vertical 9:16, 8k"},
+        ]
+    },
 }
 
 
@@ -710,7 +773,7 @@ def generate_script_with_failover(topic_data: Any, bundle: Optional[Dict[str, An
         f"Topic: {topic_name}\n"
         f"Headline: {headline}\n"
         f"Paradox: {paradox}\n"
-        f"Visual Aesthetic Directive: {chosen_style['prompt_prefix']}\n"
+        f"Lighting & Camera Mood ONLY (never inject scenery/objects from this line that contradict the narration): {chosen_style['prompt_prefix']}\n"
         f"{hook_directive}\n"
         f"Generate a 30-45 second video script (target {TARGET_SCRIPT_WORDS} spoken words; never fewer than 75 or more than 115).\n"
         "The goal is a Short people watch to the very END and replay, so build it with this retention structure:\n"
@@ -728,8 +791,8 @@ def generate_script_with_failover(topic_data: Any, bundle: Optional[Dict[str, An
         "  \"pinned_comment\": \"Engaging question in Hindi/English to drive comments\",\n"
         "  \"scenes\": [\n"
         "    {\"id\": 1, \"narration\": \"The exact 1-2 sentences spoken during this scene (about 8-16 words)\", "
-        "\"visual_query\": \"2-4 plain English words to search stock VIDEO footage, concrete and filmable, e.g. 'ancient temple pillars' or 'ocean waves underwater'\", "
-        "\"prompt\": \"" + chosen_style['prompt_prefix'] + ", specific scene action, vertical 9:16 (only used if no stock footage is found)\"},\n"
+        "\"visual_query\": \"2-4 plain English words directly matching THIS scene's narration for stock video search, e.g. 'saturn planet rings' or 'scientist microscope lab'\", "
+        "\"prompt\": \"Concrete 15-25 word visual description matching ONLY what THIS scene's narration is saying (subject FIRST, followed by cinematic lighting, vertical 9:16, 8k; NEVER include unrelated objects or temples unless the topic is about temples)\"},\n"
         "    ... 10 to 12 scenes in total, narrations joined in order = voiceover_clean ...\n"
         "  ]\n"
         "}\n\n"
@@ -737,9 +800,8 @@ def generate_script_with_failover(topic_data: Any, bundle: Optional[Dict[str, An
         "- 'voiceover_clean' MUST be pure conversational Hindi/Hinglish. NO [SFX], (whisper), or bracketed notes.\n"
         "- Hook: apply the assigned Hook Format Formula strictly. No greetings like 'Namaste' or 'Did you know'.\n"
         "- Exactly 10 to 12 scenes. Every scene MUST have 'narration', 'visual_query' and 'prompt'.\n"
-        "- 'visual_query' must describe something that really exists on stock-footage sites (places, nature, animals, people at work, "
-        "science labs, space, ocean, cities, close-ups of objects). Never use brand names, real people's names or abstract concepts. "
-        "Change the visual from scene to scene so the screen is never repeating itself.\n"
+        "- CRITICAL VISUAL SYNC: Every scene's 'visual_query' and 'prompt' MUST show what is being spoken in THAT scene's 'narration'. "
+        "Change the visual from scene to scene so the screen never repeats itself.\n"
         "- Never invent facts, numbers or quotes; use only claims you are confident are true."
     )
 
@@ -886,16 +948,23 @@ def generate_script_with_failover(topic_data: Any, bundle: Optional[Dict[str, An
     # Final Safety Net: Rotate through pre-crafted scripts so we don't repeat the same fallback
     print("   [Script Fallback] Selecting pre-crafted master viral script.")
     vault_keys = list(PRE_CRAFTED_SCRIPTS.keys())
+    random.shuffle(vault_keys)
     recent_titles = set(TrendResearcher.get_recent_topics(10))
     fallback = None
     for vk in vault_keys:
         cand = PRE_CRAFTED_SCRIPTS[vk]
-        if cand.get("title") not in recent_titles:
+        cand_topic = cand.get("topic_meta", {}).get("topic", vk)
+        is_fresh_cand, _ = variety_engine.is_fresh(topic=cand_topic, title=cand.get("title", ""))
+        if cand.get("title") not in recent_titles and is_fresh_cand:
             fallback = cand
             break
     if fallback is None:
         fallback = PRE_CRAFTED_SCRIPTS.get("The Pistol Shrimp 8000K Sonoluminescence Paradox") or next(iter(PRE_CRAFTED_SCRIPTS.values()))
-    return _apply_critic_pass(fallback, topic_name, bundle=bundle)
+    fb_copy = dict(fallback)
+    out_script = _apply_critic_pass(fb_copy, topic_name, bundle=bundle)
+    if fb_copy.get("topic_meta"):
+        out_script["_fallback_topic_data"] = dict(fb_copy["topic_meta"])
+    return out_script
 
 
 class ScriptGenerator:
@@ -984,7 +1053,7 @@ def _generate_procedural_fallback_frame(prompt: str, scene_idx: int, out_path: P
             psize = rng.randint(2, 5)
             draw.ellipse([(px, py), (px + psize, py + psize)], fill=(255, 255, 255, 180))
 
-    # 3. Cinematic Viewfinder Corner Brackets
+    # 3. Clean Viewfinder Corner Brackets (no artificial SCENE watermark text)
     bracket_len = 45
     b_col = (min(255, c_fg[0] + 50), min(255, c_fg[1] + 50), min(255, c_fg[2] + 50))
     for bx, by in [(80, 120), (W - 80, 120), (80, H - 120), (W - 80, H - 120)]:
@@ -992,30 +1061,6 @@ def _generate_procedural_fallback_frame(prompt: str, scene_idx: int, out_path: P
         dy = bracket_len if by < cy else -bracket_len
         draw.line([(bx, by), (bx + dx, by)], fill=b_col, width=3)
         draw.line([(bx, by), (bx, by + dy)], fill=b_col, width=3)
-
-    # 4. Clean Cross-Platform Typography / Scene Watermark
-    font_candidates = [
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-        "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
-        "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
-        "C:/Windows/Fonts/impact.ttf",
-        "C:/Windows/Fonts/arialbd.ttf",
-        "C:/Windows/Fonts/arial.ttf"
-    ]
-    font = None
-    for fp in font_candidates:
-        if os.path.exists(fp):
-            try:
-                font = ImageFont.truetype(fp, 56)
-                break
-            except Exception:
-                pass
-    if not font:
-        font = ImageFont.load_default()
-
-    # Scene Badge text
-    badge_text = f"SCENE 0{scene_idx + 1}"
-    draw.text((cx, cy), badge_text, anchor="mm", font=font, fill=(255, 255, 255, 220), stroke_width=3, stroke_fill=(0, 0, 0, 255))
 
     im.save(out_path, quality=95)
     return out_path
@@ -1146,11 +1191,11 @@ def generate_scene_image_with_failover(prompt: str, scene_idx: int, topic_name: 
         print(f"   [Tier 4 Picsum Warning] {e}")
 
     # -------------------------------------------------------------------------
-    # Tier 5: Local Dynamic B-Roll Vault (assets/fallback_vault/)
+    # Tier 5: Local Dynamic B-Roll Vault (only if topic relates to stored temple assets)
     # -------------------------------------------------------------------------
-    vault_images = list(FALLBACK_VAULT_DIR.glob("*.jpg")) + list(FALLBACK_VAULT_DIR.glob("*.png"))
-    if not vault_images:
-        vault_images = list(DIRECTOR_SCENES_DIR.glob("*.jpg"))
+    topic_ctx = f"{clean_prompt} {topic_name or ''} {visual_query}".lower()
+    temple_match = any(k in topic_ctx for k in ("temple", "kailash", "lepakshi", "monolith", "sanctum", "pillar", "mandir"))
+    vault_images = (list(FALLBACK_VAULT_DIR.glob("*.jpg")) + list(FALLBACK_VAULT_DIR.glob("*.png"))) if temple_match else []
 
     if vault_images:
         # High-entropy seed selection so scenes don't repeat the same vault image
@@ -1559,18 +1604,25 @@ class RemotionVideoAssembler:
                 return last
             raise RuntimeError("no topic-relevant image available")
 
+        # Derive a topic-level fallback query for stock video searches so rare zero-hit
+        # scene queries stay on-subject with real moving video before image fallback.
+        _stop = {"this", "that", "with", "from", "your", "into", "what", "why", "how", "inside", "truth", "hidden", "secret", "actually", "scientists", "nobody"}
+        _title_words = [w for w in re.findall(r"[A-Za-z]{4,}", script_data.get("title", "")) if w.lower() not in _stop]
+        topic_fallback_query = " ".join(_title_words[:3])
+
         # Footage used in earlier videos is excluded too, so no clip repeats across videos
         used_clip_ids: set = set(asset_history.used_clip_ids())
         prior_clip_ids = set(used_clip_ids)
         rendered_scene_mp4s = []
+        actual_scene_durations = []
         total_stock, total_img, total_anim = 0, 0, 0
         for idx, (s, dur, chunk) in enumerate(zip(scenes, scene_durations, scene_narrations)):
             s_num = s.get("id", idx + 1)
             out_scene_mp4 = temp_scenes_dir / f"clip_{idx + 1:02d}.mp4"
-            prompt = s.get("prompt", f"Cinematic 3D hyper-realism, octane 3D render style, scene {s_num}, vertical 9:16, 8k")
+            prompt = s.get("prompt", f"Photorealistic documentary scene matching: {chunk}, vertical 9:16, 8k")
             visual_query = s.get("visual_query", "")
 
-            # A cut roughly every 3 seconds keeps the screen moving
+            # Fast dynamic caption cuts (~1.5-2.0s each, preserving 100% of spoken words)
             n_sub = max(1, min(int(round(dur / motion_clips.TARGET_SUBCLIP_SECONDS)), int(dur // motion_clips.MIN_SUBCLIP_SECONDS) or 1))
             cap_chunks = motion_clips.split_caption_chunks(chunk or "MYSTERY REVEALED", n_sub)
             badges = []
@@ -1581,7 +1633,44 @@ class RemotionVideoAssembler:
 
             try:
                 stats = None
-                if VISUAL_MODE == "animated":
+                if VISUAL_MODE == "hybrid":
+                    # Prefer real moving stock footage matched to this scene's narration;
+                    # if unavailable, render 3D parallax on a topic-matched image.
+                    if (visual_query or topic_fallback_query) and (PEXELS_API_KEY or os.environ.get("PIXABAY_API_KEY")):
+                        try:
+                            stats = motion_clips.build_scene_video(
+                                ffmpeg=self.ffmpeg_exe,
+                                scene_idx=idx + 1,
+                                dur=dur,
+                                visual_query=visual_query or topic_fallback_query,
+                                image_prompt=prompt,
+                                badge_paths=badges,
+                                out_path=out_scene_mp4,
+                                work_dir=temp_scenes_dir,
+                                used_ids=used_clip_ids,
+                                image_fn=lambda pr, n, vq=visual_query: _image_fn(pr, n, allow_generic=False, visual_query=vq),
+                                require_stock=True,
+                                fallback_query=topic_fallback_query,
+                            )
+                            stats["animated"] = 0
+                        except Exception as hy_err:
+                            print(f"   [Hybrid Visual] Scene {idx + 1} ({visual_query}): no stock video -> using 3D parallax image ({str(hy_err)[:90]})")
+                    if stats is None:
+                        try:
+                            a_stats = parallax_animator.build_animated_scene_video(
+                                ffmpeg=self.ffmpeg_exe,
+                                scene_idx=idx + 1,
+                                dur=dur,
+                                image_prompt=prompt,
+                                badge_paths=badges,
+                                out_path=out_scene_mp4,
+                                work_dir=temp_scenes_dir,
+                                image_fn=lambda pr, n, vq=visual_query: _image_fn(pr, n, allow_generic=False, visual_query=vq),
+                            )
+                            stats = {"stock": 0, "image": 0, "animated": a_stats["animated"]}
+                        except Exception as anim_err:
+                            print(f"   [Animated Scene Notice] Scene {idx + 1}: {str(anim_err)[:120]}. Falling back to general visuals...")
+                elif VISUAL_MODE == "animated":
                     # Free 3D look: AI scene image + depth-parallax virtual camera
                     try:
                         a_stats = parallax_animator.build_animated_scene_video(
@@ -1613,7 +1702,7 @@ class RemotionVideoAssembler:
                     stats["animated"] = 0
             except Exception as err:
                 print(f"⚠️ [Scene Render Notice] Scene {idx + 1} failed ({str(err)[:160]}). Using static composition fallback...")
-                img_path = Path(_image_fn(prompt, s_num))
+                img_path = Path(_image_fn(prompt, s_num, visual_query=visual_query))
                 fb_cmd = [
                     self.ffmpeg_exe, "-y",
                     "-loop", "1", "-i", str(img_path),
@@ -1632,6 +1721,8 @@ class RemotionVideoAssembler:
             total_stock += stats["stock"]
             total_img += stats["image"]
             total_anim += stats["animated"]
+            actual_dur = _get_audio_duration_seconds(out_scene_mp4)
+            actual_scene_durations.append(actual_dur if actual_dur > 0.5 else dur)
             print(f"   🎞️ Scene {idx + 1:02d}: {n_sub} cut(s) | animated 3D: {stats['animated']} | stock footage: {stats['stock']} | image fallback: {stats['image']}")
             rendered_scene_mp4s.append(out_scene_mp4)
 
@@ -1659,9 +1750,9 @@ class RemotionVideoAssembler:
         ]
         subprocess.run(cmd_concat, capture_output=True, check=True)
 
-        # Mix Audio: voiceover 0dB, impact_sfx_on_cuts -16dB, ambient_music -22dB
+        # Mix Audio locked to exact rendered scene durations to prevent A/V drift
         master_audio = temp_audio_dir / "master_remotion_audio.wav"
-        self._mix_audio(scene_audio_files, scene_durations, master_audio)
+        self._mix_audio(scene_audio_files, actual_scene_durations, master_audio)
 
         # Final Render with Cinematic Color Grade + Light 35mm Film Grain
         print(f"🚀 [Video Assembler] Rendering master reel with color grade & grain: {output_file.name}...")
@@ -1955,6 +2046,8 @@ def run_autonomous_viral_reels_engine(dry_run: bool = True) -> str:
 
     # Step 2: Script Generation Cascade with Bundle
     script_data = generate_script_with_failover(topic_data, bundle=bundle)
+    if script_data.get("_fallback_topic_data"):
+        topic_data = script_data.pop("_fallback_topic_data")
     print(f"\n📜 [Script Title]: '{script_data.get('title')}'")
     print(f"   Voiceover Clean: '{script_data.get('voiceover_clean', '')[:80]}...'")
     print(f"   Pinned Comment: '{script_data.get('pinned_comment', '')}'")

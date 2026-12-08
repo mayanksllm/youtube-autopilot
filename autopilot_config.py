@@ -66,7 +66,7 @@ MAX_REPLIES_PER_RUN = int(os.environ.get("MAX_REPLIES_PER_RUN", "5"))
 # 4. Scriptwriter + Critic Quality Engine
 # -----------------------------------------------------------------------------
 CRITIC_MIN_SCORE = float(os.environ.get("CRITIC_MIN_SCORE", "7.0"))
-MAX_SCRIPT_REVISIONS = int(os.environ.get("MAX_SCRIPT_REVISIONS", "2"))
+MAX_SCRIPT_REVISIONS = int(os.environ.get("MAX_SCRIPT_REVISIONS", "1"))
 
 # -----------------------------------------------------------------------------
 # 5. Gemini & AI Model Cascades

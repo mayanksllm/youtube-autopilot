@@ -27,8 +27,8 @@ PEXELS_API_KEY = os.environ.get("PEXELS_API_KEY", "")
 PIXABAY_API_KEY = os.environ.get("PIXABAY_API_KEY", "")
 
 W, H, FPS = 1080, 1920, 30
-TARGET_SUBCLIP_SECONDS = 3.0   # average length of one cut
-MIN_SUBCLIP_SECONDS = 1.6
+TARGET_SUBCLIP_SECONDS = 2.0   # average length of one cut
+MIN_SUBCLIP_SECONDS = 1.2
 
 _UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"}
 
@@ -52,24 +52,34 @@ def _pick_pexels_file(video: dict) -> Optional[dict]:
 def _search_pexels(query: str) -> List[dict]:
     if not PEXELS_API_KEY:
         return []
-    try:
-        r = requests.get(
-            "https://api.pexels.com/videos/search",
-            params={"query": query, "orientation": "portrait", "size": "medium", "per_page": 15},
-            headers={"Authorization": PEXELS_API_KEY},
-            timeout=15,
-        )
-        if r.status_code != 200:
-            return []
-        out = []
-        for v in r.json().get("videos", []):
-            f = _pick_pexels_file(v)
-            if f and (v.get("duration") or 0) >= 2:
-                out.append({"id": f"pexels_{v['id']}", "url": f["link"], "duration": float(v.get("duration") or 0)})
-        return out
-    except Exception as e:
-        print(f"   [Pexels Video Notice] {e}")
-        return []
+    out = []
+    seen_ids = set()
+    for orientation in ("portrait", None):
+        try:
+            params = {"query": query, "size": "medium", "per_page": 15}
+            if orientation:
+                params["orientation"] = orientation
+            r = requests.get(
+                "https://api.pexels.com/videos/search",
+                params=params,
+                headers={"Authorization": PEXELS_API_KEY},
+                timeout=15,
+            )
+            if r.status_code != 200:
+                continue
+            for v in r.json().get("videos", []):
+                vid_id = f"pexels_{v['id']}"
+                if vid_id in seen_ids:
+                    continue
+                f = _pick_pexels_file(v)
+                if f and (v.get("duration") or 0) >= 2:
+                    seen_ids.add(vid_id)
+                    out.append({"id": vid_id, "url": f["link"], "duration": float(v.get("duration") or 0)})
+            if len(out) >= 3:
+                break
+        except Exception as e:
+            print(f"   [Pexels Video Notice] {e}")
+    return out
 
 
 def _search_pixabay(query: str) -> List[dict]:
@@ -153,17 +163,23 @@ def _encode_args() -> List[str]:
     return ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS)]
 
 
-def _video_subclip(ffmpeg: str, src: Path, src_dur: float, sub_dur: float, badge: Optional[Path], out: Path) -> None:
-    """Cut a random window from a stock clip, fill 1080x1920, add a punch-in, overlay caption."""
+def _video_subclip(ffmpeg: str, src: Path, src_dur: float, sub_dur: float, badge: Optional[Path], out: Path, variant: int = 0) -> None:
+    """Cut a random window from a stock clip, fill 1080x1920, add varied camera energy, overlay caption."""
     max_start = max(0.0, src_dur - sub_dur - 0.15)
     start = random.uniform(0.0, max_start) if max_start > 0 else 0.0
     loop_args = ["-stream_loop", "-1"] if src_dur < sub_dur + 0.15 else []
-    # Gentle 1.00 -> 1.06 push-in on top of the real motion keeps every cut energetic
-    frames = max(1, int(sub_dur * FPS))
+    # Varied push-in / pull-out / drift on top of real motion keeps cuts visually distinct
+    frames = max(2, int(sub_dur * FPS))
+    motion_modes = [
+        f"zoompan=z='1+0.06*on/{frames}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS}",
+        f"zoompan=z='max(1.0,1.06-0.06*on/{frames})':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS}",
+        f"zoompan=z='1.06':d=1:x='(iw-iw/zoom)*on/{frames}':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS}",
+    ]
+    zp = motion_modes[variant % len(motion_modes)]
     vf = (
         f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FPS},"
         f"scale={int(W*1.08)}:{int(H*1.08)},"
-        f"zoompan=z='1+0.06*on/{frames}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS}[bg]"
+        f"{zp}[bg]"
     )
     if badge is not None:
         filt = f"{vf};[bg][1:v]overlay=0:0:shortest=1[outv]"
@@ -221,18 +237,19 @@ def _concat(ffmpeg: str, parts: List[Path], out: Path, work_dir: Path) -> None:
 # -----------------------------------------------------------------------------
 
 def split_caption_chunks(narration: str, n_chunks: int, max_words: int = 4) -> List[str]:
-    """Split a scene's narration into n caption chunks that follow the voice."""
+    """Split a scene's narration evenly into n caption chunks without dropping words."""
     words = narration.split()
     if not words:
         return [""] * n_chunks
     n_chunks = max(1, min(n_chunks, len(words)))
-    size = max(1, -(-len(words) // n_chunks))  # ceil
-    chunks = [" ".join(words[i:i + size]) for i in range(0, len(words), size)]
-    # Keep each caption short enough to read in ~1s
-    chunks = [" ".join(c.split()[:max_words + 2]) for c in chunks]
-    while len(chunks) < n_chunks:
-        chunks.append(chunks[-1])
-    return chunks[:n_chunks]
+    base, rem = divmod(len(words), n_chunks)
+    chunks = []
+    pos = 0
+    for i in range(n_chunks):
+        step = base + (1 if i < rem else 0)
+        chunks.append(" ".join(words[pos:pos + step]))
+        pos += step
+    return chunks
 
 
 def key_word(chunk: str) -> str:
@@ -241,12 +258,15 @@ def key_word(chunk: str) -> str:
 
 
 def query_variants(visual_query: str) -> List[str]:
-    """'ancient stone temple pillars' -> full query, then shorter fallbacks."""
+    """'ancient stone temple pillars' -> full query, then 3-word and 2-word fallbacks."""
     vq = re.sub(r"[^\w\s-]", " ", visual_query or "").strip()
     if not vq:
         return []
     words = vq.split()
     variants = [" ".join(words[:4])]
+    if len(words) > 3:
+        variants.append(" ".join(words[:3]))
+        variants.append(" ".join(words[-3:]))
     if len(words) > 2:
         variants.append(" ".join(words[:2]))
         variants.append(" ".join(words[-2:]))
@@ -273,6 +293,8 @@ def build_scene_video(
     work_dir: Path,
     used_ids: Set[str],
     image_fn: Optional[Callable[[str, int], str]] = None,
+    require_stock: bool = False,
+    fallback_query: str = "",
 ) -> dict:
     """
     Build one scene (duration `dur`) out of len(badge_paths) moving sub-clips.
@@ -284,6 +306,7 @@ def build_scene_video(
     n_sub = len(badge_paths)
     sub_dur = dur / n_sub
     queries = query_variants(visual_query)
+    fb_queries = [q for q in query_variants(fallback_query) if q not in queries]
 
     parts: List[Path] = []
     stats = {"stock": 0, "image": 0}
@@ -294,19 +317,23 @@ def build_scene_video(
         badge = badge_paths[i]
         done = False
 
-        if queries:
-            # Rotate query so cuts inside one scene are not all the same footage
-            ordered = queries[i % len(queries):] + queries[:i % len(queries)]
+        if queries or fb_queries:
+            # Rotate primary scene queries so cuts inside one scene are not identical footage,
+            # then fall back to topic-level queries before resorting to images.
+            ordered = (queries[i % len(queries):] + queries[:i % len(queries)]) if queries else []
+            ordered.extend(fb_queries)
             clip = fetch_stock_clip(ordered, cache_dir, used_ids, need_seconds=sub_dur)
             if clip:
                 try:
-                    _video_subclip(ffmpeg, clip["path"], clip["duration"], sub_dur, badge, sub_out)
+                    _video_subclip(ffmpeg, clip["path"], clip["duration"], sub_dur, badge, sub_out, variant=scene_idx + i)
                     stats["stock"] += 1
                     done = True
                 except subprocess.CalledProcessError as e:
                     print(f"   [Stock Clip Render Notice] scene {scene_idx} sub {i}: {(e.stderr or '')[-160:]}")
 
         if not done:
+            if require_stock and stats["stock"] == 0 and i == 0:
+                raise RuntimeError(f"No stock video found for '{visual_query}'")
             if fallback_img is None and image_fn is not None:
                 try:
                     fallback_img = Path(image_fn(image_prompt, scene_idx))

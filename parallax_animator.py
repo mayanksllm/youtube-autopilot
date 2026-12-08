@@ -93,11 +93,11 @@ def estimate_depth(base_bgr: np.ndarray) -> np.ndarray:
 
 # zoom (start, end), camera sideways/vertical sweep (start, end), each in -1..1
 MOVES = {
-    "dolly_in":    {"z": (1.10, 1.30), "cam": ((-0.3, 0.0), (0.3, 0.0))},
-    "orbit_right": {"z": (1.18, 1.24), "cam": ((-1.0, 0.1), (1.0, -0.1))},
-    "orbit_left":  {"z": (1.18, 1.24), "cam": ((1.0, 0.1), (-1.0, -0.1))},
-    "pull_back":   {"z": (1.32, 1.12), "cam": ((0.6, 0.0), (-0.6, 0.0))},
-    "rise":        {"z": (1.20, 1.26), "cam": ((0.0, -1.0), (0.0, 1.0))},
+    "dolly_in":    {"z": (1.12, 1.28), "cam": ((-0.25, 0.0), (0.25, 0.0))},
+    "orbit_right": {"z": (1.16, 1.22), "cam": ((-0.8, 0.1), (0.8, -0.1))},
+    "orbit_left":  {"z": (1.16, 1.22), "cam": ((0.8, 0.1), (-0.8, -0.1))},
+    "pull_back":   {"z": (1.28, 1.14), "cam": ((0.5, 0.0), (-0.5, 0.0))},
+    "rise":        {"z": (1.18, 1.24), "cam": ((0.0, -0.8), (0.0, 0.8))},
 }
 MOVE_ORDER = ["dolly_in", "orbit_right", "pull_back", "orbit_left", "rise"]
 
@@ -147,8 +147,10 @@ def _render_frames(base: np.ndarray, depth: np.ndarray, n: int, move: str,
         sy = (yy - H / 2.0) / z + fy
         dz = cv2.remap(depth, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
         shift = (dz - 0.5) * PARALLAX_PIXELS
-        frame = cv2.remap(base, sx - shift * camx, sy - shift * camy, cv2.INTER_LINEAR,
-                          borderMode=cv2.BORDER_REFLECT_101)
+        map_x = np.clip(sx - shift * camx, 0.0, W - 1.0).astype(np.float32)
+        map_y = np.clip(sy - shift * camy, 0.0, H - 1.0).astype(np.float32)
+        frame = cv2.remap(base, map_x, map_y, cv2.INTER_LINEAR,
+                          borderMode=cv2.BORDER_CLAMP if hasattr(cv2, "BORDER_CLAMP") else cv2.BORDER_REPLICATE)
         yield frame
 
 

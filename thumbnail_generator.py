@@ -367,7 +367,7 @@ class ThumbnailGenerator:
         """
         print(f"\n🧠 [Thumbnail Ranker] Evaluating {len(variants)} composition variants via Vision AI...")
 
-        if GEMINI_API_KEY:
+        if GEMINI_API_KEY and os.environ.get("USE_GEMINI_VISION_THUMB") == "1":
             client = get_gemini_client(GEMINI_API_KEY)
             for g_model in GEMINI_MODELS:
                 try:

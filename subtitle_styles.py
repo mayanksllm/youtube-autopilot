@@ -77,15 +77,27 @@ def get_palette(palette_id: str) -> dict:
     return PALETTES.get(palette_id, PALETTES["white_yellow"])
 
 
-def is_number_or_name(word: str) -> bool:
-    """Return True if word is a number or a mixed-case proper noun (not ALL-CAPS)."""
+_COMMON_CAP_WORDS = {
+    "aur", "lekin", "par", "magar", "jab", "tab", "kya", "kyun", "kaise", "yeh", "ye",
+    "woh", "wo", "ek", "is", "us", "in", "un", "agar", "toh", "phir", "ab", "aaj",
+    "the", "this", "that", "when", "what", "why", "how", "but", "and", "or", "in", "on",
+    "a", "an", "for", "with", "from", "into", "sabse", "duniya", "hum", "aap", "sirf",
+}
+
+
+def is_number_or_name(word: str, is_first_word: bool = False) -> bool:
+    """Return True if word is a number or genuine mid-sentence proper noun/acronym."""
     cleaned = re.sub(r"[^\w]", "", word)
     if not cleaned:
         return False
     if re.match(r"^\d+", cleaned):
         return True
-    # Only treat mixed-case capitalized words as proper nouns so ALL-CAPS captions aren't all enlarged
-    return len(cleaned) > 2 and cleaned[0].isupper() and not cleaned.isupper()
+    if cleaned.lower() in _COMMON_CAP_WORDS:
+        return False
+    # Acronyms (e.g. NASA, UV, DNA) only when input isn't an all-caps sentence
+    if len(cleaned) >= 2 and cleaned.isupper() and not is_first_word:
+        return True
+    return (not is_first_word) and len(cleaned) > 2 and cleaned[0].isupper() and not cleaned.isupper()
 
 
 # ---------------------------------------------------------------------------
@@ -217,27 +229,31 @@ def render_caption_badge_v2(
 
     # Measure and shrink font size if any line exceeds safe horizontal width
     highlight_norm = highlight_word.strip().lower()
+    is_all_caps_input = text.strip().isupper()
     fitted_size = base_font_size
-    measured_lines: list[tuple[list[tuple], int, int]] = []
+    measured_lines: list[tuple[list[tuple], int, int, int]] = []
 
     while fitted_size >= 28:
         base_font = _load_font(fitted_size)
-        large_font = _load_font(int(fitted_size * 1.25))
+        large_font = _load_font(int(fitted_size * 1.18))
         space_bbox = draw.textbbox((0, 0), " ", font=base_font)
         space_w = max(8, space_bbox[2] - space_bbox[0])
 
         candidate_lines = []
         too_wide = False
+        word_global_idx = 0
         for word_list in lines_of_words:
             total_width = 0
+            max_h = 0
             word_metrics: list[tuple] = []
             for word in word_list:
                 word_clean = re.sub(r"[^\w]", "", word).lower()
                 draw_word = word.upper()
+                is_first = (word_global_idx == 0)
                 if word_clean == highlight_norm or word.strip().lower() == highlight_norm:
                     chosen_font = base_font
                     chosen_color = highlight_color
-                elif is_number_or_name(word):
+                elif (not is_all_caps_input) and is_number_or_name(word, is_first_word=is_first):
                     chosen_font = large_font
                     chosen_color = font_color
                 else:
@@ -247,35 +263,39 @@ def render_caption_badge_v2(
                 bbox = draw.textbbox((0, 0), draw_word, font=chosen_font)
                 w = bbox[2] - bbox[0]
                 h = bbox[3] - bbox[1]
-                word_metrics.append((draw_word, chosen_font, chosen_color, w, h))
+                word_metrics.append((draw_word, chosen_font, chosen_color, w, h, bbox[1]))
                 total_width += w
+                max_h = max(max_h, h)
+                word_global_idx += 1
             total_width += space_w * max(0, len(word_list) - 1)
             if total_width > max_line_px:
                 too_wide = True
-            candidate_lines.append((word_metrics, total_width, space_w))
+            candidate_lines.append((word_metrics, total_width, space_w, max_h))
 
         measured_lines = candidate_lines
         if not too_wide:
             break
         fitted_size -= 4
 
-    line_height = int(fitted_size * 1.45)
+    line_height = int(fitted_size * 1.42)
     total_text_h = line_height * max(1, len(measured_lines))
     # Clamp y_position so all lines + stroke stay well above bottom 480px zone (y < 1440)
     max_y_pos = max(100, 1420 - total_text_h - stroke_width)
     y_pos = max(100, min(y_position, max_y_pos))
 
-    for line_idx, (word_metrics, total_width, space_w) in enumerate(measured_lines):
+    for line_idx, (word_metrics, total_width, space_w, max_h) in enumerate(measured_lines):
         start_x = (frame_width - total_width) // 2
         start_x = max(safe_left, min(start_x, safe_right - total_width))
         y = y_pos + line_idx * line_height
 
         x = start_x
-        for draw_word, chosen_font, chosen_color, w, h in word_metrics:
+        for draw_word, chosen_font, chosen_color, w, h, top_off in word_metrics:
+            # Align words to common bottom baseline so mixed sizes sit cleanly on one line
+            y_aligned = y + (max_h - h) - top_off
             _draw_word_with_stroke(
                 draw,
                 x,
-                y,
+                y_aligned,
                 draw_word,
                 chosen_font,
                 chosen_color,

@@ -112,6 +112,8 @@ class VisualQualityGate:
         Gemini Vision model evaluation. Checks for major artifacts or deformities.
         Falls back to True if vision API is rate-limited.
         """
+        if os.environ.get("USE_GEMINI_VISION_QA") != "1":
+            return True, "Verified via heuristics (Gemini quota reserved for scripts)."
         if not GEMINI_API_KEY:
             return True, "No Gemini API key for vision check; passed by heuristics."
 

@@ -426,6 +426,17 @@ THUMBNAIL_BADGES = [
 ]
 
 
+CATEGORY_COMPATIBLE_STYLES = {
+    "unexplained_history_enigmas": ["ancient_indian_monolith", "investigative_noir_magnates", "cinematic_35mm_portra"],
+    "bizarre_biology_anomalies": ["3d_anatomical_zackd", "national_geographic_macro", "cinematic_35mm_portra"],
+    "extreme_physics_space": ["cosmic_james_webb_deep_space", "cyberpunk_neon_matrix", "cinematic_35mm_portra"],
+    "dark_psychology_behavior": ["investigative_noir_magnates", "graphic_novel_neo_noir", "cinematic_35mm_portra", "cyberpunk_neon_matrix"],
+    "how_it_actually_works": ["cinematic_35mm_portra", "3d_anatomical_zackd", "cyberpunk_neon_matrix", "investigative_noir_magnates"],
+    "deep_ocean_abyss": ["national_geographic_macro", "cinematic_35mm_portra", "3d_anatomical_zackd", "cosmic_james_webb_deep_space"],
+    "high_stakes_heists_scandals": ["investigative_noir_magnates", "graphic_novel_neo_noir", "cinematic_35mm_portra"],
+}
+
+
 # =============================================================================
 # PERSISTENT VARIETY STORE
 # =============================================================================
@@ -602,9 +613,11 @@ class YouTubeVarietyEngine:
             strategy_field="hook_type"
         )
 
-        # 3. Visual Style Reference DNA (Cooldown: 15 + Strategy)
+        # 3. Visual Style Reference DNA (Matched to Category + Cooldown + Strategy)
+        allowed_style_ids = CATEGORY_COMPATIBLE_STYLES.get(category["id"], [])
+        compatible_styles = [s for s in VISUAL_STYLES if s["id"] in allowed_style_ids] or VISUAL_STYLES
         style = self._pick_with_cooldown(
-            items=VISUAL_STYLES,
+            items=compatible_styles,
             key_history=last_used.setdefault("visual_style", []),
             cooldown_count=COOLDOWNS.get("visual_style", 15),
             id_key="id",

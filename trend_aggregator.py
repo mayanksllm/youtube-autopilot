@@ -100,6 +100,54 @@ CURATED_TREND_VAULT = [
         "category": "extreme_physics_space",
         "headline": "A neutron star magnetic field so extreme it dissolves human electron clouds from 1,000 km away",
         "paradox": "Magnetic fields exceeding 100 billion Tesla distorting atomic electron orbitals into pencil-thin needles."
+    },
+    {
+        "topic": "The Iron Pillar of Delhi Rust-Proof Metallurgy",
+        "category": "unexplained_history_enigmas",
+        "headline": "A 1,600-year-old six-ton iron monument that refuses to rust despite monsoon rains",
+        "paradox": "High-phosphorus misawite passive crystal film formed from ancient charcoal smelting without chromium."
+    },
+    {
+        "topic": "Cordyceps: The Parasitic Fungus That Hijacks Insect Brains",
+        "category": "bizarre_biology_anomalies",
+        "headline": "A spore leaves the brain untouched while wiring filaments directly around muscle fibers",
+        "paradox": "Microbial takeover of motor neurons without touching the central nervous system."
+    },
+    {
+        "topic": "Time Dilation on Saturn's Moon Titan",
+        "category": "extreme_physics_space",
+        "headline": "Where rivers of liquid methane carve icy canyons under an orange nitrogen sky",
+        "paradox": "Cryogenic geology on Titan mirrors Earth's water cycle using frozen rock and liquid natural gas."
+    },
+    {
+        "topic": "Brinicles: The Underwater Icicles That Freeze Everything",
+        "category": "deep_ocean_abyss",
+        "headline": "Sinking supercooled brine beneath Antarctic sea ice turns the seafloor into an instant ice trap",
+        "paradox": "Hypersaline plumes colder than -10C freeze surrounding seawater into hollow stalactites in hours."
+    },
+    {
+        "topic": "Derinkuyu: The 18-Story Underground City for 20,000 People",
+        "category": "unexplained_history_enigmas",
+        "headline": "Carved deep into volcanic tuff with 15,000 ventilation shafts and rolling stone blast doors",
+        "paradox": "Subterranean Bronze-Age urban planning built downward 85 meters without collapsing air flow."
+    },
+    {
+        "topic": "Tardigrades: Animals That Survive the Vacuum of Space",
+        "category": "bizarre_biology_anomalies",
+        "headline": "Replacing internal water with protective glass proteins lets a microscopic animal cheat cosmic radiation",
+        "paradox": "Cryptobiosis slows metabolism to 0.01% while shielding DNA against vacuum and extreme cold."
+    },
+    {
+        "topic": "The Hydrothermal Black Smokers Sustaining Life Without Sunlight",
+        "category": "deep_ocean_abyss",
+        "headline": "Volcanic chimneys two miles down power ecosystems purely on sulfur chemistry",
+        "paradox": "Chemosynthesis builds dense food webs in total darkness under crushing ocean depth."
+    },
+    {
+        "topic": "Rogue Planets Drifting Alone Through Interstellar Dark",
+        "category": "extreme_physics_space",
+        "headline": "Jupiter-sized worlds flung out of their birth systems roam the galaxy without any star",
+        "paradox": "Residual core heat and thick hydrogen blankets could harbor hidden liquid oceans in pitch darkness."
     }
 ]
 
@@ -376,33 +424,8 @@ class TrendAggregator:
             except Exception as e:
                 print(f"   [Angle Gen: Groq notice]: {e}")
 
-        # Tier 3: Keyless Pollinations Text
-        try:
-            p_payload = {
-                "messages": [
-                    {"role": "system", "content": "Output strict JSON only."},
-                    {"role": "user", "content": prompt}
-                ],
-                "jsonMode": True,
-                "seed": random.randint(100, 99999)
-            }
-            r = requests.post("https://text.pollinations.ai/", json=p_payload, timeout=15)
-            if r.status_code == 200:
-                raw_text = r.text.strip().replace("```json", "").replace("```", "").strip()
-                s, e = raw_text.find("{"), raw_text.rfind("}")
-                if s != -1 and e != -1:
-                    parsed = json.loads(raw_text[s:e+1])
-                    if parsed.get("topic") and parsed.get("headline"):
-                        safe, reason = self.validate_fact_safety(parsed)
-                        if safe:
-                            parsed["raw_source"] = source
-                            parsed["raw_trend"] = title
-                            return parsed
-                        else:
-                            print(f"   ⚠️ [Fact-Safety Rejected] {reason}")
-        except Exception:
-            pass
-
+        # Skip Tier 3 Pollinations here so its 45s per-IP cooldown remains available for script generation;
+        # fall back to the curated science/history/enigma vault instead of burning Pollinations on topic picking.
         return None
 
     # -------------------------------------------------------------------------
@@ -427,8 +450,25 @@ class TrendAggregator:
         raw_candidates.extend(self.fetch_reddit_trends())
         raw_candidates.extend(self.fetch_youtube_popular(region_code="IN"))
 
-        random.shuffle(raw_candidates)
-        print(f"🔍 [Trend Aggregator] Collected {len(raw_candidates)} total live candidates across all feeds.")
+        noise_rx = re.compile(
+            r"\b(vs|match|score|ipl|standings|points table|horoscope|lottery|trailer|"
+            r"episode|full movie|teaser|nifty|sensex|stock price|share price|admit card|"
+            r"weather forecast|live score)\b",
+            re.IGNORECASE,
+        )
+        priority_cands = [
+            c for c in raw_candidates
+            if ("Reddit" in c.get("source", "") or "Discovery" in c.get("source", ""))
+            and not noise_rx.search(c.get("raw_title", ""))
+        ]
+        other_cands = [
+            c for c in raw_candidates
+            if c not in priority_cands and not noise_rx.search(c.get("raw_title", ""))
+        ]
+        random.shuffle(priority_cands)
+        random.shuffle(other_cands)
+        raw_candidates = priority_cands + other_cands
+        print(f"🔍 [Trend Aggregator] Collected {len(raw_candidates)} non-noise candidates across all feeds ({len(priority_cands)} science/discovery priority).")
 
         # 2. Filter raw candidates via variety_engine.is_fresh()
         fresh_candidates = []
@@ -442,8 +482,8 @@ class TrendAggregator:
 
         print(f"✨ [Trend Aggregator] {len(fresh_candidates)} candidates passed the variety freshness gate.")
 
-        # 3. Synthesize original angle for top fresh candidate
-        for candidate in fresh_candidates[:5]:
+        # 3. Synthesize original angle for top fresh candidate (cap at 2 to preserve Gemini quota)
+        for candidate in fresh_candidates[:2]:
             print(f"💡 [Angle Synthesizer] Transforming trend: '{candidate['raw_title'][:50]}...'")
             angle = self.synthesize_original_angle(candidate, target_category=target_category_id)
             if angle and angle.get("topic"):
