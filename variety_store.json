@@ -2102,6 +2102,30 @@
         "National Geographic 8K Macro Wildlife shot of a dark eerie alien-like landscape at the ocean bottom.",
         "National Geographic 8K Macro Wildlife cinematic shot of swirling toxic brine water currents in the deep sea."
       ]
+    },
+    {
+      "timestamp": "2026-12-09 14:40:16",
+      "video_id": "Xq_eaFClSww",
+      "topic": "The Iron Pillar of Delhi 1600-Year Corrosion Paradox",
+      "title": "1600 Saal Baad Bhi Kyun Nahi Laga Is Lohe Me Zang? 🏛️⚡ #Shorts",
+      "category": "dark_psychology_behavior",
+      "hook_format": "classified_declassified_reveal",
+      "visual_style": "cyberpunk_neon_matrix",
+      "camera_move": "dramatic_pull_out_reveal",
+      "caption_style": "white_cyan",
+      "voice": "hi_swara_expressive",
+      "music_mood": "dark_sub_bass_pulse",
+      "thumbnail_layout": "top_header_banner",
+      "thumbnail_font": "modern_neo_grotesque",
+      "thumbnail_badge": "glowing_brackets",
+      "image_prompts": [
+        "Dramatic upward view of the tall dark forged Iron Pillar standing in historic courtyard in Delhi under moody sky, photorealistic photography, vertical 9:16, 8k",
+        "Historic Qutb complex sandstone arches framing a tall dark metallic pillar in warm golden afternoon light, photorealistic travel photography, vertical 9:16, 8k",
+        "Close-up macro comparison showing flaky orange rusted iron next to smooth dark uncorroded wrought iron metal surface, sharp studio lighting, vertical 9:16, 8k",
+        "Modern metallurgical scientist inspecting dark metal alloy sample under bright laboratory microscope, crisp clean photography, vertical 9:16, 8k",
+        "Macro shot of fresh monsoon raindrops beading cleanly on smooth dark unrusted iron surface without staining, cinematic lighting, vertical 9:16, 8k",
+        "Silhouette of an ancient Indian monumental pillar against dramatic sunset clouds, cinematic wide photography, vertical 9:16, 8k"
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2190,7 +2214,8 @@
       "cinematic_35mm_portra",
       "graphic_novel_neo_noir",
       "cyberpunk_neon_matrix",
-      "national_geographic_macro"
+      "national_geographic_macro",
+      "cyberpunk_neon_matrix"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2276,7 +2301,8 @@
       "shocking_metric",
       "negative_constraint",
       "impossible_claim_in_media_res",
-      "direct_provocative_question"
+      "direct_provocative_question",
+      "classified_declassified_reveal"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2362,7 +2388,8 @@
       "dramatic_pull_out_reveal",
       "parallax_subtle_pan_right",
       "dynamic_dutch_push",
-      "ken_burns_slow_dolly_in"
+      "ken_burns_slow_dolly_in",
+      "dramatic_pull_out_reveal"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2448,7 +2475,8 @@
       "white_green",
       "white_yellow",
       "white_green",
-      "yellow_white"
+      "yellow_white",
+      "white_cyan"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -2534,7 +2562,8 @@
       "mysterious_cyber_synth",
       "epic_orchestral_crescendo",
       "ancient_tribal_reverberation",
-      "suspense_ticking_clock"
+      "suspense_ticking_clock",
+      "dark_sub_bass_pulse"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -2619,6 +2648,7 @@
       "hi_madhur_dynamic",
       "hi_swara_expressive",
       "hi_madhur_dynamic",
+      "hi_swara_expressive",
       "hi_swara_expressive",
       "hi_swara_expressive"
     ],
@@ -2706,7 +2736,8 @@
       "bizarre_biology_anomalies",
       "unexplained_history_enigmas",
       "how_it_actually_works",
-      "deep_ocean_abyss"
+      "deep_ocean_abyss",
+      "dark_psychology_behavior"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -2792,7 +2823,8 @@
       "top_header_banner",
       "split_bottom_contrast",
       "centered_punch",
-      "lower_third_bar"
+      "lower_third_bar",
+      "top_header_banner"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -2878,7 +2910,8 @@
       "modern_neo_grotesque",
       "cinematic_serif",
       "impact_bebas",
-      "cinematic_serif"
+      "cinematic_serif",
+      "modern_neo_grotesque"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -2964,11 +2997,12 @@
       "glowing_brackets",
       "caution_hazard_tape",
       "clean_minimalist",
-      "neon_pill_badge"
+      "neon_pill_badge",
+      "glowing_brackets"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-07",
-    "used_units": 3302
+    "date": "2026-12-09",
+    "used_units": 1651
   }
 }
