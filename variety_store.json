@@ -2126,6 +2126,34 @@
         "Macro shot of fresh monsoon raindrops beading cleanly on smooth dark unrusted iron surface without staining, cinematic lighting, vertical 9:16, 8k",
         "Silhouette of an ancient Indian monumental pillar against dramatic sunset clouds, cinematic wide photography, vertical 9:16, 8k"
       ]
+    },
+    {
+      "timestamp": "2026-12-10 01:19:39",
+      "video_id": "l31-bs8Tp1o",
+      "topic": "The Invisibility Science of Apex Predators",
+      "title": "Tiger ki invisible hone ki asli wajah! 🐅😱 #Shorts #Science",
+      "category": "bizarre_biology_anomalies",
+      "hook_format": "shocking_metric",
+      "visual_style": "3d_anatomical_zackd",
+      "camera_move": "parallax_subtle_pan_right",
+      "caption_style": "white_green",
+      "voice": "hi_madhur_dynamic",
+      "music_mood": "mysterious_cyber_synth",
+      "thumbnail_layout": "split_bottom_contrast",
+      "thumbnail_font": "impact_bebas",
+      "thumbnail_badge": "caution_hazard_tape",
+      "image_prompts": [
+        "400 pound tiger standing in dense jungle, dramatic studio spotlight, octane 3D render, vertical 9:16, hyper-detailed anatomical style.",
+        "Glowing biological nerve pathways inside a brain, 3D medical hyper-detailed cross-section, dark background, translucent layers, vertical 9:16.",
+        "Vibrant neon orange fur texture close-up, dramatic studio lighting, Zack D Films animation style, high contrast, vertical 9:16.",
+        "Deer eye macro close-up showing light reflection, hyper-realistic, dark moody lighting, cinematic, vertical 9:16.",
+        "Scientific 3D model of protein molecules, glowing nodes, medical cross-section, dark background, vertical 9:16.",
+        "Color spectrum animation shifting from bright orange to dull green, abstract biological effect, 3D render, vertical 9:16.",
+        "Tiger camouflaged into green forest foliage, translucent layers showing skeleton underneath, 3D medical style, vertical 9:16.",
+        "Macro zoom into a predator eye, reflecting the jungle, high-tech visual, octane 3D render, vertical 9:16.",
+        "Glowing pulses moving through a complex biological web, medical cross-section, dark background, cinematic lighting, vertical 9:16.",
+        "Tiger silhouette emerging from dense jungle shadows, hyper-detailed, Zack D Films animation style, studio spotlight, vertical 9:16."
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2215,7 +2243,8 @@
       "graphic_novel_neo_noir",
       "cyberpunk_neon_matrix",
       "national_geographic_macro",
-      "cyberpunk_neon_matrix"
+      "cyberpunk_neon_matrix",
+      "3d_anatomical_zackd"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2302,7 +2331,8 @@
       "negative_constraint",
       "impossible_claim_in_media_res",
       "direct_provocative_question",
-      "classified_declassified_reveal"
+      "classified_declassified_reveal",
+      "shocking_metric"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2389,7 +2419,8 @@
       "parallax_subtle_pan_right",
       "dynamic_dutch_push",
       "ken_burns_slow_dolly_in",
-      "dramatic_pull_out_reveal"
+      "dramatic_pull_out_reveal",
+      "parallax_subtle_pan_right"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2476,7 +2507,8 @@
       "white_yellow",
       "white_green",
       "yellow_white",
-      "white_cyan"
+      "white_cyan",
+      "white_green"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -2563,7 +2595,8 @@
       "epic_orchestral_crescendo",
       "ancient_tribal_reverberation",
       "suspense_ticking_clock",
-      "dark_sub_bass_pulse"
+      "dark_sub_bass_pulse",
+      "mysterious_cyber_synth"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -2650,7 +2683,8 @@
       "hi_madhur_dynamic",
       "hi_swara_expressive",
       "hi_swara_expressive",
-      "hi_swara_expressive"
+      "hi_swara_expressive",
+      "hi_madhur_dynamic"
     ],
     "category": [
       "bizarre_biology_anomalies",
@@ -2737,7 +2771,8 @@
       "unexplained_history_enigmas",
       "how_it_actually_works",
       "deep_ocean_abyss",
-      "dark_psychology_behavior"
+      "dark_psychology_behavior",
+      "bizarre_biology_anomalies"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -2824,7 +2859,8 @@
       "split_bottom_contrast",
       "centered_punch",
       "lower_third_bar",
-      "top_header_banner"
+      "top_header_banner",
+      "split_bottom_contrast"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -2911,7 +2947,8 @@
       "cinematic_serif",
       "impact_bebas",
       "cinematic_serif",
-      "modern_neo_grotesque"
+      "modern_neo_grotesque",
+      "impact_bebas"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -2998,11 +3035,12 @@
       "caution_hazard_tape",
       "clean_minimalist",
       "neon_pill_badge",
-      "glowing_brackets"
+      "glowing_brackets",
+      "caution_hazard_tape"
     ]
   },
   "quota_tracking": {
     "date": "2026-12-09",
-    "used_units": 1651
+    "used_units": 3302
   }
 }
