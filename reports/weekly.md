@@ -1,7 +1,7 @@
 # YouTube Shorts Weekly Performance Report
 
-**Generated:** 2026-12-09T19:33:12.314501+00:00  
-**Total Videos Analysed:** 6  
+**Generated:** 2026-12-10T21:32:41.317543+00:00  
+**Total Videos Analysed:** 7  
 **Min Sample Size for Comparison:** 10  
 
 ---
@@ -39,5 +39,5 @@ _Insufficient data (need 10+ videos per option)._
 | 1 | db_vNTsojeU | 0.0% | 248 |
 | 2 | I8LdCDTPM3A | 0.0% | 148 |
 | 3 | L6q2ceb8YWE | 0.0% | 114 |
-| 4 | kf4HKROyjB4 | 0.0% | 28 |
-| 5 | Zvvnqhq5834 | 0.0% | 9 |
+| 4 | Xq_eaFClSww | 0.0% | 98 |
+| 5 | kf4HKROyjB4 | 0.0% | 32 |
