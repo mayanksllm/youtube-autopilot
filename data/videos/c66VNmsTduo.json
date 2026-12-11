@@ -1,0 +1,19 @@
+{
+  "video_id": "c66VNmsTduo",
+  "topic": "The Hidden Mechanics of Diana's Revenge Dress",
+  "hook_type": "negative_constraint",
+  "script_length_sec": 47.88,
+  "subtitle_style": {
+    "font": "White/Yellow High-Contrast",
+    "color_palette": "white_yellow",
+    "highlight_mode": "word_by_word"
+  },
+  "voice": "hi-IN-MadhurNeural",
+  "visual_style": "investigative_noir_magnates",
+  "ending_type": "loop_ending",
+  "upload_time_utc": "2026-12-11T00:20:07.333379+00:00",
+  "youtube_video_id": "c66VNmsTduo",
+  "category": "how_it_actually_works",
+  "music_mood": "epic_orchestral_crescendo",
+  "camera_move": "smooth_vertical_pedestal"
+}

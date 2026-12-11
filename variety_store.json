@@ -2154,6 +2154,35 @@
         "Glowing pulses moving through a complex biological web, medical cross-section, dark background, cinematic lighting, vertical 9:16.",
         "Tiger silhouette emerging from dense jungle shadows, hyper-detailed, Zack D Films animation style, studio spotlight, vertical 9:16."
       ]
+    },
+    {
+      "timestamp": "2026-12-11 00:20:07",
+      "video_id": "c66VNmsTduo",
+      "topic": "The Hidden Mechanics of Diana's Revenge Dress",
+      "title": "Princess Diana ki Revenge Dress ka Asli Raaz! 👗🔥 #Shorts",
+      "category": "how_it_actually_works",
+      "hook_format": "negative_constraint",
+      "visual_style": "investigative_noir_magnates",
+      "camera_move": "smooth_vertical_pedestal",
+      "caption_style": "white_yellow",
+      "voice": "hi_madhur_dynamic",
+      "music_mood": "epic_orchestral_crescendo",
+      "thumbnail_layout": "centered_punch",
+      "thumbnail_font": "cinematic_serif",
+      "thumbnail_badge": "clean_minimalist",
+      "image_prompts": [
+        "Ancient royal palace balcony in moody cinematic lighting, dark atmosphere, extreme depth, vertical 9:16, 8k.",
+        "Elegant silhouette of a woman walking through thick haze, rim lighting, charcoal tones, vertical 9:16, 8k.",
+        "Vintage 90s television screen flickering with static and archival footage, sepia tones, dramatic lighting, vertical 9:16, 8k.",
+        "Close up of heavy black mourning fabric, dark investigative noir aesthetic, cinematic texture, vertical 9:16, 8k.",
+        "Iconic black off-the-shoulder dress silhouette under sharp spotlight, atmospheric haze, moody noir aesthetic, vertical 9:16, 8k.",
+        "Expensive black silk dress hanging in a dark, lonely high-end wardrobe, rim lighting, atmospheric, vertical 9:16, 8k.",
+        "Intense camera flash illuminating a dark red carpet, light cutting through haze, dramatic noir, vertical 9:16, 8k.",
+        "Vintage printing press rolling out newspapers in a dark room, sepia and charcoal tones, cinematic, vertical 9:16, 8k.",
+        "Close up of a chess piece being moved on a dark wooden board, cinematic rim light, vertical 9:16, 8k.",
+        "Elegant woman walking confidently into a deep shadow, backlighting, moody documentary style, vertical 9:16, 8k.",
+        "A single circular spotlight fading into total darkness, cinematic noir, vertical 9:16, 8k."
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2244,7 +2273,8 @@
       "cyberpunk_neon_matrix",
       "national_geographic_macro",
       "cyberpunk_neon_matrix",
-      "3d_anatomical_zackd"
+      "3d_anatomical_zackd",
+      "investigative_noir_magnates"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2332,7 +2362,8 @@
       "impossible_claim_in_media_res",
       "direct_provocative_question",
       "classified_declassified_reveal",
-      "shocking_metric"
+      "shocking_metric",
+      "negative_constraint"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2420,7 +2451,8 @@
       "dynamic_dutch_push",
       "ken_burns_slow_dolly_in",
       "dramatic_pull_out_reveal",
-      "parallax_subtle_pan_right"
+      "parallax_subtle_pan_right",
+      "smooth_vertical_pedestal"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2508,7 +2540,8 @@
       "white_green",
       "yellow_white",
       "white_cyan",
-      "white_green"
+      "white_green",
+      "white_yellow"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -2596,7 +2629,8 @@
       "ancient_tribal_reverberation",
       "suspense_ticking_clock",
       "dark_sub_bass_pulse",
-      "mysterious_cyber_synth"
+      "mysterious_cyber_synth",
+      "epic_orchestral_crescendo"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -2684,6 +2718,7 @@
       "hi_swara_expressive",
       "hi_swara_expressive",
       "hi_swara_expressive",
+      "hi_madhur_dynamic",
       "hi_madhur_dynamic"
     ],
     "category": [
@@ -2772,7 +2807,8 @@
       "how_it_actually_works",
       "deep_ocean_abyss",
       "dark_psychology_behavior",
-      "bizarre_biology_anomalies"
+      "bizarre_biology_anomalies",
+      "how_it_actually_works"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -2860,7 +2896,8 @@
       "centered_punch",
       "lower_third_bar",
       "top_header_banner",
-      "split_bottom_contrast"
+      "split_bottom_contrast",
+      "centered_punch"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -2948,7 +2985,8 @@
       "impact_bebas",
       "cinematic_serif",
       "modern_neo_grotesque",
-      "impact_bebas"
+      "impact_bebas",
+      "cinematic_serif"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -3036,11 +3074,12 @@
       "clean_minimalist",
       "neon_pill_badge",
       "glowing_brackets",
-      "caution_hazard_tape"
+      "caution_hazard_tape",
+      "clean_minimalist"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-09",
-    "used_units": 3302
+    "date": "2026-12-10",
+    "used_units": 1651
   }
 }

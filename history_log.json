@@ -1203,6 +1203,20 @@
       "pinned_comment": "Kya aapko lagta hai ki insaan bhi kabhi aise camouflage kar payenge? Comments mein batao!",
       "youtube_video_id": "l31-bs8Tp1o",
       "status": "PUBLISHED"
+    },
+    {
+      "id": "REELS_1796948407",
+      "date": "2026-12-11 00:20:07",
+      "project": "AutonomousViralReelsEngine",
+      "topic": "The Hidden Mechanics of Diana's Revenge Dress",
+      "title": "Princess Diana ki Revenge Dress ka Asli Raaz! 👗🔥 #Shorts",
+      "category": "how_it_actually_works",
+      "duration": "30-45 seconds",
+      "file": "/home/runner/work/youtube-autopilot/youtube-autopilot/assets/output/reels_engine_short_1796948233.mp4",
+      "engine": "MultiTierFailoverCascade",
+      "pinned_comment": "Kya aapko lagta hai Diana ka ye move masterclass tha? Comments mein batao!",
+      "youtube_video_id": "c66VNmsTduo",
+      "status": "PUBLISHED"
     }
   ]
 }
