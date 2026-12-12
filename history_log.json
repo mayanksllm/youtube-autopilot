@@ -1217,6 +1217,20 @@
       "pinned_comment": "Kya aapko lagta hai Diana ka ye move masterclass tha? Comments mein batao!",
       "youtube_video_id": "c66VNmsTduo",
       "status": "PUBLISHED"
+    },
+    {
+      "id": "REELS_1797035981",
+      "date": "2026-12-12 00:39:41",
+      "project": "AutonomousViralReelsEngine",
+      "topic": "The Oceanic Viruses Keeping You Alive",
+      "title": "Samundar ke ye virus aapko zinda rakh rahe hain 🌊🦠 #Shorts",
+      "category": "deep_ocean_abyss",
+      "duration": "30-45 seconds",
+      "file": "/home/runner/work/youtube-autopilot/youtube-autopilot/assets/output/reels_engine_short_1797035742.mp4",
+      "engine": "MultiTierFailoverCascade",
+      "pinned_comment": "Kya aapko pata tha ki virus hamari zindagi ke liye itne zaroori hain? Comment mein bataiye!",
+      "youtube_video_id": "He9oUALVl48",
+      "status": "PUBLISHED"
     }
   ]
 }

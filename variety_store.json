@@ -2183,6 +2183,34 @@
         "Elegant woman walking confidently into a deep shadow, backlighting, moody documentary style, vertical 9:16, 8k.",
         "A single circular spotlight fading into total darkness, cinematic noir, vertical 9:16, 8k."
       ]
+    },
+    {
+      "timestamp": "2026-12-12 00:39:41",
+      "video_id": "He9oUALVl48",
+      "topic": "The Oceanic Viruses Keeping You Alive",
+      "title": "Samundar ke ye virus aapko zinda rakh rahe hain 🌊🦠 #Shorts",
+      "category": "deep_ocean_abyss",
+      "hook_format": "impossible_claim_in_media_res",
+      "visual_style": "cosmic_james_webb_deep_space",
+      "camera_move": "dynamic_dutch_push",
+      "caption_style": "white_cyan",
+      "voice": "hi_swara_expressive",
+      "music_mood": "ancient_tribal_reverberation",
+      "thumbnail_layout": "lower_third_bar",
+      "thumbnail_font": "cinematic_serif",
+      "thumbnail_badge": "neon_pill_badge",
+      "image_prompts": [
+        "Abstract microscopic view of glowing viral particles floating in deep indigo ocean water, bioluminescent particles, cosmic majesty, vertical 9:16, 8k",
+        "Deep field astrophotography, swirling cosmic nebula vortex in vivid violet and indigo hues, cinematic lighting, vertical 9:16, 8k",
+        "Tiny microscopic marine organisms being attacked by glowing viral shapes, deep sea abyss, stellar accretion disc lighting, vertical 9:16, 8k",
+        "Floating bioluminescent particles forming a complex nutrient web, cosmic space atmosphere, dark indigo background, vivid lighting, vertical 9:16, 8k",
+        "Single cell phytoplankton glowing in the dark sea, abstract cosmic light trails, high resolution, vivid violet hues, vertical 9:16, 8k",
+        "Earth glowing from space with faint oxygen atmosphere trails, stellar accretion disc background, deep indigo majesty, vertical 9:16, 8k",
+        "Fading light particles in a dark abyss, transition to cold void, high contrast, vivid indigo nebula aesthetic, vertical 9:16, 8k",
+        "Shadowy human silhouette looking into a vast dark ocean, cosmic starfield reflection, dramatic lighting, vertical 9:16, 8k",
+        "Intricate clusters of glowing viral structures floating like stars in a nebula, cosmic majesty, vivid violet tones, vertical 9:16, 8k",
+        "Swirling galaxy of stars resembling microscopic viral activity, infinite loop, deep indigo, cinematic astrophotography, vertical 9:16, 8k"
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2274,7 +2302,8 @@
       "national_geographic_macro",
       "cyberpunk_neon_matrix",
       "3d_anatomical_zackd",
-      "investigative_noir_magnates"
+      "investigative_noir_magnates",
+      "cosmic_james_webb_deep_space"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2363,7 +2392,8 @@
       "direct_provocative_question",
       "classified_declassified_reveal",
       "shocking_metric",
-      "negative_constraint"
+      "negative_constraint",
+      "impossible_claim_in_media_res"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2452,7 +2482,8 @@
       "ken_burns_slow_dolly_in",
       "dramatic_pull_out_reveal",
       "parallax_subtle_pan_right",
-      "smooth_vertical_pedestal"
+      "smooth_vertical_pedestal",
+      "dynamic_dutch_push"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2541,7 +2572,8 @@
       "yellow_white",
       "white_cyan",
       "white_green",
-      "white_yellow"
+      "white_yellow",
+      "white_cyan"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -2630,7 +2662,8 @@
       "suspense_ticking_clock",
       "dark_sub_bass_pulse",
       "mysterious_cyber_synth",
-      "epic_orchestral_crescendo"
+      "epic_orchestral_crescendo",
+      "ancient_tribal_reverberation"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -2719,7 +2752,8 @@
       "hi_swara_expressive",
       "hi_swara_expressive",
       "hi_madhur_dynamic",
-      "hi_madhur_dynamic"
+      "hi_madhur_dynamic",
+      "hi_swara_expressive"
     ],
     "category": [
       "bizarre_biology_anomalies",
@@ -2808,7 +2842,8 @@
       "deep_ocean_abyss",
       "dark_psychology_behavior",
       "bizarre_biology_anomalies",
-      "how_it_actually_works"
+      "how_it_actually_works",
+      "deep_ocean_abyss"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -2897,7 +2932,8 @@
       "lower_third_bar",
       "top_header_banner",
       "split_bottom_contrast",
-      "centered_punch"
+      "centered_punch",
+      "lower_third_bar"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -2986,6 +3022,7 @@
       "cinematic_serif",
       "modern_neo_grotesque",
       "impact_bebas",
+      "cinematic_serif",
       "cinematic_serif"
     ],
     "thumbnail_badge": [
@@ -3075,11 +3112,12 @@
       "neon_pill_badge",
       "glowing_brackets",
       "caution_hazard_tape",
-      "clean_minimalist"
+      "clean_minimalist",
+      "neon_pill_badge"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "used_units": 1651
   }
 }
