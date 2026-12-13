@@ -2211,6 +2211,30 @@
         "Intricate clusters of glowing viral structures floating like stars in a nebula, cosmic majesty, vivid violet tones, vertical 9:16, 8k",
         "Swirling galaxy of stars resembling microscopic viral activity, infinite loop, deep indigo, cinematic astrophotography, vertical 9:16, 8k"
       ]
+    },
+    {
+      "timestamp": "2026-12-13 02:36:19",
+      "video_id": "j81SaAYY84k",
+      "topic": "The Pistol Shrimp 8000K Sonoluminescence Paradox",
+      "title": "Suraj Se Bhi Zyada Garam Jheenga 🦐🔥 #Shorts #Science",
+      "category": "extreme_physics_space",
+      "hook_format": "direct_provocative_question",
+      "visual_style": "cyberpunk_neon_matrix",
+      "camera_move": "dramatic_pull_out_reveal",
+      "caption_style": "yellow_white",
+      "voice": "hi_swara_expressive",
+      "music_mood": "suspense_ticking_clock",
+      "thumbnail_layout": "top_header_banner",
+      "thumbnail_font": "modern_neo_grotesque",
+      "thumbnail_badge": "glowing_brackets",
+      "image_prompts": [
+        "National Geographic macro photograph of a vibrant snapping shrimp underwater on a coral reef, glowing orange and blue claw, crystal clear seawater, vertical 9:16, 8k",
+        "High-speed underwater macro freeze-frame of a shimmering cavitation air bubble jetting forward in deep blue ocean water, sharp water refraction, vertical 9:16, 8k",
+        "Extreme macro underwater visualization of a collapsing glowing white-hot plasma bubble surrounded by dark ocean water, intense heat shimmer, vertical 9:16, 8k",
+        "Brilliant flash of electric blue-white light bursting in dark deep ocean water, dramatic underwater bioluminescent lighting, vertical 9:16, 8k",
+        "Rippling underwater pressure shockwave rings moving across a coral reef toward small fish, crisp marine documentary photography, vertical 9:16, 8k",
+        "Deep blue abyssal ocean sunlight rays piercing downward through dark water, cinematic underwater wide shot, vertical 9:16, 8k"
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2303,7 +2327,8 @@
       "cyberpunk_neon_matrix",
       "3d_anatomical_zackd",
       "investigative_noir_magnates",
-      "cosmic_james_webb_deep_space"
+      "cosmic_james_webb_deep_space",
+      "cyberpunk_neon_matrix"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2393,7 +2418,8 @@
       "classified_declassified_reveal",
       "shocking_metric",
       "negative_constraint",
-      "impossible_claim_in_media_res"
+      "impossible_claim_in_media_res",
+      "direct_provocative_question"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2483,7 +2509,8 @@
       "dramatic_pull_out_reveal",
       "parallax_subtle_pan_right",
       "smooth_vertical_pedestal",
-      "dynamic_dutch_push"
+      "dynamic_dutch_push",
+      "dramatic_pull_out_reveal"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2573,7 +2600,8 @@
       "white_cyan",
       "white_green",
       "white_yellow",
-      "white_cyan"
+      "white_cyan",
+      "yellow_white"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -2663,7 +2691,8 @@
       "dark_sub_bass_pulse",
       "mysterious_cyber_synth",
       "epic_orchestral_crescendo",
-      "ancient_tribal_reverberation"
+      "ancient_tribal_reverberation",
+      "suspense_ticking_clock"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -2753,6 +2782,7 @@
       "hi_swara_expressive",
       "hi_madhur_dynamic",
       "hi_madhur_dynamic",
+      "hi_swara_expressive",
       "hi_swara_expressive"
     ],
     "category": [
@@ -2843,7 +2873,8 @@
       "dark_psychology_behavior",
       "bizarre_biology_anomalies",
       "how_it_actually_works",
-      "deep_ocean_abyss"
+      "deep_ocean_abyss",
+      "extreme_physics_space"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -2933,7 +2964,8 @@
       "top_header_banner",
       "split_bottom_contrast",
       "centered_punch",
-      "lower_third_bar"
+      "lower_third_bar",
+      "top_header_banner"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -3023,7 +3055,8 @@
       "modern_neo_grotesque",
       "impact_bebas",
       "cinematic_serif",
-      "cinematic_serif"
+      "cinematic_serif",
+      "modern_neo_grotesque"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -3113,11 +3146,12 @@
       "glowing_brackets",
       "caution_hazard_tape",
       "clean_minimalist",
-      "neon_pill_badge"
+      "neon_pill_badge",
+      "glowing_brackets"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "used_units": 1651
   }
 }
