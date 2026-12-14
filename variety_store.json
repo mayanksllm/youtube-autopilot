@@ -2235,6 +2235,36 @@
         "Rippling underwater pressure shockwave rings moving across a coral reef toward small fish, crisp marine documentary photography, vertical 9:16, 8k",
         "Deep blue abyssal ocean sunlight rays piercing downward through dark water, cinematic underwater wide shot, vertical 9:16, 8k"
       ]
+    },
+    {
+      "timestamp": "2026-12-14 02:24:17",
+      "video_id": "tCb5i_SJm0A",
+      "topic": "The Dark Psychology of 'Free' In-Game Gifts",
+      "title": "The Dark Psychology of Free Gifts 🎮 #Shorts",
+      "category": "dark_psychology_behavior",
+      "hook_format": "classified_declassified_reveal",
+      "visual_style": "cyberpunk_neon_matrix",
+      "camera_move": "parallax_subtle_pan_right",
+      "caption_style": "white_cyan",
+      "voice": "hi_swara_expressive",
+      "music_mood": "dark_sub_bass_pulse",
+      "thumbnail_layout": "split_bottom_contrast",
+      "thumbnail_font": "impact_bebas",
+      "thumbnail_badge": "caution_hazard_tape",
+      "image_prompts": [
+        "Cyberpunk terminal displaying glowing classified confidential documents with neon green text matrix background",
+        "Futuristic video game loot box opening with glowing neon particle effects in dark room",
+        "Neon glowing brain scan showing high dopamine activity neural pathways in dark cyberpunk style",
+        "Futuristic cyberpunk scientist analyzing glowing digital brain scan data on transparent screen",
+        "Pulsing neon financial and chemical waveform graph spiking rapidly on digital interface",
+        "Close up of gamer hands playing intense video game on glowing neon backlit keyboard",
+        "Futuristic gift box opening with blinding bright neon light beams shooting out",
+        "Lines of complex game psychology algorithm code scrolling fast on futuristic hacker monitor",
+        "Fading red energy willpower bar on futuristic video game head up display",
+        "Video game main menu screen glitching with analytics data tracking player exit time",
+        "Surprise epic item drop notification appearing instantly on dark video game screen",
+        "Red confidential stamp slamming down hard onto glowing digital cyberpunk document"
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2328,6 +2358,7 @@
       "3d_anatomical_zackd",
       "investigative_noir_magnates",
       "cosmic_james_webb_deep_space",
+      "cyberpunk_neon_matrix",
       "cyberpunk_neon_matrix"
     ],
     "hook_format": [
@@ -2419,7 +2450,8 @@
       "shocking_metric",
       "negative_constraint",
       "impossible_claim_in_media_res",
-      "direct_provocative_question"
+      "direct_provocative_question",
+      "classified_declassified_reveal"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2510,7 +2542,8 @@
       "parallax_subtle_pan_right",
       "smooth_vertical_pedestal",
       "dynamic_dutch_push",
-      "dramatic_pull_out_reveal"
+      "dramatic_pull_out_reveal",
+      "parallax_subtle_pan_right"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2601,7 +2634,8 @@
       "white_green",
       "white_yellow",
       "white_cyan",
-      "yellow_white"
+      "yellow_white",
+      "white_cyan"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -2692,7 +2726,8 @@
       "mysterious_cyber_synth",
       "epic_orchestral_crescendo",
       "ancient_tribal_reverberation",
-      "suspense_ticking_clock"
+      "suspense_ticking_clock",
+      "dark_sub_bass_pulse"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -2782,6 +2817,7 @@
       "hi_swara_expressive",
       "hi_madhur_dynamic",
       "hi_madhur_dynamic",
+      "hi_swara_expressive",
       "hi_swara_expressive",
       "hi_swara_expressive"
     ],
@@ -2874,7 +2910,8 @@
       "bizarre_biology_anomalies",
       "how_it_actually_works",
       "deep_ocean_abyss",
-      "extreme_physics_space"
+      "extreme_physics_space",
+      "dark_psychology_behavior"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -2965,7 +3002,8 @@
       "split_bottom_contrast",
       "centered_punch",
       "lower_third_bar",
-      "top_header_banner"
+      "top_header_banner",
+      "split_bottom_contrast"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -3056,7 +3094,8 @@
       "impact_bebas",
       "cinematic_serif",
       "cinematic_serif",
-      "modern_neo_grotesque"
+      "modern_neo_grotesque",
+      "impact_bebas"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -3147,11 +3186,12 @@
       "caution_hazard_tape",
       "clean_minimalist",
       "neon_pill_badge",
-      "glowing_brackets"
+      "glowing_brackets",
+      "caution_hazard_tape"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "used_units": 1651
   }
 }
