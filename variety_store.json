@@ -2265,6 +2265,34 @@
         "Surprise epic item drop notification appearing instantly on dark video game screen",
         "Red confidential stamp slamming down hard onto glowing digital cyberpunk document"
       ]
+    },
+    {
+      "timestamp": "2026-12-15 03:48:44",
+      "video_id": "KOy8KqnYCzA",
+      "topic": "The Missing Roman Artifact Catalog",
+      "title": "Rome's Missing Artifact Mystery 📜🔍 #Shorts",
+      "category": "unexplained_history_enigmas",
+      "hook_format": "shocking_metric",
+      "visual_style": "investigative_noir_magnates",
+      "camera_move": "ken_burns_slow_dolly_in",
+      "caption_style": "white_green",
+      "voice": "hi_madhur_dynamic",
+      "music_mood": "mysterious_cyber_synth",
+      "thumbnail_layout": "centered_punch",
+      "thumbnail_font": "cinematic_serif",
+      "thumbnail_badge": "clean_minimalist",
+      "image_prompts": [
+        "Ancient Roman scroll detailing inventory list, macro shot of rusty iron nails on parchment, atmospheric spotlight cutting through haze, vertical 9:16, 8k",
+        "Ancient bronze 12-sided dodecahedron artifact glowing under dark dramatic rim lighting, atmospheric spotlight haze, rich sepia tones, vertical 9:16, 8k",
+        "Archaeologist hands carefully brushing dirt off a bronze dodecahedron in dark trench, charcoal tones, spotlight haze, vertical 9:16, 8k",
+        "Close-up macro of geometric bronze dodecahedron showing circular holes and spherical knobs on corners, dramatic rim lighting, vertical 9:16, 8k",
+        "Ancient Roman gold coins scattered around bronze dodecahedron in dark underground vault, atmospheric spotlight cutting through haze, vertical 9:16, 8k",
+        "Dusty ancient Roman library archive with thousands of parchment scrolls, shadowy dark documentary aesthetic, rim lighting, vertical 9:16, 8k",
+        "Roman legionary armor and gladius sword resting on dark stone table, dramatic spotlight haze, rich charcoal tones, vertical 9:16, 8k",
+        "Ancient astronomer examining starry celestial map beside bronze dodecahedron, dark investigative noir style, haze rim light, vertical 9:16, 8k",
+        "Roman scribe silhouette burning papyrus scroll in dark stone chamber, smoke and glowing embers, dramatic rim lighting, vertical 9:16, 8k",
+        "Ancient map of Roman Empire spread across dark wooden table illuminated by single spotlight cutting through haze, vertical 9:16, 8k"
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2359,7 +2387,8 @@
       "investigative_noir_magnates",
       "cosmic_james_webb_deep_space",
       "cyberpunk_neon_matrix",
-      "cyberpunk_neon_matrix"
+      "cyberpunk_neon_matrix",
+      "investigative_noir_magnates"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2451,7 +2480,8 @@
       "negative_constraint",
       "impossible_claim_in_media_res",
       "direct_provocative_question",
-      "classified_declassified_reveal"
+      "classified_declassified_reveal",
+      "shocking_metric"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2543,7 +2573,8 @@
       "smooth_vertical_pedestal",
       "dynamic_dutch_push",
       "dramatic_pull_out_reveal",
-      "parallax_subtle_pan_right"
+      "parallax_subtle_pan_right",
+      "ken_burns_slow_dolly_in"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2635,7 +2666,8 @@
       "white_yellow",
       "white_cyan",
       "yellow_white",
-      "white_cyan"
+      "white_cyan",
+      "white_green"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -2727,7 +2759,8 @@
       "epic_orchestral_crescendo",
       "ancient_tribal_reverberation",
       "suspense_ticking_clock",
-      "dark_sub_bass_pulse"
+      "dark_sub_bass_pulse",
+      "mysterious_cyber_synth"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -2819,7 +2852,8 @@
       "hi_madhur_dynamic",
       "hi_swara_expressive",
       "hi_swara_expressive",
-      "hi_swara_expressive"
+      "hi_swara_expressive",
+      "hi_madhur_dynamic"
     ],
     "category": [
       "bizarre_biology_anomalies",
@@ -2911,7 +2945,8 @@
       "how_it_actually_works",
       "deep_ocean_abyss",
       "extreme_physics_space",
-      "dark_psychology_behavior"
+      "dark_psychology_behavior",
+      "unexplained_history_enigmas"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -3003,7 +3038,8 @@
       "centered_punch",
       "lower_third_bar",
       "top_header_banner",
-      "split_bottom_contrast"
+      "split_bottom_contrast",
+      "centered_punch"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -3095,7 +3131,8 @@
       "cinematic_serif",
       "cinematic_serif",
       "modern_neo_grotesque",
-      "impact_bebas"
+      "impact_bebas",
+      "cinematic_serif"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -3187,11 +3224,12 @@
       "clean_minimalist",
       "neon_pill_badge",
       "glowing_brackets",
-      "caution_hazard_tape"
+      "caution_hazard_tape",
+      "clean_minimalist"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "used_units": 1651
   }
 }
