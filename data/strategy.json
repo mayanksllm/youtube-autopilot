@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-14T23:43:35.691709+00:00",
+  "last_updated": "2026-12-16T01:40:58.669515+00:00",
   "min_sample_size": 10,
   "field_weights": {
     "hook_type": {
@@ -8,7 +8,14 @@
     },
     "length_bracket": {
       "has_enough_data": false,
-      "options": {}
+      "options": {
+        "40-45s": {
+          "weight": 0.8,
+          "avg_view_pct": 0.0,
+          "avg_views": 55.8,
+          "count": 10
+        }
+      }
     },
     "visual_style": {
       "has_enough_data": false,
@@ -24,8 +31,8 @@
         "loop_ending": {
           "weight": 0.8,
           "avg_view_pct": 0.0,
-          "avg_views": 59.5,
-          "count": 11
+          "avg_views": 54.8,
+          "count": 12
         }
       }
     },
