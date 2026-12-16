@@ -1,0 +1,19 @@
+{
+  "video_id": "5hHunEMvP14",
+  "topic": "The Billion-Dollar Ghost Factory",
+  "hook_type": "negative_constraint",
+  "script_length_sec": 49.65,
+  "subtitle_style": {
+    "font": "White/Yellow High-Contrast",
+    "color_palette": "white_yellow",
+    "highlight_mode": "word_by_word"
+  },
+  "voice": "hi-IN-MadhurNeural",
+  "visual_style": "cinematic_35mm_portra",
+  "ending_type": "loop_ending",
+  "upload_time_utc": "2026-12-16T03:04:05.113907+00:00",
+  "youtube_video_id": "5hHunEMvP14",
+  "category": "how_it_actually_works",
+  "music_mood": "epic_orchestral_crescendo",
+  "camera_move": "dynamic_dutch_push"
+}

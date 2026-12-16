@@ -2293,6 +2293,34 @@
         "Roman scribe silhouette burning papyrus scroll in dark stone chamber, smoke and glowing embers, dramatic rim lighting, vertical 9:16, 8k",
         "Ancient map of Roman Empire spread across dark wooden table illuminated by single spotlight cutting through haze, vertical 9:16, 8k"
       ]
+    },
+    {
+      "timestamp": "2026-12-16 03:04:05",
+      "video_id": "5hHunEMvP14",
+      "topic": "The Billion-Dollar Ghost Factory",
+      "title": "Big Pharma ka 1 Billion Dollar ka raaz! 💊💸 #Shorts #Biotech",
+      "category": "how_it_actually_works",
+      "hook_format": "negative_constraint",
+      "visual_style": "cinematic_35mm_portra",
+      "camera_move": "dynamic_dutch_push",
+      "caption_style": "white_yellow",
+      "voice": "hi_madhur_dynamic",
+      "music_mood": "epic_orchestral_crescendo",
+      "thumbnail_layout": "lower_third_bar",
+      "thumbnail_font": "cinematic_serif",
+      "thumbnail_badge": "neon_pill_badge",
+      "image_prompts": [
+        "Stressed businessman looking at a tablet in a dark room, moody chiaroscuro lighting, raw candid masterpiece, vertical 9:16, 8k, Kodak Portra 400.",
+        "Close up of high stacks of US dollar bills on a desk, sharp focus, cinematic volumetric dust, dark moody aesthetic, vertical 9:16, 8k.",
+        "Cinematic shot of faint blue glowing binary code reflecting on a face, intense shadow, 35mm lens, raw film grain, vertical 9:16, 8k.",
+        "Rows of blinking server lights in a dark industrial room, shallow depth of field, moody atmosphere, Arri Alexa 65, vertical 9:16, 8k.",
+        "Complex digital graphs failing on a screen, rapidly changing lines, moody chiaroscuro, sharp focus, natural film grain, vertical 9:16, 8k.",
+        "Glowing neural network nodes connecting in 3D space, dark background, subtle volumetric dust, anamorphic lens flare, vertical 9:16, 8k.",
+        "A modern hourglass with sand falling quickly, dramatic lighting, sharp focus on the grains, raw candid masterpiece, vertical 9:16, 8k.",
+        "Human heartbeat monitor waveform appearing on a sleek black screen, moody blue lighting, film grain, Arri Alexa 65, vertical 9:16, 8k.",
+        "Flickering lines of white code on a dark monitor, cinematic depth, chiaroscuro lighting, moody aesthetic, vertical 9:16, 8k.",
+        "Silhouette of a person standing against a digital stock market board, moody and dramatic, Kodak Portra 400, vertical 9:16, 8k."
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2388,7 +2416,8 @@
       "cosmic_james_webb_deep_space",
       "cyberpunk_neon_matrix",
       "cyberpunk_neon_matrix",
-      "investigative_noir_magnates"
+      "investigative_noir_magnates",
+      "cinematic_35mm_portra"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2481,7 +2510,8 @@
       "impossible_claim_in_media_res",
       "direct_provocative_question",
       "classified_declassified_reveal",
-      "shocking_metric"
+      "shocking_metric",
+      "negative_constraint"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2574,7 +2604,8 @@
       "dynamic_dutch_push",
       "dramatic_pull_out_reveal",
       "parallax_subtle_pan_right",
-      "ken_burns_slow_dolly_in"
+      "ken_burns_slow_dolly_in",
+      "dynamic_dutch_push"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2667,7 +2698,8 @@
       "white_cyan",
       "yellow_white",
       "white_cyan",
-      "white_green"
+      "white_green",
+      "white_yellow"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -2760,7 +2792,8 @@
       "ancient_tribal_reverberation",
       "suspense_ticking_clock",
       "dark_sub_bass_pulse",
-      "mysterious_cyber_synth"
+      "mysterious_cyber_synth",
+      "epic_orchestral_crescendo"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -2853,6 +2886,7 @@
       "hi_swara_expressive",
       "hi_swara_expressive",
       "hi_swara_expressive",
+      "hi_madhur_dynamic",
       "hi_madhur_dynamic"
     ],
     "category": [
@@ -2946,7 +2980,8 @@
       "deep_ocean_abyss",
       "extreme_physics_space",
       "dark_psychology_behavior",
-      "unexplained_history_enigmas"
+      "unexplained_history_enigmas",
+      "how_it_actually_works"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -3039,7 +3074,8 @@
       "lower_third_bar",
       "top_header_banner",
       "split_bottom_contrast",
-      "centered_punch"
+      "centered_punch",
+      "lower_third_bar"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -3132,6 +3168,7 @@
       "cinematic_serif",
       "modern_neo_grotesque",
       "impact_bebas",
+      "cinematic_serif",
       "cinematic_serif"
     ],
     "thumbnail_badge": [
@@ -3225,11 +3262,12 @@
       "neon_pill_badge",
       "glowing_brackets",
       "caution_hazard_tape",
-      "clean_minimalist"
+      "clean_minimalist",
+      "neon_pill_badge"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "used_units": 1651
   }
 }
