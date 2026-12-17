@@ -1,7 +1,7 @@
 # YouTube Shorts Weekly Performance Report
 
-**Generated:** 2026-12-16T16:25:24.149197+00:00  
-**Total Videos Analysed:** 13  
+**Generated:** 2026-12-17T12:00:04.636150+00:00  
+**Total Videos Analysed:** 14  
 **Min Sample Size for Comparison:** 10  
 
 ---
