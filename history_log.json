@@ -1287,6 +1287,20 @@
       "pinned_comment": "Kya aapko lagta hai ki AI medical research ko insaano se behtar kar sakta hai? Comment mein batao!",
       "youtube_video_id": "5hHunEMvP14",
       "status": "PUBLISHED"
+    },
+    {
+      "id": "REELS_1797495763",
+      "date": "2026-12-17 08:22:43",
+      "project": "AutonomousViralReelsEngine",
+      "topic": "The Ocean's Blind Spot",
+      "title": "The Ocean's Secret Blind Spot 🌊 #Shorts",
+      "category": "deep_ocean_abyss",
+      "duration": "30-45 seconds",
+      "file": "/home/runner/work/youtube-autopilot/youtube-autopilot/assets/output/reels_engine_short_1797495607.mp4",
+      "engine": "MultiTierFailoverCascade",
+      "pinned_comment": "Aapke hisaab se kya AI ko deep sea mapping se rok dena chahiye? Comment me batao!",
+      "youtube_video_id": "5B1bzxbaRWk",
+      "status": "PUBLISHED"
     }
   ]
 }

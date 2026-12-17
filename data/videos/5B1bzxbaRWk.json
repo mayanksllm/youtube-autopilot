@@ -1,0 +1,19 @@
+{
+  "video_id": "5B1bzxbaRWk",
+  "topic": "The Ocean's Blind Spot",
+  "hook_type": "impossible_claim_in_media_res",
+  "script_length_sec": 37.47,
+  "subtitle_style": {
+    "font": "White/Yellow High-Contrast",
+    "color_palette": "white_yellow",
+    "highlight_mode": "word_by_word"
+  },
+  "voice": "hi-IN-SwaraNeural",
+  "visual_style": "cinematic_35mm_portra",
+  "ending_type": "loop_ending",
+  "upload_time_utc": "2026-12-17T08:22:43.759370+00:00",
+  "youtube_video_id": "5B1bzxbaRWk",
+  "category": "deep_ocean_abyss",
+  "music_mood": "ancient_tribal_reverberation",
+  "camera_move": "smooth_vertical_pedestal"
+}

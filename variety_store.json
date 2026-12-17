@@ -2321,6 +2321,30 @@
         "Flickering lines of white code on a dark monitor, cinematic depth, chiaroscuro lighting, moody aesthetic, vertical 9:16, 8k.",
         "Silhouette of a person standing against a digital stock market board, moody and dramatic, Kodak Portra 400, vertical 9:16, 8k."
       ]
+    },
+    {
+      "timestamp": "2026-12-17 08:22:43",
+      "video_id": "5B1bzxbaRWk",
+      "topic": "The Ocean's Blind Spot",
+      "title": "The Ocean's Secret Blind Spot 🌊 #Shorts",
+      "category": "deep_ocean_abyss",
+      "hook_format": "impossible_claim_in_media_res",
+      "visual_style": "cinematic_35mm_portra",
+      "camera_move": "smooth_vertical_pedestal",
+      "caption_style": "white_yellow",
+      "voice": "hi_swara_expressive",
+      "music_mood": "ancient_tribal_reverberation",
+      "thumbnail_layout": "top_header_banner",
+      "thumbnail_font": "modern_neo_grotesque",
+      "thumbnail_badge": "glowing_brackets",
+      "image_prompts": [
+        "Raw candid masterpiece photograph shot on Kodak Portra 400 of dark deep ocean trench map, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16",
+        "Raw candid masterpiece photograph shot on Kodak Portra 400 of underwater fiber cables on dark ocean floor, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16",
+        "Raw candid masterpiece photograph shot on Kodak Portra 400 of computer screen with glowing ai code, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16",
+        "Raw candid masterpiece photograph shot on Kodak Portra 400 of military submarine in dark water, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16",
+        "Raw candid masterpiece photograph shot on Kodak Portra 400 of dark server room with blinking lights, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16",
+        "Raw candid masterpiece photograph shot on Kodak Portra 400 of glowing digital map on dark screen, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16"
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2417,6 +2441,7 @@
       "cyberpunk_neon_matrix",
       "cyberpunk_neon_matrix",
       "investigative_noir_magnates",
+      "cinematic_35mm_portra",
       "cinematic_35mm_portra"
     ],
     "hook_format": [
@@ -2511,7 +2536,8 @@
       "direct_provocative_question",
       "classified_declassified_reveal",
       "shocking_metric",
-      "negative_constraint"
+      "negative_constraint",
+      "impossible_claim_in_media_res"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2605,7 +2631,8 @@
       "dramatic_pull_out_reveal",
       "parallax_subtle_pan_right",
       "ken_burns_slow_dolly_in",
-      "dynamic_dutch_push"
+      "dynamic_dutch_push",
+      "smooth_vertical_pedestal"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2699,6 +2726,7 @@
       "yellow_white",
       "white_cyan",
       "white_green",
+      "white_yellow",
       "white_yellow"
     ],
     "music_mood": [
@@ -2793,7 +2821,8 @@
       "suspense_ticking_clock",
       "dark_sub_bass_pulse",
       "mysterious_cyber_synth",
-      "epic_orchestral_crescendo"
+      "epic_orchestral_crescendo",
+      "ancient_tribal_reverberation"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -2887,7 +2916,8 @@
       "hi_swara_expressive",
       "hi_swara_expressive",
       "hi_madhur_dynamic",
-      "hi_madhur_dynamic"
+      "hi_madhur_dynamic",
+      "hi_swara_expressive"
     ],
     "category": [
       "bizarre_biology_anomalies",
@@ -2981,7 +3011,8 @@
       "extreme_physics_space",
       "dark_psychology_behavior",
       "unexplained_history_enigmas",
-      "how_it_actually_works"
+      "how_it_actually_works",
+      "deep_ocean_abyss"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -3075,7 +3106,8 @@
       "top_header_banner",
       "split_bottom_contrast",
       "centered_punch",
-      "lower_third_bar"
+      "lower_third_bar",
+      "top_header_banner"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -3169,7 +3201,8 @@
       "modern_neo_grotesque",
       "impact_bebas",
       "cinematic_serif",
-      "cinematic_serif"
+      "cinematic_serif",
+      "modern_neo_grotesque"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -3263,11 +3296,12 @@
       "glowing_brackets",
       "caution_hazard_tape",
       "clean_minimalist",
-      "neon_pill_badge"
+      "neon_pill_badge",
+      "glowing_brackets"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-15",
+    "date": "2026-12-17",
     "used_units": 1651
   }
 }
