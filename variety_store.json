@@ -2345,6 +2345,33 @@
         "Raw candid masterpiece photograph shot on Kodak Portra 400 of dark server room with blinking lights, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16",
         "Raw candid masterpiece photograph shot on Kodak Portra 400 of glowing digital map on dark screen, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16"
       ]
+    },
+    {
+      "timestamp": "2026-12-18 08:03:03",
+      "video_id": "28CMyqvGx6Y",
+      "topic": "NASA's Open Data Paradox",
+      "title": "NASA ka sabse bada raaz! 🚀 #Shorts",
+      "category": "high_stakes_heists_scandals",
+      "hook_format": "direct_provocative_question",
+      "visual_style": "cinematic_35mm_portra",
+      "camera_move": "dramatic_pull_out_reveal",
+      "caption_style": "yellow_white",
+      "voice": "hi_madhur_dynamic",
+      "music_mood": "suspense_ticking_clock",
+      "thumbnail_layout": "split_bottom_contrast",
+      "thumbnail_font": "impact_bebas",
+      "thumbnail_badge": "caution_hazard_tape",
+      "image_prompts": [
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16. NASA scientist working at a glowing computer monitor showing complex telemetry data in a dark room.",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16. Swirling deep space galaxy with brilliant glowing star clusters against infinite black void.",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16. Massive rows of futuristic supercomputer servers flashing red and blue indicator lights in a massive data center.",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16. Glowing green digital data code streaming vertically across a massive computer display screen.",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16. Close up of a focused human face lit by the bright glow of data analysis software on a monitor.",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16. Close up of human hands rapidly typing on a sleek mechanical keyboard in a dimly lit workspace.",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16. Deep space telescope view highlighting a strange glowing celestial anomaly circled in bright digital light.",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16. Abstract glowing neural network inside a human head silhouette representing intense creative thought.",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16. Wide shot of a bustling NASA mission control room with large screens displaying rocket telemetry and data charts."
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2442,6 +2469,7 @@
       "cyberpunk_neon_matrix",
       "investigative_noir_magnates",
       "cinematic_35mm_portra",
+      "cinematic_35mm_portra",
       "cinematic_35mm_portra"
     ],
     "hook_format": [
@@ -2537,7 +2565,8 @@
       "classified_declassified_reveal",
       "shocking_metric",
       "negative_constraint",
-      "impossible_claim_in_media_res"
+      "impossible_claim_in_media_res",
+      "direct_provocative_question"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2632,7 +2661,8 @@
       "parallax_subtle_pan_right",
       "ken_burns_slow_dolly_in",
       "dynamic_dutch_push",
-      "smooth_vertical_pedestal"
+      "smooth_vertical_pedestal",
+      "dramatic_pull_out_reveal"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2727,7 +2757,8 @@
       "white_cyan",
       "white_green",
       "white_yellow",
-      "white_yellow"
+      "white_yellow",
+      "yellow_white"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -2822,7 +2853,8 @@
       "dark_sub_bass_pulse",
       "mysterious_cyber_synth",
       "epic_orchestral_crescendo",
-      "ancient_tribal_reverberation"
+      "ancient_tribal_reverberation",
+      "suspense_ticking_clock"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -2917,7 +2949,8 @@
       "hi_swara_expressive",
       "hi_madhur_dynamic",
       "hi_madhur_dynamic",
-      "hi_swara_expressive"
+      "hi_swara_expressive",
+      "hi_madhur_dynamic"
     ],
     "category": [
       "bizarre_biology_anomalies",
@@ -3012,7 +3045,8 @@
       "dark_psychology_behavior",
       "unexplained_history_enigmas",
       "how_it_actually_works",
-      "deep_ocean_abyss"
+      "deep_ocean_abyss",
+      "high_stakes_heists_scandals"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -3107,7 +3141,8 @@
       "split_bottom_contrast",
       "centered_punch",
       "lower_third_bar",
-      "top_header_banner"
+      "top_header_banner",
+      "split_bottom_contrast"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -3202,7 +3237,8 @@
       "impact_bebas",
       "cinematic_serif",
       "cinematic_serif",
-      "modern_neo_grotesque"
+      "modern_neo_grotesque",
+      "impact_bebas"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -3297,11 +3333,12 @@
       "caution_hazard_tape",
       "clean_minimalist",
       "neon_pill_badge",
-      "glowing_brackets"
+      "glowing_brackets",
+      "caution_hazard_tape"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "used_units": 1651
   }
 }

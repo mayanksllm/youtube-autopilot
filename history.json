@@ -2606,6 +2606,20 @@
       "pinned_comment": "Aapke hisaab se kya AI ko deep sea mapping se rok dena chahiye? Comment me batao!",
       "youtube_video_id": "5B1bzxbaRWk",
       "status": "PUBLISHED"
+    },
+    {
+      "id": "REELS_1797580983",
+      "date": "2026-12-18 08:03:03",
+      "project": "AutonomousViralReelsEngine",
+      "topic": "NASA's Open Data Paradox",
+      "title": "NASA ka sabse bada raaz! 🚀 #Shorts",
+      "category": "high_stakes_heists_scandals",
+      "duration": "30-45 seconds",
+      "file": "/home/runner/work/youtube-autopilot/youtube-autopilot/assets/output/reels_engine_short_1797580802.mp4",
+      "engine": "MultiTierFailoverCascade",
+      "pinned_comment": "Kya aapko lagta hai ki AI aage chal kar insano ki jagah le lega? Comments me batao!",
+      "youtube_video_id": "28CMyqvGx6Y",
+      "status": "PUBLISHED"
     }
   ],
   "uploaded_videos": [
