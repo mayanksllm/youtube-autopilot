@@ -43,17 +43,26 @@ _UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/
 # -----------------------------------------------------------------------------
 
 def _pick_pexels_file(video: dict) -> Optional[dict]:
-    """Choose a portrait-friendly mp4 rendition around 720-1440px tall."""
+    """Choose a sharp 1080p-tier portrait mp4 first (prefer >=48fps when targeting 60fps)."""
     files = [f for f in video.get("video_files", []) if f.get("file_type") == "video/mp4" and f.get("link")]
     if not files:
         return None
-    good = [f for f in files if (f.get("height") or 0) >= 1280 and (f.get("width") or 0) <= 1600]
-    pool = good or [f for f in files if (f.get("height") or 0) >= 720] or files
-    # When targeting 48-60fps output, prefer native high-FPS renditions first, then smallest adequate size
-    if FPS >= 48:
-        pool.sort(key=lambda f: (0 if (f.get("fps") or 0) >= 48 else 1, (f.get("height") or 0) * (f.get("width") or 0)))
-    else:
-        pool.sort(key=lambda f: (f.get("height") or 0) * (f.get("width") or 0))
+    # Prefer true vertical HD clips (>=720px wide, >=1280px tall) so 9:16 isn't blurry upscale
+    portrait_hd = [
+        f for f in files
+        if (f.get("height") or 0) >= (f.get("width") or 0)
+        and (f.get("width") or 0) >= 720
+        and (f.get("height") or 0) >= 1280
+        and (f.get("height") or 0) <= 2600
+    ]
+    # Otherwise prefer >=1080p landscape so center-cropping to 9:16 still retains sharp detail
+    full_hd = [f for f in files if (f.get("height") or 0) >= 1080 and (f.get("width") or 0) <= 2560]
+    pool = portrait_hd or full_hd or [f for f in files if (f.get("height") or 0) >= 720] or files
+    pool.sort(key=lambda f: (
+        0 if (FPS >= 48 and (f.get("fps") or 0) >= 48) else 1,
+        abs((f.get("width") or 1080) - 1080),
+        (f.get("height") or 0) * (f.get("width") or 0),
+    ))
     return pool[0]
 
 
@@ -104,7 +113,7 @@ def _search_pixabay(query: str) -> List[dict]:
         out = []
         for h in r.json().get("hits", []):
             vids = h.get("videos", {})
-            pick = vids.get("medium") or vids.get("large") or vids.get("small")
+            pick = vids.get("large") or vids.get("medium") or vids.get("small")
             if pick and pick.get("url") and (h.get("duration") or 0) >= 2:
                 # Prefer portrait-ish sources; landscape gets center-cropped by the scale/crop filter
                 out.append({"id": f"pixabay_{h['id']}", "url": pick["url"], "duration": float(h.get("duration") or 0),
@@ -186,7 +195,7 @@ def _video_subclip(ffmpeg: str, src: Path, src_dur: float, sub_dur: float, badge
     zp = motion_modes[variant % len(motion_modes)]
     ow, oh = int(W * 1.08), int(H * 1.08)
     vf = (
-        f"[0:v]scale={ow}:{oh}:force_original_aspect_ratio=increase,crop={ow}:{oh},setsar=1,fps={FPS},"
+        f"[0:v]scale={ow}:{oh}:force_original_aspect_ratio=increase:flags=lanczos,crop={ow}:{oh},setsar=1,fps={FPS},"
         f"{zp}[bg]"
     )
     if badge is not None:

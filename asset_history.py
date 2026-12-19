@@ -22,8 +22,8 @@ from typing import Iterable, List, Optional, Set
 from PIL import Image
 
 HISTORY_PATH = Path(__file__).parent.resolve() / "asset_history.json"
-MAX_CLIPS = 2000
-MAX_HASHES = 1000
+MAX_CLIPS = 10000
+MAX_HASHES = 3000
 DUPLICATE_MAX_HAMMING = 10   # of 64 bits; different pictures normally differ by 20-32
 
 

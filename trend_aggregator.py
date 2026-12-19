@@ -216,11 +216,13 @@ class TrendAggregator:
     # 2. Source: Google Trends & Google News RSS Feeds
     # -------------------------------------------------------------------------
     def fetch_google_trends_rss(self) -> List[Dict[str, str]]:
-        """Fetches trending items from Google Trends RSS and Google News Discovery."""
+        """Fetches fresh breaking news, viral explainers, Google Trends RSS, and Discovery feeds."""
         feeds = [
+            ("Google News Latest Tech & AI", "https://news.google.com/rss/search?q=(AI+OR+OpenAI+OR+Google+OR+Apple+OR+space+OR+launch+OR+ban)+when:2d&hl=en-IN&gl=IN&ceid=IN:en"),
+            ("Google News Latest World & India", "https://news.google.com/rss/search?q=(India+OR+RBI+OR+ISRO+OR+Supreme+Court+OR+economy+OR+science)+when:2d&hl=en-IN&gl=IN&ceid=IN:en"),
+            ("Google News Discovery", "https://news.google.com/rss/search?q=(mystery+OR+discovery+OR+unexplained+OR+breakthrough)+when:7d&hl=en-IN&gl=IN&ceid=IN:en"),
             ("Google Trends India", "https://trends.google.com/trending/rss?geo=IN"),
             ("Google Trends US", "https://trends.google.com/trending/rss?geo=US"),
-            ("Google News Discovery", "https://news.google.com/rss/search?q=mystery+OR+discovery+OR+unexplained+OR+anomaly&hl=en-IN&gl=IN&ceid=IN:en")
         ]
         results = []
         for name, url in feeds:
@@ -351,23 +353,22 @@ class TrendAggregator:
         source = raw_trend.get("source", "Live Trend")
 
         prompt = (
-            "You are an investigative documentary researcher creating a viral, high-retention YouTube Short.\n"
-            f"Trending Event/Headline: \"{title}\"\n"
+            "You are a sharp documentary and current-affairs explainer producer (think Johnny Harris / Dhruv Rathee Shorts).\n"
+            f"Trending News / Event: \"{title}\"\n"
             f"Source: {source}\n"
             f"Context: \"{context}\"\n"
-            f"Target Category: {target_category or 'Curiosity / Science / Enigma'}\n\n"
+            f"Target Category: {target_category or 'Latest News Explainer / Viral Discovery'}\n\n"
             "CRITICAL INSTRUCTIONS:\n"
-            "1. DO NOT summarize or copy the headline above. Find the UNNOTICED CONTRARIAN TRUTH, "
-            "hidden scientific/historical paradox, or counter-intuitive mechanism.\n"
-            "2. FACT-SAFETY MANDATE: Use ONLY real, scientifically or historically verifiable facts. "
-            "STRICTLY FORBIDDEN: NEVER invent medical cures, health remedies, drug effects, or clinical claims. "
-            "Do not state or imply any substance cures diseases or replaces medical treatment.\n\n"
+            "1. Turn this event/discovery into a crisp, fascinating EXPLAINER angle: focus on WHAT actually happened, "
+            "HOW it works behind the scenes, and WHY it matters right now—clear storytelling without cheap clickbait.\n"
+            "2. FACT-SAFETY MANDATE: Use ONLY verifiable facts. Do NOT invent numbers, fake conspiracies, medical cures, "
+            "or unverified health claims.\n\n"
             "Respond in STRICT JSON ONLY matching this exact schema:\n"
             "{\n"
-            "  \"topic\": \"Punchy, original topic name (e.g. The Real Reason [X] Vanished)\",\n"
+            "  \"topic\": \"Clear, compelling explainer topic title (4-8 words)\",\n"
             "  \"category\": \"category_id\",\n"
-            "  \"headline\": \"Opening paradox statement that stops scrolling (1 sentence)\",\n"
-            "  \"paradox\": \"The counter-intuitive scientific, historical or physical truth (1 sentence)\",\n"
+            "  \"headline\": \"Crisp 1-sentence hook explaining what happened and why viewers should care right now\",\n"
+            "  \"paradox\": \"The real 'how or why' mechanism/impact explained clearly in 1 concrete sentence\",\n"
             "  \"fact_safety_passed\": true\n"
             "}"
         )
@@ -453,12 +454,12 @@ class TrendAggregator:
         noise_rx = re.compile(
             r"\b(vs|match|score|ipl|standings|points table|horoscope|lottery|trailer|"
             r"episode|full movie|teaser|nifty|sensex|stock price|share price|admit card|"
-            r"weather forecast|live score)\b",
+            r"weather forecast|live score|playing xi|fantasy|rashifal|box office|biggboss)\b",
             re.IGNORECASE,
         )
         priority_cands = [
             c for c in raw_candidates
-            if ("Reddit" in c.get("source", "") or "Discovery" in c.get("source", ""))
+            if ("Google News" in c.get("source", "") or "Reddit" in c.get("source", ""))
             and not noise_rx.search(c.get("raw_title", ""))
         ]
         other_cands = [

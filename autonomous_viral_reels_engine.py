@@ -97,8 +97,8 @@ CONFIG_FILE = BASE_DIR / "autonomous_viral_reels_engine.json"
 MIN_SCENES = 6
 MAX_SCENES = 12
 MIN_SCRIPT_WORDS = 75          # ~30s
-MAX_SCRIPT_WORDS = 115         # ~45s
-TARGET_SCRIPT_WORDS = "80-105"  # ~32-42s
+MAX_SCRIPT_WORDS = 135         # ~45-52s crisp explainer fit
+TARGET_SCRIPT_WORDS = "85-110"  # ~34-44s
 MAX_VIDEO_SECONDS = 45.0
 MAX_DAILY_UPLOADS = int(os.environ.get("MAX_DAILY_UPLOADS", "1"))
 
@@ -770,40 +770,36 @@ def generate_script_with_failover(topic_data: Any, bundle: Optional[Dict[str, An
         )
 
     script_prompt = (
-        f"You are a master viral retention scriptwriter for YouTube Shorts and Instagram Reels.\n"
+        f"You are an elite viral Reels & YouTube Shorts EXPLAINER scriptwriter (clear, smart, fast-paced Hindi/Hinglish storytelling like top news & discovery explainers).\n"
         f"Topic: {topic_name}\n"
-        f"Headline: {headline}\n"
-        f"Paradox: {paradox}\n"
-        f"Lighting & Camera Mood ONLY (never inject scenery/objects from this line that contradict the narration): {chosen_style['prompt_prefix']}\n"
+        f"Core Angle / What Happened: {headline}\n"
+        f"How / Why It Works: {paradox}\n"
+        f"Mood / Tone Hint (only for fallback image lighting, never add contradicting scenery): {chosen_style['prompt_prefix']}\n"
         f"{hook_directive}\n"
-        f"Generate a 30-45 second video script (target {TARGET_SCRIPT_WORDS} spoken words; never fewer than 75 or more than 115).\n"
-        "The goal is a Short people watch to the very END and replay, so build it with this retention structure:\n"
-        "  1. HOOK (0-3s): ONE sentence under 12 words. Start mid-conflict with a specific, impossible-sounding claim.\n"
-        "  2. OPEN LOOP (3-8s): promise a payoff you only reveal near the end (e.g. 'aur jo aakhir me nikla, wo sabse bada raaz hai').\n"
-        "  3. ESCALATION (4 to 5 beats, ~7-9s each): ONE concrete fact, number, name or place per beat, each MORE surprising than the last.\n"
-        "     End every beat on a mini-cliffhanger or pattern interrupt so the viewer never gets a reason to swipe.\n"
-        "  4. PAYOFF (last ~8s): deliver the promised reveal clearly and satisfyingly.\n"
-        "  5. LOOP ENDING: the final sentence flows straight back into the first sentence so the replay feels seamless.\n"
-        "Write short spoken sentences (6-14 words), concrete over abstract, one idea per sentence, no filler.\n\n"
+        f"Generate a crystal-clear 35-45 second explainer Short (target {TARGET_SCRIPT_WORDS} spoken words; strictly between 75 and 135 words).\n"
+        "Explain complex news, tech, science, or trending stories clearly so ANY viewer understands immediately and watches till the end:\n"
+        "  1. HOOK (0-3s): ONE sharp sentence under 12 words jumping straight into what just happened or the core tension.\n"
+        "  2. SIMPLE CONTEXT (3-10s): Explain what this news/topic is in plain everyday Hinglish.\n"
+        "  3. CLEAR BREAKDOWN (4 to 5 beats, ~6-8s each): Explain STEP BY STEP how it happened, real numbers/mechanisms, and real impact on people.\n"
+        "     Each sentence adds a concrete detail—zero abstract buzzwords, zero fake horror hype, zero filler.\n"
+        "  4. SMART TAKEAWAY (last ~6s): Clear bottom-line conclusion that loops smoothly back to the opening hook.\n\n"
         "Respond in STRICT JSON ONLY matching this exact schema:\n"
         "{\n"
-        "  \"title\": \"Shocking headline with emojis and #Shorts\",\n"
-        "  \"voiceover_clean\": \"The full narration: every scene's 'narration' joined in order. Spoken Hindi/Hinglish only, zero stage directions, zero brackets, zero emojis.\",\n"
-        "  \"pinned_comment\": \"Engaging question in Hindi/English to drive comments\",\n"
+        "  \"title\": \"Clear, intriguing title in Hinglish/English with emojis and #Shorts\",\n"
+        "  \"voiceover_clean\": \"The full narration: every scene's 'narration' joined in order. Natural conversational Hindi/Hinglish ONLY, zero brackets, zero SFX notes, zero emojis.\",\n"
+        "  \"pinned_comment\": \"Thoughtful question in Hinglish driving viewer opinions in comments\",\n"
         "  \"scenes\": [\n"
-        "    {\"id\": 1, \"narration\": \"The exact 1-2 sentences spoken during this scene (about 8-16 words)\", "
-        "\"visual_query\": \"2-4 plain English words directly matching THIS scene's narration for stock video search, e.g. 'saturn planet rings' or 'scientist microscope lab'\", "
-        "\"prompt\": \"Concrete 15-25 word visual description matching ONLY what THIS scene's narration is saying (subject FIRST, followed by cinematic lighting, vertical 9:16, 8k; NEVER include unrelated objects or temples unless the topic is about temples)\"},\n"
-        "    ... 10 to 12 scenes in total, narrations joined in order = voiceover_clean ...\n"
+        "    {\"id\": 1, \"narration\": \"Exact 1-2 short natural sentences spoken during this scene (8-15 words)\", "
+        "\"visual_query\": \"2-4 CONCRETE FILMABLE English words for B-roll stock VIDEO (e.g. 'person typing smartphone dark', 'stock market chart screen', 'rocket launch fire', 'judge gavel courtroom') - NEVER use abstract words like scam/truth/secret/labor/paradox/illusion\", "
+        "\"prompt\": \"Concrete 15-25 word photorealistic image prompt showing the exact object/action in THIS narration, vertical 9:16, 8k\"},\n"
+        "    ... 9 to 12 scenes in total, narrations joined in order = voiceover_clean ...\n"
         "  ]\n"
         "}\n\n"
         "RULES:\n"
-        "- 'voiceover_clean' MUST be pure conversational Hindi/Hinglish. NO [SFX], (whisper), or bracketed notes.\n"
-        "- Hook: apply the assigned Hook Format Formula strictly. No greetings like 'Namaste' or 'Did you know'.\n"
-        "- Exactly 10 to 12 scenes. Every scene MUST have 'narration', 'visual_query' and 'prompt'.\n"
-        "- CRITICAL VISUAL SYNC: Every scene's 'visual_query' and 'prompt' MUST show what is being spoken in THAT scene's 'narration'. "
-        "Change the visual from scene to scene so the screen never repeats itself.\n"
-        "- Never invent facts, numbers or quotes; use only claims you are confident are true."
+        "- 'voiceover_clean' MUST sound natural when read aloud by an Indian narrator. Mix simple Hindi with familiar English terms (like 'smartphone', 'AI', 'market', 'space', 'government').\n"
+        "- Zero greetings ('Namaste', 'Hello', 'Aaj hum baat karenge'). Start straight on the story.\n"
+        "- 9 to 12 scenes. Every scene MUST have 'narration', 'visual_query', and 'prompt'. Change visuals across scenes so no visual repeats.\n"
+        "- NEVER invent fake statistics, fake quotes, or medical claims."
     )
 
     # -------------------------------------------------------------------------
@@ -1607,7 +1603,13 @@ class RemotionVideoAssembler:
 
         # Derive a topic-level fallback query for stock video searches so rare zero-hit
         # scene queries stay on-subject with real moving video before image fallback.
-        _stop = {"this", "that", "with", "from", "your", "into", "what", "why", "how", "inside", "truth", "hidden", "secret", "actually", "scientists", "nobody"}
+        _stop = {
+            "this", "that", "with", "from", "your", "into", "what", "why", "how",
+            "inside", "truth", "hidden", "secret", "actually", "scientists", "nobody",
+            "scam", "heist", "labor", "free", "million", "billion", "dollar", "illusion",
+            "trap", "shocking", "mystery", "real", "reason", "paradox", "enigma",
+            "viral", "shorts", "breaking", "latest", "explained",
+        }
         _title_words = [w for w in re.findall(r"[A-Za-z]{4,}", script_data.get("title", "")) if w.lower() not in _stop]
         topic_fallback_query = " ".join(_title_words[:3])
 
@@ -1766,7 +1768,7 @@ class RemotionVideoAssembler:
             "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
             "-c:v", "libx264",
             "-preset", "fast",
-            "-crf", "22",
+            "-crf", "20",
             "-pix_fmt", "yuv420p",
             "-r", str(VIDEO_FPS),
             "-movflags", "+faststart",
