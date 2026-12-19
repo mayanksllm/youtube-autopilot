@@ -2372,6 +2372,35 @@
         "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16. Abstract glowing neural network inside a human head silhouette representing intense creative thought.",
         "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16. Wide shot of a bustling NASA mission control room with large screens displaying rocket telemetry and data charts."
       ]
+    },
+    {
+      "timestamp": "2026-12-19 07:49:21",
+      "video_id": "H_GCAE5fU2M",
+      "topic": "The Parasitic Logic of Digital Scarcity",
+      "title": "Your Brain is Being Looted! 🧠⚡ #Shorts",
+      "category": "bizarre_biology_anomalies",
+      "hook_format": "classified_declassified_reveal",
+      "visual_style": "cinematic_35mm_portra",
+      "camera_move": "ken_burns_slow_dolly_in",
+      "caption_style": "white_cyan",
+      "voice": "hi_madhur_dynamic",
+      "music_mood": "dark_sub_bass_pulse",
+      "thumbnail_layout": "centered_punch",
+      "thumbnail_font": "cinematic_serif",
+      "thumbnail_badge": "clean_minimalist",
+      "image_prompts": [
+        "Cinematic 35mm Panavision film still, extreme close up of a human eye reflecting bright digital pixels, dramatic lighting, high contrast",
+        "Cinematic 35mm Panavision film still, vintage scientific neurological brain scan glowing in dark room, moody atmosphere",
+        "Cinematic 35mm Panavision film still, dramatic shadows on human hands holding a glowing scarce object",
+        "Cinematic 35mm Panavision film still, top secret classified document on dark wooden desk, vintage aesthetic",
+        "Cinematic 35mm Panavision film still, digital matrix code overlayed on a thoughtful person's face, cold blue tones",
+        "Cinematic 35mm Panavision film still, endless rows of glowing server racks in a dark futuristic room, anamorphic lens flare",
+        "Cinematic 35mm Panavision film still, glowing digital chest opening with bright rare light, cinematic framing",
+        "Cinematic 35mm Panavision film still, abstract melting neon colors representing loss of time and dopamine, grainy texture",
+        "Cinematic 35mm Panavision film still, focused man staring intently at a glowing smartphone screen in dark room",
+        "Cinematic 35mm Panavision film still, neural network pathways firing rapidly in aggressive red light, macro shot",
+        "Cinematic 35mm Panavision film still, split screen showing a rare diamond and a bright glowing pixel looking identical"
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2470,6 +2499,7 @@
       "investigative_noir_magnates",
       "cinematic_35mm_portra",
       "cinematic_35mm_portra",
+      "cinematic_35mm_portra",
       "cinematic_35mm_portra"
     ],
     "hook_format": [
@@ -2566,7 +2596,8 @@
       "shocking_metric",
       "negative_constraint",
       "impossible_claim_in_media_res",
-      "direct_provocative_question"
+      "direct_provocative_question",
+      "classified_declassified_reveal"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2662,7 +2693,8 @@
       "ken_burns_slow_dolly_in",
       "dynamic_dutch_push",
       "smooth_vertical_pedestal",
-      "dramatic_pull_out_reveal"
+      "dramatic_pull_out_reveal",
+      "ken_burns_slow_dolly_in"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2758,7 +2790,8 @@
       "white_green",
       "white_yellow",
       "white_yellow",
-      "yellow_white"
+      "yellow_white",
+      "white_cyan"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -2854,7 +2887,8 @@
       "mysterious_cyber_synth",
       "epic_orchestral_crescendo",
       "ancient_tribal_reverberation",
-      "suspense_ticking_clock"
+      "suspense_ticking_clock",
+      "dark_sub_bass_pulse"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -2950,6 +2984,7 @@
       "hi_madhur_dynamic",
       "hi_madhur_dynamic",
       "hi_swara_expressive",
+      "hi_madhur_dynamic",
       "hi_madhur_dynamic"
     ],
     "category": [
@@ -3046,7 +3081,8 @@
       "unexplained_history_enigmas",
       "how_it_actually_works",
       "deep_ocean_abyss",
-      "high_stakes_heists_scandals"
+      "high_stakes_heists_scandals",
+      "bizarre_biology_anomalies"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -3142,7 +3178,8 @@
       "centered_punch",
       "lower_third_bar",
       "top_header_banner",
-      "split_bottom_contrast"
+      "split_bottom_contrast",
+      "centered_punch"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -3238,7 +3275,8 @@
       "cinematic_serif",
       "cinematic_serif",
       "modern_neo_grotesque",
-      "impact_bebas"
+      "impact_bebas",
+      "cinematic_serif"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -3334,11 +3372,12 @@
       "clean_minimalist",
       "neon_pill_badge",
       "glowing_brackets",
-      "caution_hazard_tape"
+      "caution_hazard_tape",
+      "clean_minimalist"
     ]
   },
   "quota_tracking": {
     "date": "2026-12-18",
-    "used_units": 1651
+    "used_units": 3302
   }
 }
