@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-18T11:42:13.317131+00:00",
+  "last_updated": "2026-12-19T11:09:37.261867+00:00",
   "min_sample_size": 10,
   "field_weights": {
     "hook_type": {
@@ -12,8 +12,8 @@
         "40-45s": {
           "weight": 0.8,
           "avg_view_pct": 0.0,
-          "avg_views": 46.6,
-          "count": 12
+          "avg_views": 43.3,
+          "count": 13
         }
       }
     },
@@ -31,8 +31,8 @@
         "loop_ending": {
           "weight": 0.8,
           "avg_view_pct": 0.0,
-          "avg_views": 44.0,
-          "count": 15
+          "avg_views": 41.5,
+          "count": 16
         }
       }
     },
