@@ -2401,6 +2401,30 @@
         "Cinematic 35mm Panavision film still, neural network pathways firing rapidly in aggressive red light, macro shot",
         "Cinematic 35mm Panavision film still, split screen showing a rare diamond and a bright glowing pixel looking identical"
       ]
+    },
+    {
+      "timestamp": "2026-12-20 07:56:34",
+      "video_id": "4g3jStnEEzc",
+      "topic": "The Hidden Power Behind India's Senior Advocate Titles",
+      "title": "The Elite Lawyer Club of India ⚖️ #Shorts",
+      "category": "dark_psychology_behavior",
+      "hook_format": "shocking_metric",
+      "visual_style": "cyberpunk_neon_matrix",
+      "camera_move": "parallax_subtle_pan_right",
+      "caption_style": "white_green",
+      "voice": "hi_swara_expressive",
+      "music_mood": "mysterious_cyber_synth",
+      "thumbnail_layout": "lower_third_bar",
+      "thumbnail_font": "cinematic_serif",
+      "thumbnail_badge": "neon_pill_badge",
+      "image_prompts": [
+        "Cyberpunk futuristic concept art, neon cyan and electric magenta volumetric fog, rain-slicked reflective surfaces, Blade Runner 2049 aesthetic, intricate micro-circuitry, numerous lawyers in modern black robes standing inside a massive futuristic high court, 8k vertical 9:16",
+        "Cyberpunk futuristic concept art, neon cyan and electric magenta volumetric fog, rain-slicked reflective surfaces, Blade Runner 2049 aesthetic, intricate micro-circuitry, a polished metallic judge gavel striking a glowing glass podium, dramatic lighting, 8k vertical 9:16",
+        "Cyberpunk futuristic concept art, neon cyan and electric magenta volumetric fog, rain-slicked reflective surfaces, Blade Runner 2049 aesthetic, intricate micro-circuitry, a single senior advocate in glowing silk gown addressing a futuristic bench of judges, 8k vertical 9:16",
+        "Cyberpunk futuristic concept art, neon cyan and electric magenta volumetric fog, rain-slicked reflective surfaces, Blade Runner 2049 aesthetic, intricate micro-circuitry, glowing holographic voting points and scoring metrics floating in mid-air, 8k vertical 9:16",
+        "Cyberpunk futuristic concept art, neon cyan and electric magenta volumetric fog, rain-slicked reflective surfaces, Blade Runner 2049 aesthetic, intricate micro-circuitry, a glowing legal document scrolling down with complex cryptographic seals, 8k vertical 9:16",
+        "Cyberpunk futuristic concept art, neon cyan and electric magenta volumetric fog, rain-slicked reflective surfaces, Blade Runner 2049 aesthetic, intricate micro-circuitry, massive glowing mechanical scales of justice balancing in a neon-lit hall, 8k vertical 9:16"
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2500,7 +2524,8 @@
       "cinematic_35mm_portra",
       "cinematic_35mm_portra",
       "cinematic_35mm_portra",
-      "cinematic_35mm_portra"
+      "cinematic_35mm_portra",
+      "cyberpunk_neon_matrix"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2597,7 +2622,8 @@
       "negative_constraint",
       "impossible_claim_in_media_res",
       "direct_provocative_question",
-      "classified_declassified_reveal"
+      "classified_declassified_reveal",
+      "shocking_metric"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2694,7 +2720,8 @@
       "dynamic_dutch_push",
       "smooth_vertical_pedestal",
       "dramatic_pull_out_reveal",
-      "ken_burns_slow_dolly_in"
+      "ken_burns_slow_dolly_in",
+      "parallax_subtle_pan_right"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2791,7 +2818,8 @@
       "white_yellow",
       "white_yellow",
       "yellow_white",
-      "white_cyan"
+      "white_cyan",
+      "white_green"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -2888,7 +2916,8 @@
       "epic_orchestral_crescendo",
       "ancient_tribal_reverberation",
       "suspense_ticking_clock",
-      "dark_sub_bass_pulse"
+      "dark_sub_bass_pulse",
+      "mysterious_cyber_synth"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -2985,7 +3014,8 @@
       "hi_madhur_dynamic",
       "hi_swara_expressive",
       "hi_madhur_dynamic",
-      "hi_madhur_dynamic"
+      "hi_madhur_dynamic",
+      "hi_swara_expressive"
     ],
     "category": [
       "bizarre_biology_anomalies",
@@ -3082,7 +3112,8 @@
       "how_it_actually_works",
       "deep_ocean_abyss",
       "high_stakes_heists_scandals",
-      "bizarre_biology_anomalies"
+      "bizarre_biology_anomalies",
+      "dark_psychology_behavior"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -3179,7 +3210,8 @@
       "lower_third_bar",
       "top_header_banner",
       "split_bottom_contrast",
-      "centered_punch"
+      "centered_punch",
+      "lower_third_bar"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -3276,6 +3308,7 @@
       "cinematic_serif",
       "modern_neo_grotesque",
       "impact_bebas",
+      "cinematic_serif",
       "cinematic_serif"
     ],
     "thumbnail_badge": [
@@ -3373,11 +3406,12 @@
       "neon_pill_badge",
       "glowing_brackets",
       "caution_hazard_tape",
-      "clean_minimalist"
+      "clean_minimalist",
+      "neon_pill_badge"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-18",
-    "used_units": 3302
+    "date": "2026-12-19",
+    "used_units": 1651
   }
 }
