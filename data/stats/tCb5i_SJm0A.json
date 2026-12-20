@@ -54,6 +54,15 @@
       "comments": 1,
       "averageViewDuration": 0.0,
       "averageViewPercentage": 0.0
+    },
+    {
+      "timestamp_utc": "2026-12-20T11:18:22.323840+00:00",
+      "snapshot_label": "7d",
+      "views": 1,
+      "likes": 0,
+      "comments": 1,
+      "averageViewDuration": 0.0,
+      "averageViewPercentage": 0.0
     }
   ]
 }
