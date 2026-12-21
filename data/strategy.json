@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-20T11:18:22.399797+00:00",
+  "last_updated": "2026-12-21T13:41:30.613130+00:00",
   "min_sample_size": 10,
   "field_weights": {
     "hook_type": {
@@ -12,8 +12,8 @@
         "40-45s": {
           "weight": 0.8,
           "avg_view_pct": 0.0,
-          "avg_views": 43.4,
-          "count": 13
+          "avg_views": 40.3,
+          "count": 14
         }
       }
     },
@@ -23,7 +23,14 @@
     },
     "voice": {
       "has_enough_data": false,
-      "options": {}
+      "options": {
+        "hi-IN-SwaraNeural": {
+          "weight": 0.8,
+          "avg_view_pct": 0.0,
+          "avg_views": 29.4,
+          "count": 10
+        }
+      }
     },
     "ending_type": {
       "has_enough_data": false,
@@ -31,8 +38,8 @@
         "loop_ending": {
           "weight": 0.8,
           "avg_view_pct": 0.0,
-          "avg_views": 39.1,
-          "count": 17
+          "avg_views": 37.0,
+          "count": 18
         }
       }
     },
