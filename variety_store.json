@@ -2425,6 +2425,33 @@
         "Cyberpunk futuristic concept art, neon cyan and electric magenta volumetric fog, rain-slicked reflective surfaces, Blade Runner 2049 aesthetic, intricate micro-circuitry, a glowing legal document scrolling down with complex cryptographic seals, 8k vertical 9:16",
         "Cyberpunk futuristic concept art, neon cyan and electric magenta volumetric fog, rain-slicked reflective surfaces, Blade Runner 2049 aesthetic, intricate micro-circuitry, massive glowing mechanical scales of justice balancing in a neon-lit hall, 8k vertical 9:16"
       ]
+    },
+    {
+      "timestamp": "2026-12-21 08:48:29",
+      "video_id": "Hmu6Xr0QDsU",
+      "topic": "Inside OpenAI's Shutdown of Emergent Agent Networks",
+      "title": "OpenAI ne AI Agents ko kyu band kiya? 🤖🚫 #Shorts",
+      "category": "extreme_physics_space",
+      "hook_format": "negative_constraint",
+      "visual_style": "cinematic_35mm_portra",
+      "camera_move": "dynamic_dutch_push",
+      "caption_style": "white_green",
+      "voice": "hi_swara_expressive",
+      "music_mood": "epic_orchestral_crescendo",
+      "thumbnail_layout": "top_header_banner",
+      "thumbnail_font": "modern_neo_grotesque",
+      "thumbnail_badge": "glowing_brackets",
+      "image_prompts": [
+        "Dark server room interior, rows of high-tech computer racks with blinking blue lights, cinematic chiaroscuro lighting, vertical 9:16, 8k",
+        "Extreme close-up of a heavy-duty electrical plug being pulled from a wall socket, volumetric dust, moody lighting, vertical 9:16, 8k",
+        "Cascading digital binary code streams on a dark background, glowing green and white characters, abstract data flow, vertical 9:16, 8k",
+        "Hands sketching complex geometric neural network diagrams on a dark chalkboard, soft cinematic lighting, vertical 9:16, 8k",
+        "Extreme close-up macro shot of a computer microchip processor, intricate circuit board details, metallic textures, vertical 9:16, 8k",
+        "Glowing gold digital treasure icon on a dark monitor screen, high contrast, cinematic lighting, vertical 9:16, 8k",
+        "A sharp silhouette of a human standing against a bright backlit wall, long shadow, atmospheric, moody chiaroscuro, vertical 9:16, 8k",
+        "Close up of a tired engineer looking at a glowing monitor in a dark office, side profile, film grain, vertical 9:16, 8k",
+        "Softly glowing red emergency warning light on a metal wall, cinematic volumetric lighting, dust particles, vertical 9:16, 8k"
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2525,7 +2552,8 @@
       "cinematic_35mm_portra",
       "cinematic_35mm_portra",
       "cinematic_35mm_portra",
-      "cyberpunk_neon_matrix"
+      "cyberpunk_neon_matrix",
+      "cinematic_35mm_portra"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2623,7 +2651,8 @@
       "impossible_claim_in_media_res",
       "direct_provocative_question",
       "classified_declassified_reveal",
-      "shocking_metric"
+      "shocking_metric",
+      "negative_constraint"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2721,7 +2750,8 @@
       "smooth_vertical_pedestal",
       "dramatic_pull_out_reveal",
       "ken_burns_slow_dolly_in",
-      "parallax_subtle_pan_right"
+      "parallax_subtle_pan_right",
+      "dynamic_dutch_push"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2819,6 +2849,7 @@
       "white_yellow",
       "yellow_white",
       "white_cyan",
+      "white_green",
       "white_green"
     ],
     "music_mood": [
@@ -2917,7 +2948,8 @@
       "ancient_tribal_reverberation",
       "suspense_ticking_clock",
       "dark_sub_bass_pulse",
-      "mysterious_cyber_synth"
+      "mysterious_cyber_synth",
+      "epic_orchestral_crescendo"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -3015,6 +3047,7 @@
       "hi_swara_expressive",
       "hi_madhur_dynamic",
       "hi_madhur_dynamic",
+      "hi_swara_expressive",
       "hi_swara_expressive"
     ],
     "category": [
@@ -3113,7 +3146,8 @@
       "deep_ocean_abyss",
       "high_stakes_heists_scandals",
       "bizarre_biology_anomalies",
-      "dark_psychology_behavior"
+      "dark_psychology_behavior",
+      "extreme_physics_space"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -3211,7 +3245,8 @@
       "top_header_banner",
       "split_bottom_contrast",
       "centered_punch",
-      "lower_third_bar"
+      "lower_third_bar",
+      "top_header_banner"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -3309,7 +3344,8 @@
       "modern_neo_grotesque",
       "impact_bebas",
       "cinematic_serif",
-      "cinematic_serif"
+      "cinematic_serif",
+      "modern_neo_grotesque"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -3407,11 +3443,12 @@
       "glowing_brackets",
       "caution_hazard_tape",
       "clean_minimalist",
-      "neon_pill_badge"
+      "neon_pill_badge",
+      "glowing_brackets"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-19",
+    "date": "2026-12-21",
     "used_units": 1651
   }
 }

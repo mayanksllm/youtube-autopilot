@@ -1,0 +1,19 @@
+{
+  "video_id": "Hmu6Xr0QDsU",
+  "topic": "Inside OpenAI's Shutdown of Emergent Agent Networks",
+  "hook_type": "negative_constraint",
+  "script_length_sec": 53.75,
+  "subtitle_style": {
+    "font": "White/Green Energy",
+    "color_palette": "white_green",
+    "highlight_mode": "word_by_word"
+  },
+  "voice": "hi-IN-SwaraNeural",
+  "visual_style": "cinematic_35mm_portra",
+  "ending_type": "loop_ending",
+  "upload_time_utc": "2026-12-21T08:48:29.805029+00:00",
+  "youtube_video_id": "Hmu6Xr0QDsU",
+  "category": "extreme_physics_space",
+  "music_mood": "epic_orchestral_crescendo",
+  "camera_move": "dynamic_dutch_push"
+}
