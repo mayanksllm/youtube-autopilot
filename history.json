@@ -2662,6 +2662,20 @@
       "pinned_comment": "Kya aapko lagta hai ki AI ka aapas mein baat karna dangerous hai, ya ye sirf ek natural evolution hai?",
       "youtube_video_id": "Hmu6Xr0QDsU",
       "status": "PUBLISHED"
+    },
+    {
+      "id": "REELS_1797929250",
+      "date": "2026-12-22 08:47:30",
+      "project": "AutonomousViralReelsEngine",
+      "topic": "How Supreme Court Judges Actually Get Appointed",
+      "title": "Secret Judge Appointment System Explained ⚖️ #Shorts",
+      "category": "how_it_actually_works",
+      "duration": "30-45 seconds",
+      "file": "/home/runner/work/youtube-autopilot/youtube-autopilot/assets/output/reels_engine_short_1797929003.mp4",
+      "engine": "MultiTierFailoverCascade",
+      "pinned_comment": "Aapke hisaab se judge chunne ka yeh right tarika hai ya isme badlav hona chahiye? Comments mein batao!",
+      "youtube_video_id": "QecglksiA4E",
+      "status": "PUBLISHED"
     }
   ],
   "uploaded_videos": [
