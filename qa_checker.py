@@ -51,10 +51,10 @@ _SUBTITLE_LEFT_MARGIN = 90          # subtitle must be right of this x
 _SUBTITLE_RIGHT_MARGIN = 990        # subtitle must be left of this x
 _SUBTITLE_MAX_Y = 1440              # subtitle must be above this y (not in bottom 480 px)
 _BRIGHTNESS_THRESHOLD = 10.0        # first frame avg brightness threshold (matches visual_quality_gate)
-_MIN_DURATION_SEC = 25.0
-_MAX_DURATION_SEC = 59.5
-_MIN_LUFS = -20.0
-_MAX_LUFS = -8.0
+_MIN_DURATION_SEC = 20.0
+_MAX_DURATION_SEC = 48.0
+_MIN_LUFS = -18.0
+_MAX_LUFS = -10.0
 
 
 # ---------------------------------------------------------------------------

@@ -22,16 +22,16 @@ for d in [ASSETS_DIR, LOGS_DIR, OUTPUT_DIR, THUMBNAILS_DIR]:
 SIMILARITY_THRESHOLD = float(os.environ.get("SIMILARITY_THRESHOLD", "0.65"))
 
 COOLDOWNS = {
-    "visual_style": int(os.environ.get("COOLDOWN_STYLE", "15")),
-    "hook_format": int(os.environ.get("COOLDOWN_HOOK", "4")),
+    "visual_style": int(os.environ.get("COOLDOWN_STYLE", "4")),
+    "hook_format": int(os.environ.get("COOLDOWN_HOOK", "3")),
     "camera_move": int(os.environ.get("COOLDOWN_CAMERA", "3")),
-    "caption_style": int(os.environ.get("COOLDOWN_CAPTION", "4")),
-    "music_mood": int(os.environ.get("COOLDOWN_MUSIC", "4")),
-    "voice": int(os.environ.get("COOLDOWN_VOICE", "3")),
+    "caption_style": int(os.environ.get("COOLDOWN_CAPTION", "2")),
+    "music_mood": int(os.environ.get("COOLDOWN_MUSIC", "3")),
+    "voice": int(os.environ.get("COOLDOWN_VOICE", "2")),
     "category": int(os.environ.get("COOLDOWN_CATEGORY", "3")),
-    "thumbnail_layout": int(os.environ.get("COOLDOWN_THUMB_LAYOUT", "3")),
-    "thumbnail_font": int(os.environ.get("COOLDOWN_THUMB_FONT", "3")),
-    "thumbnail_badge": int(os.environ.get("COOLDOWN_THUMB_BADGE", "3")),
+    "thumbnail_layout": int(os.environ.get("COOLDOWN_THUMB_LAYOUT", "2")),
+    "thumbnail_font": int(os.environ.get("COOLDOWN_THUMB_FONT", "2")),
+    "thumbnail_badge": int(os.environ.get("COOLDOWN_THUMB_BADGE", "2")),
 }
 
 # Master Variety Stores
@@ -85,9 +85,10 @@ VIDEO_FPS = get_video_fps(60)
 # 5. Gemini & AI Model Cascades
 # -----------------------------------------------------------------------------
 GEMINI_MODELS = [
-    "gemini-3.6-flash",
-    "gemini-3.5-flash",
+    "gemini-3-flash-preview",
     "gemini-3.5-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-3.6-flash",
     "gemini-3.1-flash-lite",
     "gemini-flash-lite-latest",
     "gemini-3.8-flash",

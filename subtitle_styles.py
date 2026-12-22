@@ -172,8 +172,10 @@ def _draw_word_with_stroke(
     stroke_color: tuple,
     stroke_width: int,
 ) -> None:
-    """Draw *word* at (x, y) with a thick black outline."""
-    offsets = range(-stroke_width, stroke_width + 1)
+    """Draw *word* at (x, y) with soft drop shadow and thick black outline."""
+    shadow_col = (0, 0, 0, 185)
+    draw.text((x + 4, y + 6), word, font=font, fill=shadow_col)
+    offsets = range(-stroke_width, stroke_width + 1, max(1, stroke_width // 3))
     for dx in offsets:
         for dy in offsets:
             if dx == 0 and dy == 0:
@@ -191,44 +193,38 @@ def render_caption_badge_v2(
     highlight_word: str,
     out_png: Path,
     palette_id: str = "white_yellow",
-    base_font_size: int = 64,
+    base_font_size: int = 68,
     max_chars_per_line: int = 20,
     max_lines: int = 2,
     frame_width: int = 1080,
     frame_height: int = 1920,
-    y_position: int = 1200,
+    y_position: int = 1220,
+    highlight_idx: Optional[int] = None,
 ) -> Path:
     """
     Render a caption badge PNG with:
-    - word-by-word highlight of the spoken word (highlight_word)
-    - larger font for numbers and names (1.25× base size)
-    - thick black outline
+    - word-by-word highlight of the active spoken word (highlight_idx or highlight_word)
+    - larger font for numbers and names (1.18x base size)
+    - thick black outline + drop shadow
     - text wrapped to max_chars_per_line, max_lines
-    - positioned to avoid bottom 480 px and within 90 px of edges
-
-    Safe margins: x in [90, 990], y in [0, 1440]
-    Text centered horizontally. y_position clamped to [100, 1350].
+    - Safe margins: x in [96, 984], y < 1420 (never in bottom 480 px)
     """
     palette = get_palette(palette_id)
     font_color: tuple = palette["font_color"]
     highlight_color: tuple = palette["highlight_color"]
     stroke_color: tuple = palette["stroke_color"]
-    stroke_width: int = palette["stroke_width"]
+    stroke_width: int = max(5, int(palette.get("stroke_width", 5)))
 
-    # Safe horizontal and vertical bounds (leave room for stroke_width + margin)
     safe_left = 96
     safe_right = frame_width - 96
-    max_line_px = safe_right - safe_left - (stroke_width * 2)
+    max_line_px = safe_right - safe_left - (stroke_width * 2) - 8
 
-    # Wrap text into lines of words (keep original casing until measuring/drawing)
     lines_of_words = _wrap_text(text, max_chars_per_line, max_lines)
 
-    # Create transparent RGBA image
     img = Image.new("RGBA", (frame_width, frame_height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
-    # Measure and shrink font size if any line exceeds safe horizontal width
-    highlight_norm = highlight_word.strip().lower()
+    highlight_norm = re.sub(r"[^\w]", "", highlight_word.strip()).lower() if highlight_word else ""
     is_all_caps_input = text.strip().isupper()
     fitted_size = base_font_size
     measured_lines: list[tuple[list[tuple], int, int, int]] = []
@@ -250,8 +246,13 @@ def render_caption_badge_v2(
                 word_clean = re.sub(r"[^\w]", "", word).lower()
                 draw_word = word.upper()
                 is_first = (word_global_idx == 0)
-                if word_clean == highlight_norm or word.strip().lower() == highlight_norm:
-                    chosen_font = base_font
+                if highlight_idx is not None:
+                    is_active = (word_global_idx == highlight_idx)
+                else:
+                    is_active = bool(highlight_norm and (word_clean == highlight_norm or word.strip().lower() == highlight_norm))
+
+                if is_active:
+                    chosen_font = _load_font(int(fitted_size * 1.08))
                     chosen_color = highlight_color
                 elif (not is_all_caps_input) and is_number_or_name(word, is_first_word=is_first):
                     chosen_font = large_font
@@ -279,8 +280,7 @@ def render_caption_badge_v2(
 
     line_height = int(fitted_size * 1.42)
     total_text_h = line_height * max(1, len(measured_lines))
-    # Clamp y_position so all lines + stroke stay well above bottom 480px zone (y < 1440)
-    max_y_pos = max(100, 1420 - total_text_h - stroke_width)
+    max_y_pos = max(100, 1410 - total_text_h - stroke_width)
     y_pos = max(100, min(y_position, max_y_pos))
 
     for line_idx, (word_metrics, total_width, space_w, max_h) in enumerate(measured_lines):
@@ -290,7 +290,6 @@ def render_caption_badge_v2(
 
         x = start_x
         for draw_word, chosen_font, chosen_color, w, h, top_off in word_metrics:
-            # Align words to common bottom baseline so mixed sizes sit cleanly on one line
             y_aligned = y + (max_h - h) - top_off
             _draw_word_with_stroke(
                 draw,
@@ -304,11 +303,137 @@ def render_caption_badge_v2(
             )
             x += w + space_w
 
-    # Save output
     out_png = Path(out_png)
     out_png.parent.mkdir(parents=True, exist_ok=True)
     img.save(str(out_png), "PNG")
     return out_png
+
+
+def render_hook_banner(
+    text: str,
+    out_png: Path,
+    palette_id: str = "white_yellow",
+    frame_width: int = 1080,
+    frame_height: int = 1920,
+    y_position: int = 235,
+) -> Path:
+    """
+    Render an eye-catching top-screen Hook Header card for the opening 0-2.5s.
+    Kept strictly inside [100, 980] horizontally and top zone (y=235..430).
+    """
+    palette = get_palette(palette_id)
+    accent = palette["highlight_color"]
+    clean = " ".join(text.strip().upper().split()[:6])
+    img = Image.new("RGBA", (frame_width, frame_height), (0, 0, 0, 0))
+    if not clean:
+        out_png.parent.mkdir(parents=True, exist_ok=True)
+        img.save(str(out_png), "PNG")
+        return out_png
+
+    draw = ImageDraw.Draw(img)
+    lines = _wrap_text(clean, max_chars=20, max_lines=2)
+    font_size = 50
+    max_px = frame_width - 260
+    while font_size >= 30:
+        font = _load_font(font_size)
+        widths = [draw.textbbox((0, 0), " ".join(ln), font=font)[2] for ln in lines]
+        if max(widths, default=0) <= max_px:
+            break
+        font_size -= 4
+
+    line_strs = [" ".join(ln) for ln in lines]
+    line_h = int(font_size * 1.28)
+    max_w = max((draw.textbbox((0, 0), s, font=font)[2] for s in line_strs), default=200)
+    box_w = min(frame_width - 200, max_w + 56)
+    box_h = line_h * len(line_strs) + 34
+    bx1 = max(100, (frame_width - box_w) // 2)
+    by1 = max(180, min(y_position, 420))
+    bx2 = min(frame_width - 100, bx1 + box_w)
+    by2 = by1 + box_h
+
+    draw.rounded_rectangle([bx1, by1, bx2, by2], radius=22, fill=(10, 12, 18, 225), outline=accent + (255,), width=4)
+    for idx, line_s in enumerate(line_strs):
+        bbox = draw.textbbox((0, 0), line_s, font=font)
+        tw = bbox[2] - bbox[0]
+        tx = bx1 + (box_w - tw) // 2
+        ty = by1 + 14 + idx * line_h - bbox[1]
+        draw.text((tx + 2, ty + 3), line_s, font=font, fill=(0, 0, 0, 220))
+        draw.text((tx, ty), line_s, font=font, fill=accent + (255,))
+
+    out_png = Path(out_png)
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    img.save(str(out_png), "PNG")
+    return out_png
+
+
+def generate_word_caption_badges(
+    narration: str,
+    scene_dur: float,
+    speech_dur: float,
+    out_dir: Path,
+    scene_idx: int,
+    palette_id: str = "white_yellow",
+    smaller_font: bool = False,
+) -> list[tuple[Path, float]]:
+    """
+    Split narration into short punchy 2-4 word phrases and emit one RGBA badge
+    per spoken word with active-word highlight synced across speech_dur.
+    Returns list of (badge_path, duration_sec) summing to scene_dur.
+    """
+    words = narration.strip().split()
+    if not words:
+        p = out_dir / f"badge_{scene_idx:02d}_000.png"
+        render_caption_badge_v2("", "", p, palette_id=palette_id)
+        return [(p, scene_dur)]
+
+    max_chars = 17 if smaller_font else 20
+    base_size = 48 if smaller_font else 64
+
+    # Group words into short readable display phrases (~2-4 words each)
+    phrases: list[list[str]] = []
+    cur: list[str] = []
+    for w in words:
+        cand = " ".join(cur + [w])
+        if cur and (len(cur) >= 4 or len(cand) > max_chars * 2):
+            phrases.append(cur)
+            cur = [w]
+        else:
+            cur.append(w)
+    if cur:
+        phrases.append(cur)
+
+    # Distribute speech duration proportionally to word character weight (+ min floor)
+    effective_speech = max(0.4, min(scene_dur, speech_dur))
+    weights = [max(2, len(re.sub(r"[^\w]", "", w)) + 1) for w in words]
+    total_w = float(sum(weights))
+
+    timeline: list[tuple[Path, float]] = []
+    word_counter = 0
+    for ph in phrases:
+        phrase_text = " ".join(ph)
+        for local_idx, w in enumerate(ph):
+            dur = effective_speech * (weights[word_counter] / total_w)
+            b_png = out_dir / f"badge_{scene_idx:02d}_{word_counter:03d}.png"
+            render_caption_badge_v2(
+                text=phrase_text,
+                highlight_word=w,
+                out_png=b_png,
+                palette_id=palette_id,
+                base_font_size=base_size,
+                max_chars_per_line=max_chars,
+                max_lines=2,
+                y_position=1220,
+                highlight_idx=local_idx,
+            )
+            timeline.append((b_png, dur))
+            word_counter += 1
+
+    # Extend final word cleanly to cover remaining breathing pause to scene_dur
+    if timeline and scene_dur > effective_speech:
+        last_p, last_d = timeline[-1]
+        timeline[-1] = (last_p, last_d + (scene_dur - effective_speech))
+
+    return timeline
 
 
 # ---------------------------------------------------------------------------

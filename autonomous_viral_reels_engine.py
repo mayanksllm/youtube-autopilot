@@ -93,13 +93,13 @@ HISTORY_LOG_FILE = BASE_DIR / "history_log.json"
 HISTORY_FILE = BASE_DIR / "history.json"
 CONFIG_FILE = BASE_DIR / "autonomous_viral_reels_engine.json"
 
-# Video length targets: 30-45 second Shorts (~2.6 spoken Hinglish words/second)
+# Video length targets: 25-42 second crisp viral Shorts (~2.7 spoken Hinglish words/second)
 MIN_SCENES = 6
-MAX_SCENES = 12
-MIN_SCRIPT_WORDS = 75          # ~30s
-MAX_SCRIPT_WORDS = 135         # ~45-52s crisp explainer fit
-TARGET_SCRIPT_WORDS = "85-110"  # ~34-44s
-MAX_VIDEO_SECONDS = 45.0
+MAX_SCENES = 10
+MIN_SCRIPT_WORDS = 55          # ~22s
+MAX_SCRIPT_WORDS = 105         # ~42s crisp Shorts fit
+TARGET_SCRIPT_WORDS = "68-90"  # ~25-36s
+MAX_VIDEO_SECONDS = 42.0
 MAX_DAILY_UPLOADS = int(os.environ.get("MAX_DAILY_UPLOADS", "1"))
 
 # How scenes are animated (all free):
@@ -662,8 +662,18 @@ def _sanitize_script_response(raw_text: str, topic_name: str) -> Optional[Dict[s
     vo = " ".join(vo.split()).strip()
     data["voiceover_clean"] = vo
 
+    # Top hook banner text (2-4 punchy uppercase words shown in the first 2.5s)
+    hb_raw = str(data.get("hook_banner", "") or "").strip()
+    hb_clean = re.sub(r"\[.*?\]|\(.*?\)|[#@]\S+", "", hb_raw)
+    hb_clean = re.sub(r"[^\w\s'-]", " ", hb_clean).strip()
+    if not hb_clean:
+        title_clean = re.sub(r"[#@]\S+", "", str(data.get("title", "")))
+        title_clean = re.sub(r"[^\w\s'-]", " ", title_clean).strip()
+        hb_clean = " ".join(title_clean.split()[:4])
+    data["hook_banner"] = " ".join(hb_clean.split()[:5]).upper()
+
     if "pinned_comment" not in data:
-        data["pinned_comment"] = f"Aapka is baare me kya manna hai? Comments me batayein! 👇 #shorts"
+        data["pinned_comment"] = "Aapka is baare me kya manna hai? Comments me batayein! 👇"
 
     scenes = data.get("scenes", [])
     if not isinstance(scenes, list) or len(scenes) == 0:
@@ -679,6 +689,11 @@ def _sanitize_script_response(raw_text: str, topic_name: str) -> Optional[Dict[s
         narration = re.sub(r"\[.*?\]|\(.*?\)", "", str(sc.get("narration", ""))).strip()
         if narration:
             norm["narration"] = " ".join(narration.split())
+        narration_tts = re.sub(r"\[.*?\]|\(.*?\)", "", str(sc.get("narration_tts", ""))).strip()
+        if narration_tts:
+            norm["narration_tts"] = " ".join(narration_tts.split())
+        elif norm.get("narration"):
+            norm["narration_tts"] = norm["narration"]
         vq = re.sub(r"[^\w\s-]", " ", str(sc.get("visual_query", ""))).strip()
         if vq:
             norm["visual_query"] = " ".join(vq.split()[:5])
@@ -702,10 +717,10 @@ def _sanitize_script_response(raw_text: str, topic_name: str) -> Optional[Dict[s
 
     word_count = len(data["voiceover_clean"].split())
     if word_count < MIN_SCRIPT_WORDS:
-        print(f"   [Script Notice] Script too short for a 30-60s Short ({word_count} words, need {MIN_SCRIPT_WORDS}+). Trying next provider...")
+        print(f"   [Script Notice] Script too short for a 25-42s Short ({word_count} words, need {MIN_SCRIPT_WORDS}+). Trying next provider...")
         return None
     if word_count > MAX_SCRIPT_WORDS:
-        print(f"   [Script Notice] Script too long for a 30-60s Short ({word_count} words, max {MAX_SCRIPT_WORDS}). Trying next provider...")
+        print(f"   [Script Notice] Script too long for a 25-42s Short ({word_count} words, max {MAX_SCRIPT_WORDS}). Trying next provider...")
         return None
 
     data["scenes"] = normalized_scenes
@@ -770,35 +785,36 @@ def generate_script_with_failover(topic_data: Any, bundle: Optional[Dict[str, An
         )
 
     script_prompt = (
-        f"You are an elite viral Reels & YouTube Shorts EXPLAINER scriptwriter (clear, smart, fast-paced Hindi/Hinglish storytelling like top news & discovery explainers).\n"
+        f"You are an elite viral Reels & YouTube Shorts EXPLAINER scriptwriter (clear, fast-paced Hindi/Hinglish storytelling built for 80%+ completion).\n"
         f"Topic: {topic_name}\n"
         f"Core Angle / What Happened: {headline}\n"
         f"How / Why It Works: {paradox}\n"
         f"Mood / Tone Hint (only for fallback image lighting, never add contradicting scenery): {chosen_style['prompt_prefix']}\n"
         f"{hook_directive}\n"
-        f"Generate a crystal-clear 35-45 second explainer Short (target {TARGET_SCRIPT_WORDS} spoken words; strictly between 75 and 135 words).\n"
-        "Explain complex news, tech, science, or trending stories clearly so ANY viewer understands immediately and watches till the end:\n"
-        "  1. HOOK (0-3s): ONE sharp sentence under 12 words jumping straight into what just happened or the core tension.\n"
-        "  2. SIMPLE CONTEXT (3-10s): Explain what this news/topic is in plain everyday Hinglish.\n"
-        "  3. CLEAR BREAKDOWN (4 to 5 beats, ~6-8s each): Explain STEP BY STEP how it happened, real numbers/mechanisms, and real impact on people.\n"
-        "     Each sentence adds a concrete detail—zero abstract buzzwords, zero fake horror hype, zero filler.\n"
-        "  4. SMART TAKEAWAY (last ~6s): Clear bottom-line conclusion that loops smoothly back to the opening hook.\n\n"
+        f"Generate a crisp 25-36 second explainer Short (target {TARGET_SCRIPT_WORDS} spoken words; strictly between 55 and 105 words).\n"
+        "Explain fascinating science, space, nature, history, or tech clearly so ANY viewer understands immediately:\n"
+        "  1. SCROLL-STOPPER HOOK (0-2.5s): ONE punchy line under 10 words jumping straight into a shocking fact, contrast, or mystery.\n"
+        "  2. PLAIN SETUP (2.5-7s): Quick everyday context in natural Hinglish so everyone follows.\n"
+        "  3. RAPID ESCALATION (4 to 5 beats, ~4s each): ONE specific detail, number, or real mechanism per beat. Zero repetition or fluff.\n"
+        "  4. PAYOFF & LOOP (last ~5s): Crisp reveal that flows smoothly right back into sentence 1.\n\n"
         "Respond in STRICT JSON ONLY matching this exact schema:\n"
         "{\n"
-        "  \"title\": \"Clear, intriguing title in Hinglish/English with emojis and #Shorts\",\n"
-        "  \"voiceover_clean\": \"The full narration: every scene's 'narration' joined in order. Natural conversational Hindi/Hinglish ONLY, zero brackets, zero SFX notes, zero emojis.\",\n"
-        "  \"pinned_comment\": \"Thoughtful question in Hinglish driving viewer opinions in comments\",\n"
+        "  \"title\": \"Catchy natural Hinglish title UNDER 55 characters with 1 emoji and #Shorts (NO words like Paradox, Enigma, Scarcity, Illusion)\",\n"
+        "  \"hook_banner\": \"2-4 PUNCHY UPPERCASE WORDS for top screen badge in the first 2.5s (e.g. 'EARTH LOST GOLD' or 'SECRET OCEAN FOUND')\",\n"
+        "  \"voiceover_clean\": \"Full spoken script: every scene's 'narration' joined in order in Hinglish. Zero brackets, zero SFX notes, zero emojis.\",\n"
+        "  \"pinned_comment\": \"Short relatable question in Hinglish driving viewer replies in comments\",\n"
         "  \"scenes\": [\n"
-        "    {\"id\": 1, \"narration\": \"Exact 1-2 short natural sentences spoken during this scene (8-15 words)\", "
-        "\"visual_query\": \"2-4 CONCRETE FILMABLE English words for B-roll stock VIDEO (e.g. 'person typing smartphone dark', 'stock market chart screen', 'rocket launch fire', 'judge gavel courtroom') - NEVER use abstract words like scam/truth/secret/labor/paradox/illusion\", "
-        "\"prompt\": \"Concrete 15-25 word photorealistic image prompt showing the exact object/action in THIS narration, vertical 9:16, 8k\"},\n"
-        "    ... 9 to 12 scenes in total, narrations joined in order = voiceover_clean ...\n"
+        "    {\"id\": 1, \"narration\": \"Short Hinglish caption line (6-13 words) printed on screen\", "
+        "\"narration_tts\": \"Exact same line written in natural Devanagari Hindi + uppercase English acronyms (NASA, AI, DNA) & spelled-out Hindi number words (e.g. 'पांच लाख') so Hindi voice speaks cleanly\", "
+        "\"visual_query\": \"2-4 CONCRETE FILMABLE physical English words for stock B-roll (e.g. 'astronaut floating space', 'volcano lava eruption night', 'microscope bacteria lab') - NEVER use abstract words, offices, legal terms, or filler\", "
+        "\"prompt\": \"Concrete 15-25 word photorealistic image prompt showing the exact object/action in THIS scene, vertical 9:16, 8k\"},\n"
+        "    ... 7 to 9 scenes in total, narrations joined in order = voiceover_clean ...\n"
         "  ]\n"
         "}\n\n"
         "RULES:\n"
-        "- 'voiceover_clean' MUST sound natural when read aloud by an Indian narrator. Mix simple Hindi with familiar English terms (like 'smartphone', 'AI', 'market', 'space', 'government').\n"
-        "- Zero greetings ('Namaste', 'Hello', 'Aaj hum baat karenge'). Start straight on the story.\n"
-        "- 9 to 12 scenes. Every scene MUST have 'narration', 'visual_query', and 'prompt'. Change visuals across scenes so no visual repeats.\n"
+        "- Zero greetings ('Namaste', 'Hello', 'Aaj hum baat karenge'). Start straight on the hook.\n"
+        "- 7 to 9 scenes total. Every scene MUST have 'narration' (Hinglish captions), 'narration_tts' (Devanagari Hindi for clear pronunciation), 'visual_query' (concrete filmable stock query), and 'prompt'.\n"
+        "- Keep visuals distinct across scenes and AVOID ambiguous single/literal homonyms in visual_query (write 'solar plasma flare' instead of 'solar wind', 'ocean storm waves' instead of bare 'wind'/'light'/'bank').\n"
         "- NEVER invent fake statistics, fake quotes, or medical claims."
     )
 
@@ -942,12 +958,21 @@ def generate_script_with_failover(topic_data: Any, bundle: Optional[Dict[str, An
             print(f"[WARNING] Provider Pollinations AI Text failed. Falling back to Pre-Crafted Vault... (Error: {e})")
             break
 
-    # Final Safety Net: Rotate through pre-crafted scripts so we don't repeat the same fallback
+    # Final Safety Net: Rotate through pre-crafted scripts without repeating already-published ones
     print("   [Script Fallback] Selecting pre-crafted master viral script.")
     vault_keys = list(PRE_CRAFTED_SCRIPTS.keys())
     random.shuffle(vault_keys)
-    recent_titles = set(TrendResearcher.get_recent_topics(10))
+    recent_titles = set(TrendResearcher.get_recent_topics(30))
+    if HISTORY_LOG_FILE.exists():
+        try:
+            with open(HISTORY_LOG_FILE, "r", encoding="utf-8") as hf:
+                for u in json.load(hf).get("uploads", []):
+                    if u.get("youtube_video_id") and u.get("title"):
+                        recent_titles.add(u["title"])
+        except Exception:
+            pass
     fallback = None
+    duplicate_fb = False
     for vk in vault_keys:
         cand = PRE_CRAFTED_SCRIPTS[vk]
         cand_topic = cand.get("topic_meta", {}).get("topic", vk)
@@ -956,9 +981,15 @@ def generate_script_with_failover(topic_data: Any, bundle: Optional[Dict[str, An
             fallback = cand
             break
     if fallback is None:
+        duplicate_fb = True
         fallback = PRE_CRAFTED_SCRIPTS.get("The Pistol Shrimp 8000K Sonoluminescence Paradox") or next(iter(PRE_CRAFTED_SCRIPTS.values()))
     fb_copy = dict(fallback)
     out_script = _apply_critic_pass(fb_copy, topic_name, bundle=bundle)
+    if duplicate_fb:
+        out_script["_is_duplicate_fallback"] = True
+    if not out_script.get("hook_banner"):
+        t_clean = re.sub(r"[^\w\s-]", " ", re.sub(r"[#@]\S+", "", out_script.get("title", topic_name))).strip()
+        out_script["hook_banner"] = " ".join(t_clean.split()[:4]).upper()
     if fb_copy.get("topic_meta"):
         out_script["_fallback_topic_data"] = dict(fb_copy["topic_meta"])
     return out_script
@@ -1252,7 +1283,30 @@ async def _synthesize_edge_tts(text: str, voice: str, rate: str, out_path: Path)
     return False
 
 
-def generate_voice_with_failover(text: str, out_path: Optional[Path] = None, voice_id: Optional[str] = None, rate: str = "+10%") -> str:
+def _trim_audio_silence(ffmpeg_exe: str, audio_path: Path) -> None:
+    """Strip dead leading/trailing silence (< -42dB) so scenes flow without 0.5s dead gaps."""
+    try:
+        trimmed = audio_path.with_suffix(".trim.mp3")
+        af = (
+            "silenceremove=start_periods=1:start_duration=0.03:start_threshold=-42dB:detection=peak,"
+            "areverse,"
+            "silenceremove=start_periods=1:start_duration=0.04:start_threshold=-42dB:detection=peak,"
+            "areverse"
+        )
+        res = subprocess.run(
+            [ffmpeg_exe, "-y", "-i", str(audio_path), "-af", af, str(trimmed)],
+            capture_output=True, text=True, timeout=20,
+        )
+        if res.returncode == 0 and trimmed.exists() and trimmed.stat().st_size > 1500:
+            if _get_audio_duration_seconds(trimmed) >= 0.45:
+                trimmed.replace(audio_path)
+                return
+        trimmed.unlink(missing_ok=True)
+    except Exception:
+        pass
+
+
+def generate_voice_with_failover(text: str, out_path: Optional[Path] = None, voice_id: Optional[str] = None, rate: str = "+17%") -> str:
     """
     VOICE SYNTHESIS CASCADE
     - Tier 1: Variety bundle voice (or hi-IN-MadhurNeural)
@@ -1279,6 +1333,7 @@ def generate_voice_with_failover(text: str, out_path: Optional[Path] = None, voi
                 with open(out_path, "wb") as f:
                     f.write(r.content)
                 if out_path.exists() and out_path.stat().st_size > 2000:
+                    _trim_audio_silence(get_ffmpeg_binary(), out_path)
                     print("   [Tier 0: ElevenLabs] Synthesized via eleven_multilingual_v2.")
                     return str(out_path)
             print("[WARNING] Provider ElevenLabs rate-limited. Falling back to Provider edge-tts...")
@@ -1292,6 +1347,7 @@ def generate_voice_with_failover(text: str, out_path: Optional[Path] = None, voi
     try:
         ok = asyncio.run(_synthesize_edge_tts(clean_text, primary_voice, rate, out_path))
         if ok:
+            _trim_audio_silence(get_ffmpeg_binary(), out_path)
             print(f"   [Tier 1: edge-tts ({primary_voice})] Voice synthesized successfully.")
             return str(out_path)
         print(f"[WARNING] Provider edge-tts ({primary_voice}) rate-limited. Falling back to SwaraNeural...")
@@ -1299,11 +1355,12 @@ def generate_voice_with_failover(text: str, out_path: Optional[Path] = None, voi
         print(f"[WARNING] Provider edge-tts ({primary_voice}) rate-limited. Falling back to SwaraNeural... (Error: {e})")
 
     # -------------------------------------------------------------------------
-    # Tier 2: edge-tts voice hi-IN-SwaraNeural (rate: +10%)
+    # Tier 2: edge-tts voice hi-IN-SwaraNeural
     # -------------------------------------------------------------------------
     try:
-        ok = asyncio.run(_synthesize_edge_tts(clean_text, "hi-IN-SwaraNeural", "+10%", out_path))
+        ok = asyncio.run(_synthesize_edge_tts(clean_text, "hi-IN-SwaraNeural", rate or "+17%", out_path))
         if ok:
+            _trim_audio_silence(get_ffmpeg_binary(), out_path)
             print("   [Tier 2: edge-tts (SwaraNeural)] Voice synthesized successfully.")
             return str(out_path)
         print("[WARNING] Provider edge-tts (SwaraNeural) rate-limited. Falling back to Provider Local gTTS...")
@@ -1317,7 +1374,7 @@ def generate_voice_with_failover(text: str, out_path: Optional[Path] = None, voi
         from gtts import gTTS
         tts = gTTS(text=clean_text, lang="hi", slow=False)
         tts.save(str(out_path))
-        # Apply speed factor via ffmpeg atempo when rate requests speedup (e.g. "+10%", "+22%")
+        # Apply speed factor via ffmpeg atempo when rate requests speedup (e.g. "+17%", "+25%")
         m_rate = re.match(r"^\+?(\d+(?:\.\d+)?)%$", (rate or "").strip())
         if m_rate:
             pct = float(m_rate.group(1))
@@ -1331,6 +1388,7 @@ def generate_voice_with_failover(text: str, out_path: Optional[Path] = None, voi
                 )
                 if res_spd.returncode == 0 and sped_path.exists() and sped_path.stat().st_size > 1500:
                     sped_path.replace(out_path)
+        _trim_audio_silence(get_ffmpeg_binary(), out_path)
         print("   [Tier 3: Local gTTS Hindi] Audio synthesized successfully.")
         return str(out_path)
     except Exception as e:
@@ -1365,7 +1423,8 @@ class RemotionVideoAssembler:
     def __init__(self):
         self.ffmpeg_exe = get_ffmpeg_binary()
         self.sfx_impact = SFX_DIR / "impact.wav"
-        self.ambient_music = SFX_DIR / "ambient_drone.wav"
+        self.sfx_whoosh = SFX_DIR / "whoosh.wav"
+        self.ambient_music = SFX_DIR / "ambient_pad_v2.wav"
         self._ensure_soundtrack()
 
     def _ensure_soundtrack(self):
@@ -1382,16 +1441,36 @@ class RemotionVideoAssembler:
                 w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
                 w.writeframes((impact * 32767).astype(np.int16).tobytes())
 
-        if not self.ambient_music.exists():
-            dur = 30.0
+        if not self.sfx_whoosh.exists():
+            dur = 0.35
             n = int(sr * dur)
             t = np.linspace(0, dur, n, endpoint=False)
-            lfo = 0.7 + 0.3 * np.sin(2 * np.pi * 0.25 * t)
-            drone = (0.45 * np.sin(2 * np.pi * 55.0 * t) + 0.30 * np.sin(2 * np.pi * 82.4 * t) + 0.15 * np.sin(2 * np.pi * 110.0 * t)) * lfo
-            env = np.minimum(1.0, t / 1.5) * np.minimum(1.0, (dur - t) / 1.5)
+            env = np.sin(np.pi * t / dur) ** 2
+            noise = np.random.normal(0, 0.35, n)
+            k = np.ones(45) / 45.0
+            warm_air = np.convolve(np.convolve(noise, k, mode="same"), k, mode="same")
+            swell = 0.12 * np.sin(2 * np.pi * (110.0 + 70.0 * (t / dur)) * t)
+            whoosh = np.clip((warm_air + swell) * env * 1.4, -0.95, 0.95)
+            with wave.open(str(self.sfx_whoosh), "w") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+                w.writeframes((whoosh * 32767).astype(np.int16).tobytes())
+
+        if not self.ambient_music.exists():
+            dur = 20.0
+            n = int(sr * dur)
+            t = np.linspace(0, dur, n, endpoint=False)
+            lfo = 0.78 + 0.22 * np.sin(2 * np.pi * 0.15 * t)
+            # Warm clean harmonic ambient pad (D3-A3-D4-E4), zero 55Hz harsh square buzz
+            pad = (
+                0.40 * np.sin(2 * np.pi * 146.83 * t)
+                + 0.28 * np.sin(2 * np.pi * 220.00 * t)
+                + 0.18 * np.sin(2 * np.pi * 293.66 * t)
+                + 0.10 * np.sin(2 * np.pi * 329.63 * t)
+            ) * lfo
+            env = np.minimum(1.0, t / 0.8) * np.minimum(1.0, (dur - t) / 0.8)
             with wave.open(str(self.ambient_music), "w") as w:
                 w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
-                w.writeframes(((drone * env * 0.85) * 32767).astype(np.int16).tobytes())
+                w.writeframes(((pad * env * 0.55) * 32767).astype(np.int16).tobytes())
 
     def render_caption_badge(self, text: str, highlight_word: str, out_png: Path, caption_style: Optional[Dict[str, Any]] = None, smaller_font: bool = False) -> Path:
         """Center-aligned caption badge with approved palette, word highlight, and number/name emphasis."""
@@ -1493,53 +1572,56 @@ class RemotionVideoAssembler:
         temp_audio_dir.mkdir(parents=True, exist_ok=True)
         temp_scenes_dir.mkdir(parents=True, exist_ok=True)
         # Clear stale badges/clips from previous runs so QA only inspects current artifacts
-        for stale in list(temp_scenes_dir.glob("badge_*.png")) + list(temp_scenes_dir.glob("clip_*.mp4")) + list(temp_scenes_dir.glob("anim*.mp4")):
-            try:
-                stale.unlink()
-            except OSError:
-                pass
+        for pat in ("badge_*.png", "hook_banner_*.png", "bg_clip_*.mp4", "subs_*.ffconcat", "clip_*.mp4", "anim*.mp4"):
+            for stale in temp_scenes_dir.glob(pat):
+                try:
+                    stale.unlink()
+                except OSError:
+                    pass
         for stale in list(temp_audio_dir.glob("scene_*.mp3")):
             try:
                 stale.unlink()
             except OSError:
                 pass
 
-        # Narration per scene: use the scene's own narration when the script provides it,
-        # otherwise fall back to splitting the full voiceover into sentences.
+        # Narration per scene: display Hinglish in 'narration', crisp Devanagari+acronyms in 'narration_tts'
         scene_narrations = []
+        scene_tts_texts = []
         for idx, s in enumerate(scenes):
-            if s.get("narration"):
-                scene_narrations.append(s["narration"])
-            else:
-                scene_narrations.append(raw_sentences[min(idx, len(raw_sentences) - 1)])
+            cap_text = s.get("narration") or raw_sentences[min(idx, len(raw_sentences) - 1)]
+            tts_text = s.get("narration_tts") or cap_text
+            scene_narrations.append(cap_text)
+            scene_tts_texts.append(tts_text)
 
         def _synthesize_all(rate: str):
-            durs, files = [], []
-            for idx, (s, chunk) in enumerate(zip(scenes, scene_narrations)):
+            durs, sp_durs, files = [], [], []
+            for idx, (s, chunk, tts_chunk) in enumerate(zip(scenes, scene_narrations, scene_tts_texts)):
                 s_num = s.get("id", idx + 1)
                 a_path = temp_audio_dir / f"scene_{idx + 1:02d}.mp3"
-                generate_voice_with_failover(chunk, a_path, voice_id=voice_id, rate=rate)
-                # Scene length follows the voice (+0.2s breathing room); no more 4.8s cap
-                d = max(2.0, _get_audio_duration_seconds(a_path) + 0.2)
+                generate_voice_with_failover(tts_chunk, a_path, voice_id=voice_id, rate=rate)
+                speech_d = _get_audio_duration_seconds(a_path)
+                # Crisp 50ms transition breathing room (dead silence already trimmed)
+                d = max(1.6, speech_d + 0.05)
                 durs.append(d)
+                sp_durs.append(speech_d)
                 files.append(a_path)
-                print(f"   Scene {s_num:02d}: {d:.2f}s | Voice: '{chunk[:45]}...'")
-            return durs, files
+                print(f"   Scene {s_num:02d}: {d:.2f}s (speech {speech_d:.2f}s) | Caption: '{chunk[:42]}...'")
+            return durs, sp_durs, files
 
-        scene_durations, scene_audio_files = _synthesize_all("+10%")
+        scene_durations, speech_durations, scene_audio_files = _synthesize_all("+17%")
         total_duration = sum(scene_durations)
 
-        # Keep the Short inside 60s: if the script ran long, re-speak it a little faster once
+        # Keep the Short punchy & fast (< 42s): re-speak slightly faster once if over target
         if total_duration > MAX_VIDEO_SECONDS:
             print(f"   Script runs {total_duration:.1f}s (> {MAX_VIDEO_SECONDS:.0f}s). Re-speaking slightly faster...")
-            scene_durations, scene_audio_files = _synthesize_all("+22%")
+            scene_durations, speech_durations, scene_audio_files = _synthesize_all("+25%")
             total_duration = sum(scene_durations)
 
-        # Hard Shorts cap (<56s) via gentle ffmpeg atempo if still long
-        if total_duration > 55.0:
-            atempo = min(1.45, total_duration / 52.0)
-            print(f"   Video still {total_duration:.1f}s (>55s). Applying {atempo:.2f}x audio tempo to fit YouTube Shorts...")
-            new_durs = []
+        # Hard Shorts cap (< 44s) via gentle ffmpeg atempo if still long
+        if total_duration > 44.0:
+            atempo = min(1.35, total_duration / 40.0)
+            print(f"   Video still {total_duration:.1f}s (>44s). Applying {atempo:.2f}x audio tempo for crisp pacing...")
+            new_durs, new_sp_durs = [], []
             for a_path in scene_audio_files:
                 sped = a_path.with_suffix(".cap.mp3")
                 res_cap = subprocess.run(
@@ -1548,13 +1630,16 @@ class RemotionVideoAssembler:
                 )
                 if res_cap.returncode == 0 and sped.exists() and sped.stat().st_size > 1500:
                     sped.replace(a_path)
-                new_durs.append(max(2.0, _get_audio_duration_seconds(a_path) + 0.2))
+                sp_d = _get_audio_duration_seconds(a_path)
+                new_sp_durs.append(sp_d)
+                new_durs.append(max(1.6, sp_d + 0.05))
             scene_durations = new_durs
+            speech_durations = new_sp_durs
             total_duration = sum(scene_durations)
 
-        if total_duration < 30:
-            print(f"⚠️ [Video Assembler] Video is only {total_duration:.1f}s (target 30-45s). Script was shorter than requested.")
-        print(f"⏱️ [Video Assembler] Total Video Length: {total_duration:.2f}s (Target: 30-45 seconds)")
+        if total_duration < 20:
+            print(f"⚠️ [Video Assembler] Video is only {total_duration:.1f}s (target 25-42s). Script was shorter than requested.")
+        print(f"⏱️ [Video Assembler] Total Video Length: {total_duration:.2f}s (Target: 25-42 seconds)")
 
         # Image fallback (only used when no stock footage is found for a cut):
         # AI/stock image + vision quality gate, same failover cascade as before.
@@ -1619,20 +1704,17 @@ class RemotionVideoAssembler:
         rendered_scene_mp4s = []
         actual_scene_durations = []
         total_stock, total_img, total_anim = 0, 0, 0
-        for idx, (s, dur, chunk) in enumerate(zip(scenes, scene_durations, scene_narrations)):
+        palette_id = caption_style.get("id", "white_yellow") if caption_style else "white_yellow"
+        for idx, (s, dur, speech_dur, chunk) in enumerate(zip(scenes, scene_durations, speech_durations, scene_narrations)):
             s_num = s.get("id", idx + 1)
+            bg_scene_mp4 = temp_scenes_dir / f"bg_clip_{idx + 1:02d}.mp4"
             out_scene_mp4 = temp_scenes_dir / f"clip_{idx + 1:02d}.mp4"
             prompt = s.get("prompt", f"Photorealistic documentary scene matching: {chunk}, vertical 9:16, 8k")
             visual_query = s.get("visual_query", "")
 
-            # Fast dynamic caption cuts (~1.5-2.0s each, preserving 100% of spoken words)
+            # Fast dynamic visual cuts (~1.5s each); captions are overlaid word-by-word afterwards
             n_sub = max(1, min(int(round(dur / motion_clips.TARGET_SUBCLIP_SECONDS)), int(dur // motion_clips.MIN_SUBCLIP_SECONDS) or 1))
-            cap_chunks = motion_clips.split_caption_chunks(chunk or "MYSTERY REVEALED", n_sub)
-            badges = []
-            for sub_i, cap in enumerate(cap_chunks):
-                b_png = temp_scenes_dir / f"badge_{idx + 1:02d}_{sub_i}.png"
-                self.render_caption_badge(cap, motion_clips.key_word(cap), b_png, caption_style=caption_style, smaller_font=smaller_font)
-                badges.append(b_png)
+            empty_badges: List[Optional[Path]] = [None] * n_sub
 
             try:
                 stats = None
@@ -1647,8 +1729,8 @@ class RemotionVideoAssembler:
                                 dur=dur,
                                 visual_query=visual_query or topic_fallback_query,
                                 image_prompt=prompt,
-                                badge_paths=badges,
-                                out_path=out_scene_mp4,
+                                badge_paths=empty_badges,
+                                out_path=bg_scene_mp4,
                                 work_dir=temp_scenes_dir,
                                 used_ids=used_clip_ids,
                                 image_fn=lambda pr, n, vq=visual_query: _image_fn(pr, n, allow_generic=False, visual_query=vq),
@@ -1665,8 +1747,8 @@ class RemotionVideoAssembler:
                                 scene_idx=idx + 1,
                                 dur=dur,
                                 image_prompt=prompt,
-                                badge_paths=badges,
-                                out_path=out_scene_mp4,
+                                badge_paths=empty_badges,
+                                out_path=bg_scene_mp4,
                                 work_dir=temp_scenes_dir,
                                 image_fn=lambda pr, n, vq=visual_query: _image_fn(pr, n, allow_generic=False, visual_query=vq),
                             )
@@ -1681,8 +1763,8 @@ class RemotionVideoAssembler:
                             scene_idx=idx + 1,
                             dur=dur,
                             image_prompt=prompt,
-                            badge_paths=badges,
-                            out_path=out_scene_mp4,
+                            badge_paths=empty_badges,
+                            out_path=bg_scene_mp4,
                             work_dir=temp_scenes_dir,
                             image_fn=lambda pr, n, vq=visual_query: _image_fn(pr, n, allow_generic=False, visual_query=vq),
                         )
@@ -1696,8 +1778,8 @@ class RemotionVideoAssembler:
                         dur=dur,
                         visual_query=visual_query,
                         image_prompt=prompt,
-                        badge_paths=badges,
-                        out_path=out_scene_mp4,
+                        badge_paths=empty_badges,
+                        out_path=bg_scene_mp4,
                         work_dir=temp_scenes_dir,
                         used_ids=used_clip_ids,
                         image_fn=lambda pr, n, vq=visual_query: _image_fn(pr, n, visual_query=vq),
@@ -1709,25 +1791,92 @@ class RemotionVideoAssembler:
                 fb_cmd = [
                     self.ffmpeg_exe, "-y",
                     "-loop", "1", "-i", str(img_path),
-                    "-loop", "1", "-i", str(badges[0]),
-                    "-filter_complex", f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps={VIDEO_FPS}[bg]; [bg][1:v]overlay=0:0[outv]",
-                    "-map", "[outv]",
+                    "-vf", f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps={VIDEO_FPS}",
                     "-t", f"{dur:.3f}",
-                    "-c:v", "libx264",
-                    "-preset", "veryfast",
-                    "-pix_fmt", "yuv420p",
+                    "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
                     "-r", str(VIDEO_FPS),
-                    str(out_scene_mp4)
+                    str(bg_scene_mp4)
                 ]
                 subprocess.run(fb_cmd, capture_output=True, text=True, check=True)
                 stats = {"stock": 0, "image": 1, "animated": 0}
+
+            # Word-by-word karaoke caption overlay + Scene 1 top hook banner (first 2.6s)
+            try:
+                from subtitle_styles import generate_word_caption_badges, render_hook_banner
+                word_events = generate_word_caption_badges(
+                    narration=chunk or "MYSTERY REVEALED",
+                    scene_dur=dur,
+                    speech_dur=speech_dur,
+                    out_dir=temp_scenes_dir,
+                    scene_idx=idx + 1,
+                    palette_id=palette_id,
+                    smaller_font=smaller_font,
+                )
+            except Exception as sub_err:
+                print(f"   [Subtitle Notice] Word badge fallback on scene {idx + 1}: {sub_err}")
+                b_png = temp_scenes_dir / f"badge_{idx + 1:02d}_0.png"
+                words = (chunk or "MYSTERY REVEALED").split()
+                self.render_caption_badge(chunk or "MYSTERY REVEALED", words[0] if words else "", b_png, caption_style=caption_style, smaller_font=smaller_font)
+                word_events = [(b_png, dur)]
+
+            hook_png = None
+            if idx == 0:
+                hook_text = (script_data.get("hook_banner") or "").strip()
+                if not hook_text:
+                    clean_t = re.sub(r"[^\w\s-]", " ", re.sub(r"[#@]\S+", "", script_data.get("title", ""))).strip()
+                    hook_text = " ".join(clean_t.split()[:4]).upper()
+                if hook_text:
+                    try:
+                        from subtitle_styles import render_hook_banner
+                        hook_png = temp_scenes_dir / "hook_banner_01.png"
+                        render_hook_banner(hook_text, hook_png, palette_id=palette_id, frame_width=1080, frame_height=1920, y_position=235)
+                    except Exception as hb_err:
+                        print(f"   [Hook Banner Notice] {hb_err}")
+                        hook_png = None
+
+            ffconcat_path = temp_scenes_dir / f"subs_{idx + 1:02d}.ffconcat"
+            lines = ["ffconcat version 1.0"]
+            for p_i, (p_png, d_sec) in enumerate(word_events):
+                lines.append(f"file '{p_png.resolve().as_posix()}'")
+                eff_d = float(d_sec) + (0.25 if p_i == len(word_events) - 1 else 0.0)
+                lines.append(f"duration {max(0.04, eff_d):.3f}")
+            if word_events:
+                lines.append(f"file '{word_events[-1][0].resolve().as_posix()}'")
+            ffconcat_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+            ov_cmd = [
+                self.ffmpeg_exe, "-y",
+                "-i", str(bg_scene_mp4),
+                "-f", "concat", "-safe", "0", "-i", str(ffconcat_path),
+            ]
+            if hook_png is not None and hook_png.exists():
+                ov_cmd += ["-loop", "1", "-i", str(hook_png)]
+                flt = (
+                    f"[1:v]format=rgba,fps={VIDEO_FPS}[ov];"
+                    f"[0:v][ov]overlay=0:0:eof_action=pass[mid];"
+                    f"[mid][2:v]overlay=0:0:enable='between(t,0,2.6)':shortest=1[outv]"
+                )
+            else:
+                flt = f"[1:v]format=rgba,fps={VIDEO_FPS}[ov];[0:v][ov]overlay=0:0:eof_action=pass[outv]"
+            ov_cmd += [
+                "-filter_complex", flt,
+                "-map", "[outv]",
+                "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                "-pix_fmt", "yuv420p", "-r", str(VIDEO_FPS),
+                str(out_scene_mp4),
+            ]
+            try:
+                subprocess.run(ov_cmd, capture_output=True, text=True, check=True)
+            except subprocess.CalledProcessError as ov_err:
+                print(f"   [Overlay Notice] Scene {idx + 1}: {(ov_err.stderr or '')[-160:]}")
+                out_scene_mp4.write_bytes(bg_scene_mp4.read_bytes())
 
             total_stock += stats["stock"]
             total_img += stats["image"]
             total_anim += stats["animated"]
             actual_dur = _get_audio_duration_seconds(out_scene_mp4)
             actual_scene_durations.append(actual_dur if actual_dur > 0.5 else dur)
-            print(f"   🎞️ Scene {idx + 1:02d}: {n_sub} cut(s) | animated 3D: {stats['animated']} | stock footage: {stats['stock']} | image fallback: {stats['image']}")
+            print(f"   🎞️ Scene {idx + 1:02d}: {n_sub} cut(s), {len(word_events)} word captions | animated 3D: {stats['animated']} | stock: {stats['stock']} | fallback: {stats['image']}")
             rendered_scene_mp4s.append(out_scene_mp4)
 
         print(f"🎞️ [Video Assembler] Cuts -> animated 3D: {total_anim} | stock footage: {total_stock} | image-fallback: {total_img}")
@@ -1790,20 +1939,21 @@ class RemotionVideoAssembler:
         master_l = np.zeros(total_samples, dtype=np.float32)
         master_r = np.zeros(total_samples, dtype=np.float32)
 
-        # 1. Ambient Music (-22dB = 0.0794 linear)
+        # 1. Warm Ambient Pad (~ -25dB = 0.055 linear, unobtrusive under crisp voice)
         if self.ambient_music.exists():
             with wave.open(str(self.ambient_music), "r") as w:
                 n = w.getnframes()
                 raw = w.readframes(n)
                 drone_arr = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
             drone_full = np.tile(drone_arr, int(math.ceil(total_samples / len(drone_arr))))[:total_samples]
-            ambient_vol = 0.0794
+            ambient_vol = 0.055
             master_l += drone_full * ambient_vol
             master_r += drone_full * ambient_vol
 
-        # 2. Voiceover (0dB = 0.88 linear) + Impact SFX on cuts (-16dB = 0.1585 linear)
+        # 2. Voiceover (0.90 linear) + gentle Whoosh accent only on hook->body & midpoint beats (~ -22dB)
         current_sample = 0
-        sfx_vol = 0.1585
+        sfx_vol = 0.08
+        sfx_beats = {1, max(2, len(durations) // 2)}
 
         for idx, (v_file, dur) in enumerate(zip(voice_files, durations)):
             temp_wav = TEMP_DIR / f"temp_v_{idx}.wav"
@@ -1814,12 +1964,12 @@ class RemotionVideoAssembler:
                 v_arr = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
 
             v_len = min(len(v_arr), total_samples - current_sample)
-            master_l[current_sample:current_sample + v_len] += v_arr[:v_len] * 0.88
-            master_r[current_sample:current_sample + v_len] += v_arr[:v_len] * 0.88
+            master_l[current_sample:current_sample + v_len] += v_arr[:v_len] * 0.90
+            master_r[current_sample:current_sample + v_len] += v_arr[:v_len] * 0.90
 
-            # Add impact on cuts
-            if idx > 0 and self.sfx_impact.exists():
-                with wave.open(str(self.sfx_impact), "r") as w:
+            sfx_file = self.sfx_whoosh if self.sfx_whoosh.exists() else self.sfx_impact
+            if idx in sfx_beats and sfx_file.exists():
+                with wave.open(str(sfx_file), "r") as w:
                     raw = w.readframes(w.getnframes())
                     s_arr = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
                 s_len = min(len(s_arr), total_samples - current_sample)
@@ -2096,13 +2246,22 @@ def run_autonomous_viral_reels_engine(dry_run: bool = True) -> str:
             print("🛑 [Upload Skipped] Pre-upload QA failed. Video saved locally.")
             if os.environ.get("GITHUB_ACTIONS") == "true":
                 raise RuntimeError("Pre-upload QA failed in CI; aborting instead of silently skipping upload.")
+        elif script_data.get("_is_duplicate_fallback"):
+            print("🛑 [Upload Blocked] Script fell back to an already-published vault item. Refusing duplicate upload.")
         else:
-            tags = [topic_data["topic"].split()[0], "Shorts", "Facts", "Mystery", "Science", "Viral"]
+            _tag_stop = {
+                "this", "that", "with", "from", "your", "into", "what", "why", "how",
+                "inside", "about", "after", "before", "hindi", "shorts", "could", "would",
+            }
+            _kw = [
+                w for w in re.findall(r"[A-Za-z]{4,}", f"{topic_data.get('topic', '')} {script_data.get('title', '')}")
+                if w.lower() not in _tag_stop
+            ]
+            tags = list(dict.fromkeys(_kw[:6] + ["Hindi Facts", "Amazing Facts", "Science Facts", "Shorts", "YouTube Shorts"]))[:12]
             desc = (
                 f"{script_data.get('title')}\n\n"
                 f"{topic_data.get('headline', '')}\n\n"
-                f"Pinned Question: {script_data.get('pinned_comment', '')}\n\n"
-                f"#Shorts #Facts #Mystery #Trending"
+                f"#Shorts #Facts #HindiFacts #Science"
             )
             video_id = upload_to_youtube(rendered_file, script_data.get("title"), desc, tags, pinned_comment=script_data.get("pinned_comment"), bundle=bundle)
     else:
@@ -2154,7 +2313,7 @@ def run_autonomous_viral_reels_engine(dry_run: bool = True) -> str:
         "topic": topic_data["topic"],
         "title": script_data.get("title", f"{topic_data['topic']} #Shorts"),
         "category": bundle["category"]["id"],
-        "duration": "30-45 seconds",
+        "duration": "25-42 seconds",
         "file": str(rendered_file.resolve()),
         "engine": "MultiTierFailoverCascade",
         "pinned_comment": script_data.get("pinned_comment", ""),

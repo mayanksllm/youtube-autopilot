@@ -216,13 +216,14 @@ class TrendAggregator:
     # 2. Source: Google Trends & Google News RSS Feeds
     # -------------------------------------------------------------------------
     def fetch_google_trends_rss(self) -> List[Dict[str, str]]:
-        """Fetches fresh breaking news, viral explainers, Google Trends RSS, and Discovery feeds."""
+        """Fetches fresh viral science, space, nature, tech, and discovery RSS feeds."""
         feeds = [
-            ("Google News Latest Tech & AI", "https://news.google.com/rss/search?q=(AI+OR+OpenAI+OR+Google+OR+Apple+OR+space+OR+launch+OR+ban)+when:2d&hl=en-IN&gl=IN&ceid=IN:en"),
-            ("Google News Latest World & India", "https://news.google.com/rss/search?q=(India+OR+RBI+OR+ISRO+OR+Supreme+Court+OR+economy+OR+science)+when:2d&hl=en-IN&gl=IN&ceid=IN:en"),
-            ("Google News Discovery", "https://news.google.com/rss/search?q=(mystery+OR+discovery+OR+unexplained+OR+breakthrough)+when:7d&hl=en-IN&gl=IN&ceid=IN:en"),
+            ("Google News Science & Space IN", "https://news.google.com/rss/search?q=(ISRO+OR+NASA+OR+space+OR+black+hole+OR+ocean+OR+discovery+OR+ancient+mystery+OR+robot)+when:4d&hl=en-IN&gl=IN&ceid=IN:en"),
+            ("ScienceDaily Top Science", "https://www.sciencedaily.com/rss/top/science.xml"),
+            ("PhysOrg Breaking Science", "https://phys.org/rss-feed/breaking/"),
+            ("Space.com", "https://www.space.com/feeds/all"),
+            ("NASA Breaking", "https://www.nasa.gov/rss/dyn/breaking_news.rss"),
             ("Google Trends India", "https://trends.google.com/trending/rss?geo=IN"),
-            ("Google Trends US", "https://trends.google.com/trending/rss?geo=US"),
         ]
         results = []
         for name, url in feeds:
@@ -232,13 +233,18 @@ class TrendAggregator:
                     root = ET.fromstring(res.content)
                     items = root.findall(".//item")
                     for item in items[:12]:
-                        raw_title = (item.find("title").text or "").strip()
+                        title_el = item.find("title")
+                        desc_el = item.find("description")
+                        raw_title = (title_el.text if title_el is not None and title_el.text else "").strip()
+                        raw_desc = (desc_el.text if desc_el is not None and desc_el.text else "").strip()
                         clean_t = re.sub(r' - [^-]+$', '', raw_title).strip()
+                        clean_d = re.sub(r'<[^>]+>', ' ', raw_desc)
+                        clean_d = " ".join(clean_d.split())[:220]
                         if clean_t and len(clean_t) > 10:
                             results.append({
-                                "source": f"Google RSS ({name})",
+                                "source": f"Feed ({name})",
                                 "raw_title": clean_t,
-                                "raw_context": clean_t
+                                "raw_context": clean_d or clean_t
                             })
                     print(f"📰 [Trend: RSS] Fetched {len(items[:12])} items from {name}.")
             except Exception as e:
@@ -353,22 +359,22 @@ class TrendAggregator:
         source = raw_trend.get("source", "Live Trend")
 
         prompt = (
-            "You are a sharp documentary and current-affairs explainer producer (think Johnny Harris / Dhruv Rathee Shorts).\n"
-            f"Trending News / Event: \"{title}\"\n"
+            "You are a top Indian YouTube Shorts producer creating viral curiosity, science, space, nature, and mystery Shorts.\n"
+            f"Trending News / Discovery: \"{title}\"\n"
             f"Source: {source}\n"
             f"Context: \"{context}\"\n"
-            f"Target Category: {target_category or 'Latest News Explainer / Viral Discovery'}\n\n"
+            f"Target Category: {target_category or 'Science / Space / Mystery / Amazing Facts'}\n\n"
             "CRITICAL INSTRUCTIONS:\n"
-            "1. Turn this event/discovery into a crisp, fascinating EXPLAINER angle: focus on WHAT actually happened, "
-            "HOW it works behind the scenes, and WHY it matters right now—clear storytelling without cheap clickbait.\n"
-            "2. FACT-SAFETY MANDATE: Use ONLY verifiable facts. Do NOT invent numbers, fake conspiracies, medical cures, "
-            "or unverified health claims.\n\n"
+            "1. Pick a CONCRETE, VISUAL, mind-blowing angle ANY normal smartphone viewer immediately finds fascinating "
+            "(animals, space, oceans, ancient engineering, human body, future tech). Avoid dry politics/court/policy spin.\n"
+            "2. NEVER use vague academic words like 'Paradox', 'Enigma', 'Logic', 'Scarcity', 'Illusion', 'Mechanics', or 'Persona' in the topic.\n"
+            "3. FACT-SAFETY MANDATE: Use ONLY verifiable facts. Do NOT invent fake numbers, conspiracies, or medical cures.\n\n"
             "Respond in STRICT JSON ONLY matching this exact schema:\n"
             "{\n"
-            "  \"topic\": \"Clear, compelling explainer topic title (4-8 words)\",\n"
+            "  \"topic\": \"Concrete, exciting 4-8 word visual topic (e.g. How Honeybees Survive Freezing Winters)\",\n"
             "  \"category\": \"category_id\",\n"
-            "  \"headline\": \"Crisp 1-sentence hook explaining what happened and why viewers should care right now\",\n"
-            "  \"paradox\": \"The real 'how or why' mechanism/impact explained clearly in 1 concrete sentence\",\n"
+            "  \"headline\": \"Sharp 1-sentence visual hook that stops scrolling in 2 seconds\",\n"
+            "  \"paradox\": \"The surprising real reason/science behind it in 1 simple sentence\",\n"
             "  \"fact_safety_passed\": true\n"
             "}"
         )
@@ -448,18 +454,21 @@ class TrendAggregator:
 
         # 1. Gather all live trend feeds with error isolation
         raw_candidates.extend(self.fetch_google_trends_rss())
-        raw_candidates.extend(self.fetch_reddit_trends())
+        if os.environ.get("ENABLE_REDDIT_TRENDS") == "1":
+            raw_candidates.extend(self.fetch_reddit_trends())
         raw_candidates.extend(self.fetch_youtube_popular(region_code="IN"))
 
         noise_rx = re.compile(
-            r"\b(vs|match|score|ipl|standings|points table|horoscope|lottery|trailer|"
-            r"episode|full movie|teaser|nifty|sensex|stock price|share price|admit card|"
-            r"weather forecast|live score|playing xi|fantasy|rashifal|box office|biggboss)\b",
+            r"\b(vs|match|score|ipl|wicket|cricket|standings|points table|horoscope|lottery|trailer|"
+            r"episode|full movie|teaser|nifty|sensex|stock price|share price|quarterly|ipo|admit card|"
+            r"exam result|weather forecast|live score|playing xi|fantasy|rashifal|box office|biggboss|"
+            r"supreme court|high court|judge|lawyer|advocate|bail|petition|verdict|parliament|"
+            r"election|bjp|congress|rbi|repo rate|church|murder|arrested|accused|tariff|tax)\b",
             re.IGNORECASE,
         )
         priority_cands = [
             c for c in raw_candidates
-            if ("Google News" in c.get("source", "") or "Reddit" in c.get("source", ""))
+            if any(k in c.get("source", "") for k in ("ScienceDaily", "PhysOrg", "Space.com", "NASA", "Science & Space"))
             and not noise_rx.search(c.get("raw_title", ""))
         ]
         other_cands = [

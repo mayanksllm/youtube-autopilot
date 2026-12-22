@@ -105,7 +105,7 @@ class CommunityManager:
         text_to_use = question_text or comment_text or ""
         clean_text = text_to_use.strip()
         if not clean_text:
-            clean_text = "Aapka is baare me kya manna hai? Comments me batayein! 👇 #shorts"
+            clean_text = "Aapka is baare me kya manna hai? Comments me batayein! 👇"
 
         print(f"💬 [YouTube API] Posting top-level engagement question for {video_id}...")
         try:

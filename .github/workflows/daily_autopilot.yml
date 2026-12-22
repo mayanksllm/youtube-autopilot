@@ -9,12 +9,10 @@ on:
       - 'assets/**'
       - '*.json'
   schedule:
-    # Schedule 1: 02:00 UTC (7:30 AM IST) -> Morning Discovery Window
-    - cron: '0 2 * * *'
-    # Schedule 2: 07:15 UTC (12:45 PM IST) -> Immediate Quota Reset Window (00:15 Pacific Time)
-    - cron: '15 7 * * *'
-    # Schedule 3: 11:00 UTC (4:30 PM IST) -> Evening Indian Leisure Window
-    - cron: '0 11 * * *'
+    # Schedule 1: 12:00 UTC (5:30 PM IST) -> Peak After-Work / School Indian Shorts Window
+    - cron: '0 12 * * *'
+    # Schedule 2: 14:30 UTC (8:00 PM IST) -> Evening Prime Discovery Retry / Backup Window
+    - cron: '30 14 * * *'
   workflow_dispatch:
     inputs:
       pipeline:

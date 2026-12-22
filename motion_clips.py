@@ -32,8 +32,10 @@ PEXELS_API_KEY = os.environ.get("PEXELS_API_KEY", "")
 PIXABAY_API_KEY = os.environ.get("PIXABAY_API_KEY", "")
 
 W, H, FPS = 1080, 1920, VIDEO_FPS
-TARGET_SUBCLIP_SECONDS = 2.0   # average length of one cut
-MIN_SUBCLIP_SECONDS = 1.2
+TARGET_SUBCLIP_SECONDS = 1.6   # fast visual cut pace for Shorts retention
+MIN_SUBCLIP_SECONDS = 1.0
+
+_BANNED_FILLER_TERMS = {"office meeting", "corporate", "business", "paperwork", "typing keyboard"}
 
 _UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"}
 
@@ -322,8 +324,8 @@ def build_scene_video(
     cache_dir = work_dir / "stock_cache"
     n_sub = len(badge_paths)
     sub_dur = dur / n_sub
-    queries = query_variants(visual_query)
-    fb_queries = [q for q in query_variants(fallback_query) if q not in queries]
+    queries = [q for q in query_variants(visual_query) if q.lower() not in _BANNED_FILLER_TERMS]
+    fb_queries = [q for q in query_variants(fallback_query) if q not in queries and q.lower() not in _BANNED_FILLER_TERMS]
 
     parts: List[Path] = []
     stats = {"stock": 0, "image": 0}

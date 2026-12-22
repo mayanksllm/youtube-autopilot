@@ -132,8 +132,8 @@ class ScriptCriticEngine:
             f"Voiceover Text ({word_count} words): \"{voiceover}\"\n"
             f"Pinned Engagement Question: \"{pinned}\"\n\n"
             "Score this script strictly on three metrics (integer or float 1.0 to 10.0):\n"
-            "1. hook_score: Does sentence 1 immediately hook viewers on what happened / why it matters with zero greeting fluff? (1=boring 'Did you know', 10=sharp scroll-stopper)\n"
-            "2. pacing_score: Is the word count 75-135 words (~30-50s)? Does every scene explain a clear, concrete step/fact in natural conversational Hinglish with zero filler or repetition? (1=confusing/repetitive, 10=crystal-clear fast explainer flow)\n"
+            "1. hook_score: Does sentence 1 immediately stop the scroll within 2.5 seconds with specific tension/contrast and zero greeting fluff? (1=boring 'Did you know', 10=sharp scroll-stopper)\n"
+            "2. pacing_score: Is the word count 55-105 words (25-42s crisp Short)? Does every scene explain a clear, concrete step/fact in natural conversational Hinglish with zero filler or repetition? (1=confusing/repetitive, 10=crystal-clear fast explainer flow)\n"
             "3. retention_score: Does the script clearly answer the hook with a satisfying takeaway and connect cleanly back to the opening? (1=abrupt/flat, 10=complete, satisfying, replay-ready)\n\n"
             "Respond in STRICT JSON ONLY:\n"
             "{\n"
@@ -149,7 +149,7 @@ class ScriptCriticEngine:
         if not critique_result:
             # Fallback heuristic evaluation
             h_score = 7.5 if not any(w in voiceover.lower() for w in ["hello", "namaste", "did you know", "aaj hum"]) else 5.0
-            p_score = 8.5 if 75 <= word_count <= 135 else 6.0
+            p_score = 8.5 if 55 <= word_count <= 105 else 6.0
             r_score = 7.5
             critique_result = {
                 "hook_score": h_score,
@@ -192,20 +192,23 @@ class ScriptCriticEngine:
             f"Visual Style: {chosen_style.get('name', 'Cinematic')}\n"
             f"Hook Formula: {hook_format.get('name', 'Impossible Claim')} -> {hook_format.get('formula', '')}\n\n"
             "RULES FOR REWRITE:\n"
-            "- 'voiceover_clean': 85-115 words (strictly between 75 and 135 words, a crisp 35-45 second explainer Short) in natural conversational Hindi/Hinglish.\n"
-            "- Explainer structure: sharp 0-3s hook -> plain everyday context -> 4-5 clear concrete facts/causes -> crisp takeaway looping back to the hook.\n"
-            "- First 2 seconds MUST hook cleanly. Zero greetings ('Namaste', 'Hello', 'Aaj hum baat karenge' are strictly forbidden).\n"
-            "- 9 to 12 scenes. Each scene has 'narration' (8-15 words) and concrete filmable 'visual_query' (2-4 physical stock B-roll words, never abstract words like scam/truth/secret/paradox) + 'prompt'.\n"
-            "- The scenes' narrations joined in order MUST equal 'voiceover_clean'. Do not invent facts or numbers.\n\n"
+            "- 'title': Punchy Hinglish title UNDER 55 characters with 1 emoji + #Shorts (NO academic words like Paradox, Enigma, Scarcity, Illusion).\n"
+            "- 'hook_banner': 2-4 uppercase words for the top 2.5s scroll-stopper badge (e.g. 'SECRET OCEAN FOUND').\n"
+            "- 'voiceover_clean': 68-90 words (strictly between 55 and 105 words, a crisp 25-36 second Short) in natural conversational Hindi/Hinglish.\n"
+            "- Explainer structure: sharp 0-2.5s hook (<10 words) -> plain everyday setup -> 4-5 clear concrete facts/causes -> crisp takeaway looping back to the hook.\n"
+            "- Zero greetings ('Namaste', 'Hello', 'Aaj hum baat karenge' are strictly forbidden).\n"
+            "- 7 to 9 scenes. Each scene has 'narration' (6-13 Hinglish caption words), 'narration_tts' (same line in natural Devanagari Hindi + uppercase English acronyms like NASA/AI/DNA for crystal-clear voice), 'visual_query' (2-4 concrete filmable physical B-roll words, never abstract/office filler), and 'prompt'.\n"
+            "- The scenes' 'narration' joined in order MUST equal 'voiceover_clean'. Do not invent facts or numbers.\n\n"
             "Respond in STRICT JSON ONLY matching this schema:\n"
             "{\n"
-            "  \"title\": \"Shocking headline with emojis and #Shorts\",\n"
+            "  \"title\": \"Catchy Hinglish title under 55 chars + #Shorts\",\n"
+            "  \"hook_banner\": \"2-4 UPPERCASE WORDS\",\n"
             "  \"voiceover_clean\": \"Spoken Hindi/Hinglish speech only...\",\n"
-            "  \"pinned_comment\": \"Engaging question in Hindi/English\",\n"
+            "  \"pinned_comment\": \"Engaging question in Hinglish\",\n"
             "  \"scenes\": [\n"
-            "    {\"id\": 1, \"narration\": \"...\", \"visual_query\": \"...\", \"prompt\": \"...\"},\n"
-            "    {\"id\": 2, \"narration\": \"...\", \"visual_query\": \"...\", \"prompt\": \"...\"},\n"
-            "    ... 10 to 12 scenes in total ...\n"
+            "    {\"id\": 1, \"narration\": \"...\", \"narration_tts\": \"...\", \"visual_query\": \"...\", \"prompt\": \"...\"},\n"
+            "    {\"id\": 2, \"narration\": \"...\", \"narration_tts\": \"...\", \"visual_query\": \"...\", \"prompt\": \"...\"},\n"
+            "    ... 7 to 9 scenes in total ...\n"
             "  ]\n"
             "}"
         )
@@ -213,16 +216,20 @@ class ScriptCriticEngine:
         revised = _call_llm_json(rewrite_prompt, "You are a master viral scriptwriter. Output strict JSON only.")
         if revised and revised.get("voiceover_clean"):
             scenes = revised.get("scenes", [])
-            # Only accept a rewrite that keeps the long, moving-footage format;
-            # otherwise keep the original draft instead of regressing to a short one.
+            # Only accept a rewrite that keeps the moving-footage format and dual caption/TTS schema
             well_formed = (
                 isinstance(scenes, list)
                 and len(scenes) >= 6
                 and all(isinstance(s, dict) and s.get("narration") and s.get("visual_query") for s in scenes)
             )
             if well_formed:
+                for sc in scenes:
+                    if not sc.get("narration_tts"):
+                        sc["narration_tts"] = sc["narration"]
+                if not revised.get("hook_banner") and original_script.get("hook_banner"):
+                    revised["hook_banner"] = original_script["hook_banner"]
                 revised["voiceover_clean"] = " ".join(str(s["narration"]).strip() for s in scenes)
-                if 75 <= len(revised["voiceover_clean"].split()) <= 135:
+                if 55 <= len(revised["voiceover_clean"].split()) <= 105:
                     return revised
         return original_script
 

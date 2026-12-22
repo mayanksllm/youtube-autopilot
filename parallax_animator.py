@@ -31,7 +31,7 @@ except Exception:
     VIDEO_FPS = max(30, min(60, int(os.environ.get("VIDEO_FPS", "60") or 60)))
 
 W, H, FPS = 1080, 1920, VIDEO_FPS
-PARALLAX_PIXELS = 34.0   # max shift of the nearest vs farthest layer
+PARALLAX_PIXELS = 42.0   # max shift of the nearest vs farthest layer
 DEPTH_MODEL = os.environ.get("DEPTH_MODEL", "depth-anything/Depth-Anything-V2-Small-hf")
 
 _depth_pipe = None

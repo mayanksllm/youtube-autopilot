@@ -61,14 +61,14 @@ ANALYSIS_FIELDS = [
 
 
 def _derive_length_bracket(script_length_sec: float) -> str:
-    """Bin script length into analytical buckets."""
+    """Bin script length into analytical buckets aligned with Shorts retention sweet spots."""
     sec = float(script_length_sec or 0)
-    if sec < 35:
-        return "30-35s"
+    if sec < 32:
+        return "22-32s"
     elif sec <= 40:
-        return "35-40s"
+        return "32-40s"
     else:
-        return "40-45s"
+        return "40s+"
 
 
 # ---------------------------------------------------------------------------
@@ -194,48 +194,57 @@ def _softmax(scores: list[float]) -> list[float]:
 def _compute_field_weights(dataset: list[dict], field: str) -> dict:
     """
     Group videos by field value, compute avg metrics, rank, and assign softmax weights.
-    Returns the field_weights entry dict.
+    Uses averageViewPercentage when Analytics API data exists, falling back to log1p(views)
+    + like bonus when retention metrics are unavailable.
     """
-    # Group
-    groups: dict[str, list[float]] = {}  # option_value -> [avg_view_pct, ...]
+    groups: dict[str, list[float]] = {}
     group_views: dict[str, list[float]] = {}
+    group_likes: dict[str, list[float]] = {}
 
     for entry in dataset:
         value = _get_nested(entry["recipe"], field)
         if value is None:
             continue
-        # Normalize to string key
         key = str(value).strip()
         groups.setdefault(key, []).append(entry["metrics"]["averageViewPercentage"])
         group_views.setdefault(key, []).append(entry["metrics"]["views"])
+        group_likes.setdefault(key, []).append(entry["metrics"]["likes"])
 
-    # Filter groups with enough data
     eligible = {k: v for k, v in groups.items() if len(v) >= MIN_SAMPLE_SIZE}
-    has_enough_data = len(eligible) >= 2  # need at least 2 options to compare
+    has_enough_data = len(eligible) >= 2
+
+    def _summarize(bucket_keys):
+        out = []
+        for key in bucket_keys:
+            pcts = groups[key]
+            vs = group_views[key]
+            ls = group_likes[key]
+            avg_pct = sum(pcts) / len(pcts)
+            avg_v = sum(vs) / len(vs)
+            avg_l = sum(ls) / len(ls)
+            out.append((key, avg_pct, avg_v, avg_l, len(pcts)))
+        out.sort(key=lambda x: (x[1], x[2], x[3]), reverse=True)
+        return out
+
+    preliminary = _summarize(groups.keys())[:5]
+    prelim_summary = {
+        k: {"avg_view_pct": round(p, 2), "avg_views": round(v, 1), "count": c}
+        for k, p, v, _l, c in preliminary
+    }
 
     if not eligible:
-        return {"has_enough_data": False, "options": {}}
+        return {"has_enough_data": False, "options": {}, "preliminary": prelim_summary}
 
-    # Compute averages
-    option_stats: list[tuple[str, float, float, int]] = []  # (key, avg_pct, avg_views, count)
-    for key, pcts in eligible.items():
-        avg_pct = sum(pcts) / len(pcts)
-        avg_v = sum(group_views[key]) / len(group_views[key])
-        option_stats.append((key, avg_pct, avg_v, len(pcts)))
-
-    # Sort by avg_pct desc, then avg_views desc
-    option_stats.sort(key=lambda x: (x[1], x[2]), reverse=True)
-
-    # Softmax weights over avg_pct
-    scores = [s[1] for s in option_stats]
+    option_stats = _summarize(eligible.keys())
+    has_retention = any(s[1] > 0 for s in option_stats)
+    scores = [s[1] if has_retention else (math.log1p(s[2]) + s[3] * 1.5) for s in option_stats]
     weights = _softmax(scores)
 
-    # Reserve EXPLORATION_RATE for exploration (scale down proportionally)
     exploit_total = 1.0 - EXPLORATION_RATE
     final_weights = [w * exploit_total for w in weights]
 
     options: dict[str, dict] = {}
-    for i, (key, avg_pct, avg_v, count) in enumerate(option_stats):
+    for i, (key, avg_pct, avg_v, _avg_l, count) in enumerate(option_stats):
         options[key] = {
             "weight": round(final_weights[i], 4),
             "avg_view_pct": round(avg_pct, 2),
@@ -243,7 +252,7 @@ def _compute_field_weights(dataset: list[dict], field: str) -> dict:
             "count": count,
         }
 
-    return {"has_enough_data": has_enough_data, "options": options}
+    return {"has_enough_data": has_enough_data, "options": options, "preliminary": prelim_summary}
 
 
 # ---------------------------------------------------------------------------
@@ -252,30 +261,33 @@ def _compute_field_weights(dataset: list[dict], field: str) -> dict:
 
 def _check_auto_revert(dataset: list[dict]) -> tuple[bool, float, float]:
     """
-    Compare last WINDOW_SIZE videos vs previous WINDOW_SIZE by avg_averageViewPercentage.
-    Returns (should_revert, last_avg, prev_avg).
+    Compare last WINDOW_SIZE videos vs previous WINDOW_SIZE by avg_averageViewPercentage
+    (or avg views when retention metrics are 0 across both windows).
     """
     if len(dataset) < WINDOW_SIZE * 2:
         return False, 0.0, 0.0
 
-    # Sort by upload_time_utc ascending
     sorted_ds = sorted(dataset, key=lambda x: x.get("upload_time_utc", ""))
     prev_window = sorted_ds[-(WINDOW_SIZE * 2) : -WINDOW_SIZE]
     last_window = sorted_ds[-WINDOW_SIZE:]
 
-    def avg_pct(window: list[dict]) -> float:
-        vals = [e["metrics"]["averageViewPercentage"] for e in window]
+    def avg_metric(window: list[dict], key: str) -> float:
+        vals = [e["metrics"][key] for e in window]
         return sum(vals) / len(vals) if vals else 0.0
 
-    prev_avg = avg_pct(prev_window)
-    last_avg = avg_pct(last_window)
+    prev_pct = avg_metric(prev_window, "averageViewPercentage")
+    last_pct = avg_metric(last_window, "averageViewPercentage")
 
-    if prev_avg == 0:
-        return False, last_avg, prev_avg
+    if prev_pct > 0:
+        drop = (prev_pct - last_pct) / prev_pct
+        return drop > AUTO_REVERT_THRESHOLD, last_pct, prev_pct
 
-    drop = (prev_avg - last_avg) / prev_avg
-    should_revert = drop > AUTO_REVERT_THRESHOLD
-    return should_revert, last_avg, prev_avg
+    prev_views = avg_metric(prev_window, "views")
+    last_views = avg_metric(last_window, "views")
+    if prev_views >= 5.0:
+        drop = (prev_views - last_views) / prev_views
+        return drop > AUTO_REVERT_THRESHOLD, last_views, prev_views
+    return False, last_pct, prev_pct
 
 
 def _load_strategy() -> dict:
@@ -312,6 +324,7 @@ def _generate_weekly_report(strategy: dict, dataset: list[dict]) -> str:
     ts = strategy.get("last_updated", "unknown")
     total_videos = len(dataset)
 
+    has_analytics = any(e["metrics"]["averageViewPercentage"] > 0 for e in dataset)
     lines = [
         "# YouTube Shorts Weekly Performance Report",
         "",
@@ -319,9 +332,15 @@ def _generate_weekly_report(strategy: dict, dataset: list[dict]) -> str:
         f"**Total Videos Analysed:** {total_videos}  ",
         f"**Min Sample Size for Comparison:** {MIN_SAMPLE_SIZE}  ",
         "",
-        "---",
-        "",
     ]
+    if dataset and not has_analytics:
+        lines.extend([
+            "> ⚠️ **YouTube Analytics API retention (`averageViewPercentage`) is currently 0.0% across all videos.** "
+            "Your OAuth token is missing the `yt-analytics.readonly` scope. Re-run `python auth_youtube.py` and "
+            "`python set_github_secrets.py --sync` to unlock full retention tracking. Until then, view/like composite scoring is used.",
+            "",
+        ])
+    lines.extend(["---", ""])
 
     field_weights = strategy.get("field_weights", {})
     if not field_weights:
@@ -331,8 +350,17 @@ def _generate_weekly_report(strategy: dict, dataset: list[dict]) -> str:
             lines.append(f"## Field: `{field}`")
             has_enough = fw.get("has_enough_data", False)
             options = fw.get("options", {})
+            prelim = fw.get("preliminary", {})
             if not has_enough or not options:
-                lines.append(f"_Insufficient data (need {MIN_SAMPLE_SIZE}+ videos per option)._")
+                lines.append(f"_Insufficient sample size for weights (need {MIN_SAMPLE_SIZE}+ videos per option)._")
+                if prelim:
+                    lines.append("")
+                    lines.append("Early signal (top options observed):")
+                    lines.append("")
+                    lines.append("| Option | Avg View % | Avg Views | Count |")
+                    lines.append("|--------|------------|-----------|-------|")
+                    for opt, st in prelim.items():
+                        lines.append(f"| {opt} | {st['avg_view_pct']:.1f}% | {st['avg_views']:.0f} | {st['count']} |")
                 lines.append("")
                 continue
 
@@ -431,21 +459,30 @@ def main() -> None:
     strategy["min_sample_size"] = MIN_SAMPLE_SIZE
     strategy["exploration_rate"] = EXPLORATION_RATE
 
-    # Auto-revert check
+    eligible_fields = [f for f, fw in field_weights.items() if fw.get("has_enough_data")]
+    if eligible_fields and not strategy.get("current_experiment_field"):
+        chosen_exp = eligible_fields[0]
+        strategy["current_experiment_field"] = chosen_exp
+        strategy["experiment_cycle"] = int(strategy.get("experiment_cycle", 1)) + 1
+        _append_changes_note(
+            f"**Started experiment cycle #{strategy['experiment_cycle']}** focusing on `{chosen_exp}`."
+        )
+
+    # Auto-revert check (only fires when an experiment field is active)
     should_revert, last_avg, prev_avg = _check_auto_revert(dataset)
-    if should_revert:
+    if should_revert and strategy.get("current_experiment_field"):
         pct_drop = (prev_avg - last_avg) / prev_avg * 100
         note = (
             f"**Auto-revert triggered.**\n\n"
-            f"Last {WINDOW_SIZE} videos avg view%: {last_avg:.2f}%\n"
-            f"Previous {WINDOW_SIZE} videos avg view%: {prev_avg:.2f}%\n"
+            f"Last {WINDOW_SIZE} videos avg performance: {last_avg:.2f}\n"
+            f"Previous {WINDOW_SIZE} videos avg performance: {prev_avg:.2f}\n"
             f"Drop: {pct_drop:.1f}% (threshold: {AUTO_REVERT_THRESHOLD * 100:.0f}%)\n\n"
             f"`current_experiment_field` has been reset to null."
         )
         _append_changes_note(note)
         strategy["current_experiment_field"] = None
         log.warning(
-            "Auto-revert: last %d avg=%.2f%% vs prev %d avg=%.2f%% → resetting experiment field.",
+            "Auto-revert: last %d avg=%.2f vs prev %d avg=%.2f → resetting experiment field.",
             WINDOW_SIZE, last_avg, WINDOW_SIZE, prev_avg,
         )
 

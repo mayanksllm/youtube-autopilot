@@ -127,22 +127,8 @@ class ThumbnailGenerator:
     # 2. Base Image Fetching / Generation (FLUX or Fallback)
     # -------------------------------------------------------------------------
     def _fetch_thumbnail_background(self, prompt: str, seed: int, variant_id: str) -> Image.Image:
-        """Fetches an 8K background via Pollinations FLUX with browser headers or falls back to procedural."""
-        encoded = urllib.parse.quote(f"{prompt}, 8k highly detailed photograph, cinematic lighting, sharp focus, 16:9 widescreen")
-        url = f"https://image.pollinations.ai/prompt/{encoded}?width=1280&height=720&model=flux&nologo=true&seed={seed}"
-
-        try:
-            r = requests.get(url, headers=BROWSER_HEADERS, timeout=22)
-            if r.status_code == 200 and len(r.content) > 25 * 1024:
-                import io
-                img = Image.open(io.BytesIO(r.content)).convert("RGB")
-                if img.size == (1280, 720):
-                    return img
-                return img.resize((1280, 720), Image.Resampling.LANCZOS)
-        except Exception as e:
-            print(f"   [Thumb Bg Notice ({variant_id})]: {e}")
-
-        # Pexels 4K landscape fallback before procedural gradient
+        """Fetches a 16:9 background via Pexels landscape or crisp procedural gradient (avoids burning Pollinations Short-scene quota)."""
+        # Pexels 4K landscape before procedural gradient (keeps Pollinations rate-limit free for Short video scenes)
         pexels_key = os.environ.get("PEXELS_API_KEY", "")
         if pexels_key:
             try:
