@@ -1,0 +1,19 @@
+{
+  "video_id": "VV13rkdKEYw",
+  "topic": "Monsters Lurking in the Deep Ocean Abyss",
+  "hook_type": "direct_provocative_question",
+  "script_length_sec": 23.13,
+  "subtitle_style": {
+    "font": "Yellow/White Neon",
+    "color_palette": "yellow_white",
+    "highlight_mode": "word_by_word"
+  },
+  "voice": "hi-IN-SwaraNeural",
+  "visual_style": "national_geographic_macro",
+  "ending_type": "loop_ending",
+  "upload_time_utc": "2026-12-23T18:49:29.494006+00:00",
+  "youtube_video_id": "VV13rkdKEYw",
+  "category": "deep_ocean_abyss",
+  "music_mood": "dark_sub_bass_pulse",
+  "camera_move": "ken_burns_slow_dolly_in"
+}

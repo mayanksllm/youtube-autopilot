@@ -2476,6 +2476,32 @@
         "A lawyer opening a thick leather-bound Indian constitution law book on a wooden podium, dramatic lighting, vertical 9:16, 8k",
         "Golden scales of justice balancing perfectly on a dark marble table, cinematic side lighting, professional legal setting, vertical 9:16, 8k"
       ]
+    },
+    {
+      "timestamp": "2026-12-23 18:49:29",
+      "video_id": "VV13rkdKEYw",
+      "topic": "Monsters Lurking in the Deep Ocean Abyss",
+      "title": "Samundar Ka Sabse Bada Raaz 🌊 #Shorts",
+      "category": "deep_ocean_abyss",
+      "hook_format": "direct_provocative_question",
+      "visual_style": "national_geographic_macro",
+      "camera_move": "ken_burns_slow_dolly_in",
+      "caption_style": "yellow_white",
+      "voice": "hi_swara_expressive",
+      "music_mood": "dark_sub_bass_pulse",
+      "thumbnail_layout": "lower_third_bar",
+      "thumbnail_font": "cinematic_serif",
+      "thumbnail_badge": "clean_minimalist",
+      "image_prompts": [
+        "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16 deep dark ocean trench abyss, eerie lighting",
+        "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16 bizarre glowing deep sea creature in pitch black water",
+        "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16 dark heavy ocean water under extreme pressure",
+        "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16 transparent gelatinous sea creature swimming effortlessly",
+        "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16 bioluminescent deep sea animal closeup",
+        "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16 microscopic view of cellular gel structure in deep sea creatures",
+        "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16 anglerfish glowing in the dark ocean depths",
+        "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16 vast mysterious deep ocean trench stretching into darkness"
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2578,7 +2604,8 @@
       "cinematic_35mm_portra",
       "cyberpunk_neon_matrix",
       "cinematic_35mm_portra",
-      "3d_anatomical_zackd"
+      "3d_anatomical_zackd",
+      "national_geographic_macro"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2678,7 +2705,8 @@
       "classified_declassified_reveal",
       "shocking_metric",
       "negative_constraint",
-      "impossible_claim_in_media_res"
+      "impossible_claim_in_media_res",
+      "direct_provocative_question"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2778,7 +2806,8 @@
       "ken_burns_slow_dolly_in",
       "parallax_subtle_pan_right",
       "dynamic_dutch_push",
-      "smooth_vertical_pedestal"
+      "smooth_vertical_pedestal",
+      "ken_burns_slow_dolly_in"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2878,7 +2907,8 @@
       "white_cyan",
       "white_green",
       "white_green",
-      "white_yellow"
+      "white_yellow",
+      "yellow_white"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -2978,7 +3008,8 @@
       "dark_sub_bass_pulse",
       "mysterious_cyber_synth",
       "epic_orchestral_crescendo",
-      "ancient_tribal_reverberation"
+      "ancient_tribal_reverberation",
+      "dark_sub_bass_pulse"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -3078,7 +3109,8 @@
       "hi_madhur_dynamic",
       "hi_swara_expressive",
       "hi_swara_expressive",
-      "hi_madhur_dynamic"
+      "hi_madhur_dynamic",
+      "hi_swara_expressive"
     ],
     "category": [
       "bizarre_biology_anomalies",
@@ -3178,7 +3210,8 @@
       "bizarre_biology_anomalies",
       "dark_psychology_behavior",
       "extreme_physics_space",
-      "how_it_actually_works"
+      "how_it_actually_works",
+      "deep_ocean_abyss"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -3278,7 +3311,8 @@
       "centered_punch",
       "lower_third_bar",
       "top_header_banner",
-      "split_bottom_contrast"
+      "split_bottom_contrast",
+      "lower_third_bar"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -3378,7 +3412,8 @@
       "cinematic_serif",
       "cinematic_serif",
       "modern_neo_grotesque",
-      "impact_bebas"
+      "impact_bebas",
+      "cinematic_serif"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -3478,11 +3513,12 @@
       "clean_minimalist",
       "neon_pill_badge",
       "glowing_brackets",
-      "caution_hazard_tape"
+      "caution_hazard_tape",
+      "clean_minimalist"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "used_units": 1651
   }
 }
