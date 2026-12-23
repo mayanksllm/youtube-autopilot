@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-22T13:05:02.710370+00:00",
+  "last_updated": "2026-12-23T12:48:43.304096+00:00",
   "min_sample_size": 10,
   "field_weights": {
     "hook_type": {
@@ -13,7 +13,7 @@
         },
         "shocking_metric": {
           "avg_view_pct": 0.0,
-          "avg_views": 38.5,
+          "avg_views": 39.2,
           "count": 4
         },
         "negative_constraint": {
@@ -28,7 +28,7 @@
         },
         "impossible_claim_in_media_res": {
           "avg_view_pct": 0.0,
-          "avg_views": 3.0,
+          "avg_views": 3.8,
           "count": 4
         }
       }
@@ -39,19 +39,19 @@
         "40s+": {
           "weight": 0.8,
           "avg_view_pct": 0.0,
-          "avg_views": 37.7,
+          "avg_views": 37.9,
           "count": 15
         }
       },
       "preliminary": {
         "40s+": {
           "avg_view_pct": 0.0,
-          "avg_views": 37.7,
+          "avg_views": 37.9,
           "count": 15
         },
         "32-40s": {
           "avg_view_pct": 0.0,
-          "avg_views": 25.8,
+          "avg_views": 26.5,
           "count": 4
         }
       }
@@ -82,7 +82,7 @@
         },
         "cyberpunk_neon_matrix": {
           "avg_view_pct": 0.0,
-          "avg_views": 22.4,
+          "avg_views": 23.0,
           "count": 5
         }
       }
@@ -93,19 +93,19 @@
         "hi-IN-SwaraNeural": {
           "weight": 0.8,
           "avg_view_pct": 0.0,
-          "avg_views": 29.5,
+          "avg_views": 29.8,
           "count": 10
         }
       },
       "preliminary": {
         "hi-IN-MadhurNeural": {
           "avg_view_pct": 0.0,
-          "avg_views": 41.6,
+          "avg_views": 41.9,
           "count": 9
         },
         "hi-IN-SwaraNeural": {
           "avg_view_pct": 0.0,
-          "avg_views": 29.5,
+          "avg_views": 29.8,
           "count": 10
         }
       }
@@ -116,14 +116,14 @@
         "loop_ending": {
           "weight": 0.8,
           "avg_view_pct": 0.0,
-          "avg_views": 35.2,
+          "avg_views": 35.5,
           "count": 19
         }
       },
       "preliminary": {
         "loop_ending": {
           "avg_view_pct": 0.0,
-          "avg_views": 35.2,
+          "avg_views": 35.5,
           "count": 19
         }
       }
@@ -139,12 +139,12 @@
         },
         "white_green": {
           "avg_view_pct": 0.0,
-          "avg_views": 27.2,
+          "avg_views": 27.7,
           "count": 6
         },
         "white_yellow": {
           "avg_view_pct": 0.0,
-          "avg_views": 23.8,
+          "avg_views": 24.4,
           "count": 5
         },
         "yellow_white": {

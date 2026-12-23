@@ -1,6 +1,6 @@
 # YouTube Shorts Weekly Performance Report
 
-**Generated:** 2026-12-22T13:05:02.710370+00:00  
+**Generated:** 2026-12-23T12:48:43.304096+00:00  
 **Total Videos Analysed:** 19  
 **Min Sample Size for Comparison:** 10  
 
@@ -16,10 +16,10 @@ Early signal (top options observed):
 | Option | Avg View % | Avg Views | Count |
 |--------|------------|-----------|-------|
 | classified_declassified_reveal | 0.0% | 87 | 4 |
-| shocking_metric | 0.0% | 38 | 4 |
+| shocking_metric | 0.0% | 39 | 4 |
 | negative_constraint | 0.0% | 29 | 4 |
 | direct_provocative_question | 0.0% | 13 | 3 |
-| impossible_claim_in_media_res | 0.0% | 3 | 4 |
+| impossible_claim_in_media_res | 0.0% | 4 | 4 |
 
 ## Field: `length_bracket`
 _Insufficient sample size for weights (need 10+ videos per option)._
@@ -42,7 +42,7 @@ Early signal (top options observed):
 | graphic_novel_neo_noir | 0.0% | 114 | 1 |
 | national_geographic_macro | 0.0% | 33 | 1 |
 | cinematic_35mm_portra | 0.0% | 26 | 6 |
-| cyberpunk_neon_matrix | 0.0% | 22 | 5 |
+| cyberpunk_neon_matrix | 0.0% | 23 | 5 |
 
 ## Field: `voice`
 _Insufficient sample size for weights (need 10+ videos per option)._
@@ -61,7 +61,7 @@ Early signal (top options observed):
 
 | Option | Avg View % | Avg Views | Count |
 |--------|------------|-----------|-------|
-| loop_ending | 0.0% | 35 | 19 |
+| loop_ending | 0.0% | 36 | 19 |
 
 ## Field: `subtitle_style.color_palette`
 _Insufficient sample size for weights (need 10+ videos per option)._
@@ -71,7 +71,7 @@ Early signal (top options observed):
 | Option | Avg View % | Avg Views | Count |
 |--------|------------|-----------|-------|
 | white_cyan | 0.0% | 70 | 5 |
-| white_green | 0.0% | 27 | 6 |
+| white_green | 0.0% | 28 | 6 |
 | white_yellow | 0.0% | 24 | 5 |
 | yellow_white | 0.0% | 13 | 3 |
 
