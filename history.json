@@ -2690,6 +2690,20 @@
       "pinned_comment": "Kya aapko samundar ki gehrayi se darr lagta hai? 🌊",
       "youtube_video_id": "VV13rkdKEYw",
       "status": "PUBLISHED"
+    },
+    {
+      "id": "REELS_1798136996",
+      "date": "2026-12-24 18:29:56",
+      "project": "AutonomousViralReelsEngine",
+      "topic": "How Astronauts Celebrate Christmas in Space",
+      "title": "Space Mein Christmas Celebration 🎄 #Shorts",
+      "category": "unexplained_history_enigmas",
+      "duration": "25-42 seconds",
+      "file": "/home/runner/work/youtube-autopilot/youtube-autopilot/assets/output/reels_engine_short_1798136743.mp4",
+      "engine": "MultiTierFailoverCascade",
+      "pinned_comment": "Agar aapko space mein Christmas manane ka mauka mile, toh aap sabse pehle kya karoge?",
+      "youtube_video_id": "fLetEzqXj5s",
+      "status": "PUBLISHED"
     }
   ],
   "uploaded_videos": [

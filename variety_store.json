@@ -2502,6 +2502,32 @@
         "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16 anglerfish glowing in the dark ocean depths",
         "National Geographic wildlife macro photography, 8k telephoto lens, tack sharp organic textures, authentic natural golden-hour sunlight, rich vibrant earthy colors, deep depth of field, vertical 9:16 vast mysterious deep ocean trench stretching into darkness"
       ]
+    },
+    {
+      "timestamp": "2026-12-24 18:29:56",
+      "video_id": "fLetEzqXj5s",
+      "topic": "How Astronauts Celebrate Christmas in Space",
+      "title": "Space Mein Christmas Celebration 🎄 #Shorts",
+      "category": "unexplained_history_enigmas",
+      "hook_format": "shocking_metric",
+      "visual_style": "ancient_indian_monolith",
+      "camera_move": "dramatic_pull_out_reveal",
+      "caption_style": "white_green",
+      "voice": "hi_madhur_dynamic",
+      "music_mood": "mysterious_cyber_synth",
+      "thumbnail_layout": "top_header_banner",
+      "thumbnail_font": "modern_neo_grotesque",
+      "thumbnail_badge": "glowing_brackets",
+      "image_prompts": [
+        "Ancient Indian monolithic temple architecture, golden hour sunbeams cutting through carved stone pillars, mystical divine atmosphere, weathered tactile stone textures, photorealistic cinematic lighting, vertical 9:16, 8k",
+        "Ancient Indian monolithic temple architecture, golden hour sunbeams cutting through carved stone pillars, mystical divine atmosphere, weathered tactile stone textures, photorealistic cinematic lighting, vertical 9:16, 8k",
+        "Ancient Indian monolithic temple architecture, golden hour sunbeams cutting through carved stone pillars, mystical divine atmosphere, weathered tactile stone textures, photorealistic cinematic lighting, vertical 9:16, 8k",
+        "Ancient Indian monolithic temple architecture, golden hour sunbeams cutting through carved stone pillars, mystical divine atmosphere, weathered tactile stone textures, photorealistic cinematic lighting, vertical 9:16, 8k",
+        "Ancient Indian monolithic temple architecture, golden hour sunbeams cutting through carved stone pillars, mystical divine atmosphere, weathered tactile stone textures, photorealistic cinematic lighting, vertical 9:16, 8k",
+        "Ancient Indian monolithic temple architecture, golden hour sunbeams cutting through carved stone pillars, mystical divine atmosphere, weathered tactile stone textures, photorealistic cinematic lighting, vertical 9:16, 8k",
+        "Ancient Indian monolithic temple architecture, golden hour sunbeams cutting through carved stone pillars, mystical divine atmosphere, weathered tactile stone textures, photorealistic cinematic lighting, vertical 9:16, 8k",
+        "Ancient Indian monolithic temple architecture, golden hour sunbeams cutting through carved stone pillars, mystical divine atmosphere, weathered tactile stone textures, photorealistic cinematic lighting, vertical 9:16, 8k"
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2605,7 +2631,8 @@
       "cyberpunk_neon_matrix",
       "cinematic_35mm_portra",
       "3d_anatomical_zackd",
-      "national_geographic_macro"
+      "national_geographic_macro",
+      "ancient_indian_monolith"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2706,7 +2733,8 @@
       "shocking_metric",
       "negative_constraint",
       "impossible_claim_in_media_res",
-      "direct_provocative_question"
+      "direct_provocative_question",
+      "shocking_metric"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2807,7 +2835,8 @@
       "parallax_subtle_pan_right",
       "dynamic_dutch_push",
       "smooth_vertical_pedestal",
-      "ken_burns_slow_dolly_in"
+      "ken_burns_slow_dolly_in",
+      "dramatic_pull_out_reveal"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2908,7 +2937,8 @@
       "white_green",
       "white_green",
       "white_yellow",
-      "yellow_white"
+      "yellow_white",
+      "white_green"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -3009,7 +3039,8 @@
       "mysterious_cyber_synth",
       "epic_orchestral_crescendo",
       "ancient_tribal_reverberation",
-      "dark_sub_bass_pulse"
+      "dark_sub_bass_pulse",
+      "mysterious_cyber_synth"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -3110,7 +3141,8 @@
       "hi_swara_expressive",
       "hi_swara_expressive",
       "hi_madhur_dynamic",
-      "hi_swara_expressive"
+      "hi_swara_expressive",
+      "hi_madhur_dynamic"
     ],
     "category": [
       "bizarre_biology_anomalies",
@@ -3211,7 +3243,8 @@
       "dark_psychology_behavior",
       "extreme_physics_space",
       "how_it_actually_works",
-      "deep_ocean_abyss"
+      "deep_ocean_abyss",
+      "unexplained_history_enigmas"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -3312,7 +3345,8 @@
       "lower_third_bar",
       "top_header_banner",
       "split_bottom_contrast",
-      "lower_third_bar"
+      "lower_third_bar",
+      "top_header_banner"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -3413,7 +3447,8 @@
       "cinematic_serif",
       "modern_neo_grotesque",
       "impact_bebas",
-      "cinematic_serif"
+      "cinematic_serif",
+      "modern_neo_grotesque"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -3514,11 +3549,12 @@
       "neon_pill_badge",
       "glowing_brackets",
       "caution_hazard_tape",
-      "clean_minimalist"
+      "clean_minimalist",
+      "glowing_brackets"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "used_units": 1651
   }
 }
