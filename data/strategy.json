@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-24T12:53:59.721657+00:00",
+  "last_updated": "2026-12-25T12:45:50.025145+00:00",
   "min_sample_size": 10,
   "field_weights": {
     "hook_type": {
@@ -8,17 +8,17 @@
       "preliminary": {
         "classified_declassified_reveal": {
           "avg_view_pct": 0.0,
-          "avg_views": 87.0,
+          "avg_views": 87.2,
           "count": 4
         },
         "shocking_metric": {
           "avg_view_pct": 0.0,
-          "avg_views": 39.2,
-          "count": 4
+          "avg_views": 31.4,
+          "count": 5
         },
         "negative_constraint": {
           "avg_view_pct": 0.0,
-          "avg_views": 29.2,
+          "avg_views": 29.5,
           "count": 4
         },
         "direct_provocative_question": {
@@ -28,7 +28,7 @@
         },
         "impossible_claim_in_media_res": {
           "avg_view_pct": 0.0,
-          "avg_views": 4.5,
+          "avg_views": 4.8,
           "count": 4
         }
       }
@@ -39,14 +39,14 @@
         "40s+": {
           "weight": 0.8,
           "avg_view_pct": 0.0,
-          "avg_views": 38.1,
+          "avg_views": 38.3,
           "count": 15
         }
       },
       "preliminary": {
         "40s+": {
           "avg_view_pct": 0.0,
-          "avg_views": 38.1,
+          "avg_views": 38.3,
           "count": 15
         },
         "32-40s": {
@@ -56,8 +56,8 @@
         },
         "22-32s": {
           "avg_view_pct": 0.0,
-          "avg_views": 1.0,
-          "count": 1
+          "avg_views": 0.5,
+          "count": 2
         }
       }
     },
@@ -67,8 +67,8 @@
       "preliminary": {
         "ancient_indian_monolith": {
           "avg_view_pct": 0.0,
-          "avg_views": 248.0,
-          "count": 1
+          "avg_views": 124.0,
+          "count": 2
         },
         "graphic_novel_neo_noir": {
           "avg_view_pct": 0.0,
@@ -77,7 +77,7 @@
         },
         "cinematic_35mm_portra": {
           "avg_view_pct": 0.0,
-          "avg_views": 25.5,
+          "avg_views": 25.8,
           "count": 6
         },
         "cyberpunk_neon_matrix": {
@@ -93,10 +93,16 @@
       }
     },
     "voice": {
-      "has_enough_data": false,
+      "has_enough_data": true,
       "options": {
+        "hi-IN-MadhurNeural": {
+          "weight": 0.4499,
+          "avg_view_pct": 0.0,
+          "avg_views": 38.3,
+          "count": 10
+        },
         "hi-IN-SwaraNeural": {
-          "weight": 0.8,
+          "weight": 0.3501,
           "avg_view_pct": 0.0,
           "avg_views": 27.2,
           "count": 11
@@ -105,8 +111,8 @@
       "preliminary": {
         "hi-IN-MadhurNeural": {
           "avg_view_pct": 0.0,
-          "avg_views": 42.2,
-          "count": 9
+          "avg_views": 38.3,
+          "count": 10
         },
         "hi-IN-SwaraNeural": {
           "avg_view_pct": 0.0,
@@ -121,15 +127,15 @@
         "loop_ending": {
           "weight": 0.8,
           "avg_view_pct": 0.0,
-          "avg_views": 34.0,
-          "count": 20
+          "avg_views": 32.5,
+          "count": 21
         }
       },
       "preliminary": {
         "loop_ending": {
           "avg_view_pct": 0.0,
-          "avg_views": 34.0,
-          "count": 20
+          "avg_views": 32.5,
+          "count": 21
         }
       }
     },
@@ -139,18 +145,18 @@
       "preliminary": {
         "white_cyan": {
           "avg_view_pct": 0.0,
-          "avg_views": 69.8,
+          "avg_views": 70.0,
+          "count": 5
+        },
+        "white_yellow": {
+          "avg_view_pct": 0.0,
+          "avg_views": 25.4,
           "count": 5
         },
         "white_green": {
           "avg_view_pct": 0.0,
-          "avg_views": 27.7,
-          "count": 6
-        },
-        "white_yellow": {
-          "avg_view_pct": 0.0,
-          "avg_views": 25.0,
-          "count": 5
+          "avg_views": 23.7,
+          "count": 7
         },
         "yellow_white": {
           "avg_view_pct": 0.0,
@@ -161,6 +167,6 @@
     }
   },
   "exploration_rate": 0.2,
-  "experiment_cycle": 1,
+  "experiment_cycle": 2,
   "current_experiment_field": null
 }
