@@ -1399,6 +1399,20 @@
       "pinned_comment": "Agar aapko space mein Christmas manane ka mauka mile, toh aap sabse pehle kya karoge?",
       "youtube_video_id": "fLetEzqXj5s",
       "status": "PUBLISHED"
+    },
+    {
+      "id": "REELS_1798223449",
+      "date": "2026-12-25 18:30:49",
+      "project": "AutonomousViralReelsEngine",
+      "topic": "James Webb Spots Mysterious Tiny Red Dot",
+      "title": "NASA Found a Mystery Red Dot in Deep Space! 🌌 #Shorts",
+      "category": "extreme_physics_space",
+      "duration": "25-42 seconds",
+      "file": "/home/runner/work/youtube-autopilot/youtube-autopilot/assets/output/reels_engine_short_1798223285.mp4",
+      "engine": "MultiTierFailoverCascade",
+      "pinned_comment": "Kya aapko lagta hai hamare universe me aise aur bhi raj chhupe hain? Niche comment karo! 👇",
+      "youtube_video_id": "OwL-R5384_c",
+      "status": "PUBLISHED"
     }
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "video_id": "OwL-R5384_c",
+  "topic": "James Webb Spots Mysterious Tiny Red Dot",
+  "hook_type": "negative_constraint",
+  "script_length_sec": 29.62,
+  "subtitle_style": {
+    "font": "White/Yellow High-Contrast",
+    "color_palette": "white_yellow",
+    "highlight_mode": "word_by_word"
+  },
+  "voice": "hi-IN-MadhurNeural",
+  "visual_style": "cosmic_james_webb_deep_space",
+  "ending_type": "loop_ending",
+  "upload_time_utc": "2026-12-25T18:30:49.679069+00:00",
+  "youtube_video_id": "OwL-R5384_c",
+  "category": "extreme_physics_space",
+  "music_mood": "suspense_ticking_clock",
+  "camera_move": "dynamic_dutch_push"
+}
