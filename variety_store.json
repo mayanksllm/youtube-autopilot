@@ -2554,6 +2554,31 @@
         "Vibrant early universe galaxy formation with glowing violet cosmic gases and bright red particle streams, vertical 9:16, 8k",
         "Glowing holographic astrophysics formulas and galaxy charts dissolving into glowing cosmic red light dust, vertical 9:16, 8k"
       ]
+    },
+    {
+      "timestamp": "2026-12-26 17:29:14",
+      "video_id": "QOQXRPB7WWw",
+      "topic": "What Babies Actually See Inside The Womb",
+      "title": "Aapka pet andhera nahi tha 🤰 #Shorts",
+      "category": "dark_psychology_behavior",
+      "hook_format": "impossible_claim_in_media_res",
+      "visual_style": "graphic_novel_neo_noir",
+      "camera_move": "parallax_subtle_pan_right",
+      "caption_style": "white_cyan",
+      "voice": "hi_swara_expressive",
+      "music_mood": "ancient_tribal_reverberation",
+      "thumbnail_layout": "lower_third_bar",
+      "thumbnail_font": "cinematic_serif",
+      "thumbnail_badge": "neon_pill_badge",
+      "image_prompts": [
+        "Stylized graphic novel illustration, high-contrast ink and gouache wash, dramatic comic book angles, gritty cinematic cel shading, vibrant accents, dark moody shadows, vertical 9:16, pregnant woman silhouette with glowing red womb outline",
+        "Stylized graphic novel illustration, high-contrast ink and gouache wash, dramatic comic book angles, gritty cinematic cel shading, vibrant accents, dark moody shadows, vertical 9:16, close up glowing red neon human womb cross section",
+        "Stylized graphic novel illustration, high-contrast ink and gouache wash, dramatic comic book angles, gritty cinematic cel shading, vibrant accents, dark moody shadows, vertical 9:16, glowing digital medical scan computer wireframe red light",
+        "Stylized graphic novel illustration, high-contrast ink and gouache wash, dramatic comic book angles, gritty cinematic cel shading, vibrant accents, dark moody shadows, vertical 9:16, bright sunlight piercing human skin layer close up",
+        "Stylized graphic novel illustration, high-contrast ink and gouache wash, dramatic comic book angles, gritty cinematic cel shading, vibrant accents, dark moody shadows, vertical 9:16, vibrant crimson womb glow inside human body",
+        "Stylized graphic novel illustration, high-contrast ink and gouache wash, dramatic comic book angles, gritty cinematic cel shading, vibrant accents, dark moody shadows, vertical 9:16, fetus floating inside warm glowing red liquid",
+        "Stylized graphic novel illustration, high-contrast ink and gouache wash, dramatic comic book angles, gritty cinematic cel shading, vibrant accents, dark moody shadows, vertical 9:16, newborn baby eyes opening inside red glowing space"
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2659,7 +2684,8 @@
       "3d_anatomical_zackd",
       "national_geographic_macro",
       "ancient_indian_monolith",
-      "cosmic_james_webb_deep_space"
+      "cosmic_james_webb_deep_space",
+      "graphic_novel_neo_noir"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2762,7 +2788,8 @@
       "impossible_claim_in_media_res",
       "direct_provocative_question",
       "shocking_metric",
-      "negative_constraint"
+      "negative_constraint",
+      "impossible_claim_in_media_res"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2865,7 +2892,8 @@
       "smooth_vertical_pedestal",
       "ken_burns_slow_dolly_in",
       "dramatic_pull_out_reveal",
-      "dynamic_dutch_push"
+      "dynamic_dutch_push",
+      "parallax_subtle_pan_right"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2968,7 +2996,8 @@
       "white_yellow",
       "yellow_white",
       "white_green",
-      "white_yellow"
+      "white_yellow",
+      "white_cyan"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -3071,7 +3100,8 @@
       "ancient_tribal_reverberation",
       "dark_sub_bass_pulse",
       "mysterious_cyber_synth",
-      "suspense_ticking_clock"
+      "suspense_ticking_clock",
+      "ancient_tribal_reverberation"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -3174,7 +3204,8 @@
       "hi_madhur_dynamic",
       "hi_swara_expressive",
       "hi_madhur_dynamic",
-      "hi_madhur_dynamic"
+      "hi_madhur_dynamic",
+      "hi_swara_expressive"
     ],
     "category": [
       "bizarre_biology_anomalies",
@@ -3277,7 +3308,8 @@
       "how_it_actually_works",
       "deep_ocean_abyss",
       "unexplained_history_enigmas",
-      "extreme_physics_space"
+      "extreme_physics_space",
+      "dark_psychology_behavior"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -3380,7 +3412,8 @@
       "split_bottom_contrast",
       "lower_third_bar",
       "top_header_banner",
-      "split_bottom_contrast"
+      "split_bottom_contrast",
+      "lower_third_bar"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -3483,7 +3516,8 @@
       "impact_bebas",
       "cinematic_serif",
       "modern_neo_grotesque",
-      "impact_bebas"
+      "impact_bebas",
+      "cinematic_serif"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -3586,11 +3620,12 @@
       "caution_hazard_tape",
       "clean_minimalist",
       "glowing_brackets",
-      "caution_hazard_tape"
+      "caution_hazard_tape",
+      "neon_pill_badge"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "used_units": 1651
   }
 }
