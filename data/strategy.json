@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-25T12:45:50.025145+00:00",
+  "last_updated": "2026-12-26T12:01:56.324935+00:00",
   "min_sample_size": 10,
   "field_weights": {
     "hook_type": {
@@ -18,8 +18,8 @@
         },
         "negative_constraint": {
           "avg_view_pct": 0.0,
-          "avg_views": 29.5,
-          "count": 4
+          "avg_views": 23.6,
+          "count": 5
         },
         "direct_provocative_question": {
           "avg_view_pct": 0.0,
@@ -28,7 +28,7 @@
         },
         "impossible_claim_in_media_res": {
           "avg_view_pct": 0.0,
-          "avg_views": 4.8,
+          "avg_views": 5.0,
           "count": 4
         }
       }
@@ -39,14 +39,14 @@
         "40s+": {
           "weight": 0.8,
           "avg_view_pct": 0.0,
-          "avg_views": 38.3,
+          "avg_views": 38.4,
           "count": 15
         }
       },
       "preliminary": {
         "40s+": {
           "avg_view_pct": 0.0,
-          "avg_views": 38.3,
+          "avg_views": 38.4,
           "count": 15
         },
         "32-40s": {
@@ -56,8 +56,8 @@
         },
         "22-32s": {
           "avg_view_pct": 0.0,
-          "avg_views": 0.5,
-          "count": 2
+          "avg_views": 0.3,
+          "count": 3
         }
       }
     },
@@ -96,13 +96,13 @@
       "has_enough_data": true,
       "options": {
         "hi-IN-MadhurNeural": {
-          "weight": 0.4499,
+          "weight": 0.4212,
           "avg_view_pct": 0.0,
-          "avg_views": 38.3,
-          "count": 10
+          "avg_views": 34.9,
+          "count": 11
         },
         "hi-IN-SwaraNeural": {
-          "weight": 0.3501,
+          "weight": 0.3788,
           "avg_view_pct": 0.0,
           "avg_views": 27.2,
           "count": 11
@@ -111,8 +111,8 @@
       "preliminary": {
         "hi-IN-MadhurNeural": {
           "avg_view_pct": 0.0,
-          "avg_views": 38.3,
-          "count": 10
+          "avg_views": 34.9,
+          "count": 11
         },
         "hi-IN-SwaraNeural": {
           "avg_view_pct": 0.0,
@@ -127,15 +127,15 @@
         "loop_ending": {
           "weight": 0.8,
           "avg_view_pct": 0.0,
-          "avg_views": 32.5,
-          "count": 21
+          "avg_views": 31.0,
+          "count": 22
         }
       },
       "preliminary": {
         "loop_ending": {
           "avg_view_pct": 0.0,
-          "avg_views": 32.5,
-          "count": 21
+          "avg_views": 31.0,
+          "count": 22
         }
       }
     },
@@ -148,15 +148,15 @@
           "avg_views": 70.0,
           "count": 5
         },
-        "white_yellow": {
-          "avg_view_pct": 0.0,
-          "avg_views": 25.4,
-          "count": 5
-        },
         "white_green": {
           "avg_view_pct": 0.0,
           "avg_views": 23.7,
           "count": 7
+        },
+        "white_yellow": {
+          "avg_view_pct": 0.0,
+          "avg_views": 21.3,
+          "count": 6
         },
         "yellow_white": {
           "avg_view_pct": 0.0,
@@ -167,6 +167,6 @@
     }
   },
   "exploration_rate": 0.2,
-  "experiment_cycle": 2,
+  "experiment_cycle": 3,
   "current_experiment_field": null
 }
