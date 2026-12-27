@@ -32,3 +32,17 @@ Previous 10 videos avg performance: 26.60
 Drop: 92.1% (threshold: 10%)
 
 `current_experiment_field` has been reset to null.
+
+## 2026-12-27T12:15:30.681683+00:00
+
+**Started experiment cycle #4** focusing on `voice`.
+
+## 2026-12-27T12:15:30.681853+00:00
+
+**Auto-revert triggered.**
+
+Last 10 videos avg performance: 2.80
+Previous 10 videos avg performance: 15.40
+Drop: 81.8% (threshold: 10%)
+
+`current_experiment_field` has been reset to null.

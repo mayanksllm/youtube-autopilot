@@ -1,7 +1,7 @@
 # YouTube Shorts Weekly Performance Report
 
-**Generated:** 2026-12-26T12:01:56.324935+00:00  
-**Total Videos Analysed:** 22  
+**Generated:** 2026-12-27T12:15:30.681643+00:00  
+**Total Videos Analysed:** 23  
 **Min Sample Size for Comparison:** 10  
 
 > ⚠️ **YouTube Analytics API retention (`averageViewPercentage`) is currently 0.0% across all videos.** Your OAuth token is missing the `yt-analytics.readonly` scope. Re-run `python auth_youtube.py` and `python set_github_secrets.py --sync` to unlock full retention tracking. Until then, view/like composite scoring is used.
@@ -19,7 +19,7 @@ Early signal (top options observed):
 | shocking_metric | 0.0% | 31 | 5 |
 | negative_constraint | 0.0% | 24 | 5 |
 | direct_provocative_question | 0.0% | 10 | 4 |
-| impossible_claim_in_media_res | 0.0% | 5 | 4 |
+| impossible_claim_in_media_res | 0.0% | 6 | 5 |
 
 ## Field: `length_bracket`
 _Insufficient sample size for weights (need 10+ videos per option)._
@@ -30,7 +30,7 @@ Early signal (top options observed):
 |--------|------------|-----------|-------|
 | 40s+ | 0.0% | 38 | 15 |
 | 32-40s | 0.0% | 26 | 4 |
-| 22-32s | 0.0% | 0 | 3 |
+| 22-32s | 0.0% | 2 | 4 |
 
 ## Field: `visual_style`
 _Insufficient sample size for weights (need 10+ videos per option)._
@@ -40,7 +40,7 @@ Early signal (top options observed):
 | Option | Avg View % | Avg Views | Count |
 |--------|------------|-----------|-------|
 | ancient_indian_monolith | 0.0% | 124 | 2 |
-| graphic_novel_neo_noir | 0.0% | 114 | 1 |
+| graphic_novel_neo_noir | 0.0% | 62 | 2 |
 | cinematic_35mm_portra | 0.0% | 26 | 6 |
 | cyberpunk_neon_matrix | 0.0% | 23 | 5 |
 | national_geographic_macro | 0.0% | 17 | 2 |
@@ -49,8 +49,8 @@ Early signal (top options observed):
 
 | Option | Weight | Avg View % | Avg Views | Count |
 |--------|--------|------------|-----------|-------|
-| hi-IN-MadhurNeural | 0.4212 | 0.0% | 35 | 11 |
-| hi-IN-SwaraNeural | 0.3788 | 0.0% | 27 | 11 |
+| hi-IN-MadhurNeural | 0.4434 | 0.0% | 35 | 11 |
+| hi-IN-SwaraNeural | 0.3566 | 0.0% | 26 | 12 |
 
 > **Top performer:** `hi-IN-MadhurNeural` — 0.0% avg view percentage, 35 avg views across 11 videos.
 
@@ -61,7 +61,7 @@ Early signal (top options observed):
 
 | Option | Avg View % | Avg Views | Count |
 |--------|------------|-----------|-------|
-| loop_ending | 0.0% | 31 | 22 |
+| loop_ending | 0.0% | 30 | 23 |
 
 ## Field: `subtitle_style.color_palette`
 _Insufficient sample size for weights (need 10+ videos per option)._
@@ -70,7 +70,7 @@ Early signal (top options observed):
 
 | Option | Avg View % | Avg Views | Count |
 |--------|------------|-----------|-------|
-| white_cyan | 0.0% | 70 | 5 |
+| white_cyan | 0.0% | 60 | 6 |
 | white_green | 0.0% | 24 | 7 |
 | white_yellow | 0.0% | 21 | 6 |
 | yellow_white | 0.0% | 10 | 4 |
@@ -80,7 +80,7 @@ Early signal (top options observed):
 ## Recommended Strategy
 
 - **Exploration rate:** 20%
-- **Experiment cycle:** 3
+- **Experiment cycle:** 4
 - **Current experiment field:** _None (stable mode)_
 
 ## Top 5 Videos by Avg View %
