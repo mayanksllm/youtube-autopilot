@@ -2579,6 +2579,32 @@
         "Stylized graphic novel illustration, high-contrast ink and gouache wash, dramatic comic book angles, gritty cinematic cel shading, vibrant accents, dark moody shadows, vertical 9:16, fetus floating inside warm glowing red liquid",
         "Stylized graphic novel illustration, high-contrast ink and gouache wash, dramatic comic book angles, gritty cinematic cel shading, vibrant accents, dark moody shadows, vertical 9:16, newborn baby eyes opening inside red glowing space"
       ]
+    },
+    {
+      "timestamp": "2026-12-27 17:56:03",
+      "video_id": "Jd6Wk-qTTWQ",
+      "topic": "Ancient Boat Found Buried Deep Underground",
+      "title": "Samundar Se Door Mitti Me Mila Yeh Kya? 🚢 #Shorts",
+      "category": "how_it_actually_works",
+      "hook_format": "classified_declassified_reveal",
+      "visual_style": "3d_anatomical_zackd",
+      "camera_move": "ken_burns_slow_dolly_in",
+      "caption_style": "yellow_white",
+      "voice": "hi_madhur_dynamic",
+      "music_mood": "epic_orchestral_crescendo",
+      "thumbnail_layout": "top_header_banner",
+      "thumbnail_font": "modern_neo_grotesque",
+      "thumbnail_badge": "glowing_brackets",
+      "image_prompts": [
+        "3D medical hyper-detailed cutaway anatomical cross-section of a massive ancient wooden boat buried deep underground, glowing biological nerve pathways, Zack D Films animation style, dramatic studio spotlight, octane 3D render, translucent layers, vertical 9:16, 8k",
+        "3D medical hyper-detailed cutaway cross-section of dry desert earth layers, glowing biological nerve pathways around buried ancient wood, Zack D Films animation style, dramatic studio spotlight, octane 3D render, translucent layers, vertical 9:16, 8k",
+        "3D medical hyper-detailed cutaway cross-section of soil being peeled away, glowing biological nerve pathways revealing an ancient vessel structure, Zack D Films animation style, dramatic studio spotlight, octane 3D render, translucent layers, vertical 9:16, 8k",
+        "3D medical hyper-detailed cutaway cross-section of an underground water channel system, glowing blue biological nerve pathways, Zack D Films animation style, dramatic studio spotlight, octane 3D render, translucent layers, vertical 9:16, 8k",
+        "3D medical hyper-detailed cutaway cross-section showing fluid dynamics flowing through wooden pipes, glowing biological nerve pathways, Zack D Films animation style, dramatic studio spotlight, octane 3D render, translucent layers, vertical 9:16, 8k",
+        "3D medical hyper-detailed cutaway cross-section of ancient builders positioning wood layers underground, glowing biological nerve pathways, Zack D Films animation style, dramatic studio spotlight, octane 3D render, translucent layers, vertical 9:16, 8k",
+        "3D medical hyper-detailed cutaway cross-section of flood water being blocked by subterranean barriers, glowing biological nerve pathways, Zack D Films animation style, dramatic studio spotlight, octane 3D render, translucent layers, vertical 9:16, 8k",
+        "3D medical hyper-detailed cutaway cross-section of a complete underground water engineering dam, glowing biological nerve pathways looping back, Zack D Films animation style, dramatic studio spotlight, octane 3D render, translucent layers, vertical 9:16, 8k"
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2685,7 +2711,8 @@
       "national_geographic_macro",
       "ancient_indian_monolith",
       "cosmic_james_webb_deep_space",
-      "graphic_novel_neo_noir"
+      "graphic_novel_neo_noir",
+      "3d_anatomical_zackd"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2789,7 +2816,8 @@
       "direct_provocative_question",
       "shocking_metric",
       "negative_constraint",
-      "impossible_claim_in_media_res"
+      "impossible_claim_in_media_res",
+      "classified_declassified_reveal"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2893,7 +2921,8 @@
       "ken_burns_slow_dolly_in",
       "dramatic_pull_out_reveal",
       "dynamic_dutch_push",
-      "parallax_subtle_pan_right"
+      "parallax_subtle_pan_right",
+      "ken_burns_slow_dolly_in"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -2997,7 +3026,8 @@
       "yellow_white",
       "white_green",
       "white_yellow",
-      "white_cyan"
+      "white_cyan",
+      "yellow_white"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -3101,7 +3131,8 @@
       "dark_sub_bass_pulse",
       "mysterious_cyber_synth",
       "suspense_ticking_clock",
-      "ancient_tribal_reverberation"
+      "ancient_tribal_reverberation",
+      "epic_orchestral_crescendo"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -3205,7 +3236,8 @@
       "hi_swara_expressive",
       "hi_madhur_dynamic",
       "hi_madhur_dynamic",
-      "hi_swara_expressive"
+      "hi_swara_expressive",
+      "hi_madhur_dynamic"
     ],
     "category": [
       "bizarre_biology_anomalies",
@@ -3309,7 +3341,8 @@
       "deep_ocean_abyss",
       "unexplained_history_enigmas",
       "extreme_physics_space",
-      "dark_psychology_behavior"
+      "dark_psychology_behavior",
+      "how_it_actually_works"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -3413,7 +3446,8 @@
       "lower_third_bar",
       "top_header_banner",
       "split_bottom_contrast",
-      "lower_third_bar"
+      "lower_third_bar",
+      "top_header_banner"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -3517,7 +3551,8 @@
       "cinematic_serif",
       "modern_neo_grotesque",
       "impact_bebas",
-      "cinematic_serif"
+      "cinematic_serif",
+      "modern_neo_grotesque"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -3621,11 +3656,12 @@
       "clean_minimalist",
       "glowing_brackets",
       "caution_hazard_tape",
-      "neon_pill_badge"
+      "neon_pill_badge",
+      "glowing_brackets"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "used_units": 1651
   }
 }
