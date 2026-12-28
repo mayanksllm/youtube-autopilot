@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-27T12:15:30.681643+00:00",
+  "last_updated": "2026-12-28T14:58:33.884269+00:00",
   "min_sample_size": 10,
   "field_weights": {
     "hook_type": {
@@ -8,8 +8,8 @@
       "preliminary": {
         "classified_declassified_reveal": {
           "avg_view_pct": 0.0,
-          "avg_views": 87.2,
-          "count": 4
+          "avg_views": 70.0,
+          "count": 5
         },
         "shocking_metric": {
           "avg_view_pct": 0.0,
@@ -28,7 +28,7 @@
         },
         "impossible_claim_in_media_res": {
           "avg_view_pct": 0.0,
-          "avg_views": 5.8,
+          "avg_views": 6.4,
           "count": 5
         }
       }
@@ -56,8 +56,8 @@
         },
         "22-32s": {
           "avg_view_pct": 0.0,
-          "avg_views": 2.5,
-          "count": 4
+          "avg_views": 2.8,
+          "count": 5
         }
       }
     },
@@ -72,7 +72,7 @@
         },
         "graphic_novel_neo_noir": {
           "avg_view_pct": 0.0,
-          "avg_views": 61.5,
+          "avg_views": 63.0,
           "count": 2
         },
         "cinematic_35mm_portra": {
@@ -96,27 +96,27 @@
       "has_enough_data": true,
       "options": {
         "hi-IN-MadhurNeural": {
-          "weight": 0.4434,
+          "weight": 0.4162,
           "avg_view_pct": 0.0,
-          "avg_views": 34.9,
-          "count": 11
+          "avg_views": 32.1,
+          "count": 12
         },
         "hi-IN-SwaraNeural": {
-          "weight": 0.3566,
+          "weight": 0.3838,
           "avg_view_pct": 0.0,
-          "avg_views": 25.7,
+          "avg_views": 25.9,
           "count": 12
         }
       },
       "preliminary": {
         "hi-IN-MadhurNeural": {
           "avg_view_pct": 0.0,
-          "avg_views": 34.9,
-          "count": 11
+          "avg_views": 32.1,
+          "count": 12
         },
         "hi-IN-SwaraNeural": {
           "avg_view_pct": 0.0,
-          "avg_views": 25.7,
+          "avg_views": 25.9,
           "count": 12
         }
       }
@@ -127,15 +127,15 @@
         "loop_ending": {
           "weight": 0.8,
           "avg_view_pct": 0.0,
-          "avg_views": 30.1,
-          "count": 23
+          "avg_views": 29.0,
+          "count": 24
         }
       },
       "preliminary": {
         "loop_ending": {
           "avg_view_pct": 0.0,
-          "avg_views": 30.1,
-          "count": 23
+          "avg_views": 29.0,
+          "count": 24
         }
       }
     },
@@ -145,7 +145,7 @@
       "preliminary": {
         "white_cyan": {
           "avg_view_pct": 0.0,
-          "avg_views": 59.8,
+          "avg_views": 60.3,
           "count": 6
         },
         "white_green": {
@@ -160,13 +160,13 @@
         },
         "yellow_white": {
           "avg_view_pct": 0.0,
-          "avg_views": 9.8,
-          "count": 4
+          "avg_views": 8.0,
+          "count": 5
         }
       }
     }
   },
   "exploration_rate": 0.2,
-  "experiment_cycle": 4,
+  "experiment_cycle": 5,
   "current_experiment_field": null
 }
