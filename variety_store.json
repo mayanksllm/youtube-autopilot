@@ -2605,6 +2605,32 @@
         "3D medical hyper-detailed cutaway cross-section of flood water being blocked by subterranean barriers, glowing biological nerve pathways, Zack D Films animation style, dramatic studio spotlight, octane 3D render, translucent layers, vertical 9:16, 8k",
         "3D medical hyper-detailed cutaway cross-section of a complete underground water engineering dam, glowing biological nerve pathways looping back, Zack D Films animation style, dramatic studio spotlight, octane 3D render, translucent layers, vertical 9:16, 8k"
       ]
+    },
+    {
+      "timestamp": "2026-12-28 22:07:38",
+      "video_id": "VG2Gt4zdVrk",
+      "topic": "The Real Mars Rock Found In Antarctica",
+      "title": "Mars Ka Pathar Antarctica Par Kaise? ☄️ #Shorts",
+      "category": "high_stakes_heists_scandals",
+      "hook_format": "direct_provocative_question",
+      "visual_style": "investigative_noir_magnates",
+      "camera_move": "dramatic_pull_out_reveal",
+      "caption_style": "white_green",
+      "voice": "hi_swara_expressive",
+      "music_mood": "dark_sub_bass_pulse",
+      "thumbnail_layout": "centered_punch",
+      "thumbnail_font": "impact_bebas",
+      "thumbnail_badge": "caution_hazard_tape",
+      "image_prompts": [
+        "Dark investigative documentary noir aesthetic, atmospheric spotlight cutting through haze, rich charcoal and sepia tones, dramatic rim lighting, 8k vertical 9:16 frozen antarctic ice sheet under night sky",
+        "Dark investigative documentary noir aesthetic, atmospheric spotlight cutting through haze, rich charcoal and sepia tones, dramatic rim lighting, 8k vertical 9:16 green meteorite glowing rock on dark ice",
+        "Dark investigative documentary noir aesthetic, atmospheric spotlight cutting through haze, rich charcoal and sepia tones, dramatic rim lighting, 8k vertical 9:16 scientist examining rock with magnifying glass",
+        "Dark investigative documentary noir aesthetic, atmospheric spotlight cutting through haze, rich charcoal and sepia tones, dramatic rim lighting, 8k vertical 9:16 massive asteroid impact planet explosion in deep space",
+        "Dark investigative documentary noir aesthetic, atmospheric spotlight cutting through haze, rich charcoal and sepia tones, dramatic rim lighting, 8k vertical 9:16 rock floating space debris with red planet background",
+        "Dark investigative documentary noir aesthetic, atmospheric spotlight cutting through haze, rich charcoal and sepia tones, dramatic rim lighting, 8k vertical 9:16 meteor burning atmosphere entry over snowy mountains",
+        "Dark investigative documentary noir aesthetic, atmospheric spotlight cutting through haze, rich charcoal and sepia tones, dramatic rim lighting, 8k vertical 9:16 laboratory microscope gas analysis glowing screen",
+        "Dark investigative documentary noir aesthetic, atmospheric spotlight cutting through haze, rich charcoal and sepia tones, dramatic rim lighting, 8k vertical 9:16 glowing Martian meteorite resting on dark stone table"
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2712,7 +2738,8 @@
       "ancient_indian_monolith",
       "cosmic_james_webb_deep_space",
       "graphic_novel_neo_noir",
-      "3d_anatomical_zackd"
+      "3d_anatomical_zackd",
+      "investigative_noir_magnates"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2817,7 +2844,8 @@
       "shocking_metric",
       "negative_constraint",
       "impossible_claim_in_media_res",
-      "classified_declassified_reveal"
+      "classified_declassified_reveal",
+      "direct_provocative_question"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2922,7 +2950,8 @@
       "dramatic_pull_out_reveal",
       "dynamic_dutch_push",
       "parallax_subtle_pan_right",
-      "ken_burns_slow_dolly_in"
+      "ken_burns_slow_dolly_in",
+      "dramatic_pull_out_reveal"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -3027,7 +3056,8 @@
       "white_green",
       "white_yellow",
       "white_cyan",
-      "yellow_white"
+      "yellow_white",
+      "white_green"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -3132,7 +3162,8 @@
       "mysterious_cyber_synth",
       "suspense_ticking_clock",
       "ancient_tribal_reverberation",
-      "epic_orchestral_crescendo"
+      "epic_orchestral_crescendo",
+      "dark_sub_bass_pulse"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -3237,7 +3268,8 @@
       "hi_madhur_dynamic",
       "hi_madhur_dynamic",
       "hi_swara_expressive",
-      "hi_madhur_dynamic"
+      "hi_madhur_dynamic",
+      "hi_swara_expressive"
     ],
     "category": [
       "bizarre_biology_anomalies",
@@ -3342,7 +3374,8 @@
       "unexplained_history_enigmas",
       "extreme_physics_space",
       "dark_psychology_behavior",
-      "how_it_actually_works"
+      "how_it_actually_works",
+      "high_stakes_heists_scandals"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -3447,7 +3480,8 @@
       "top_header_banner",
       "split_bottom_contrast",
       "lower_third_bar",
-      "top_header_banner"
+      "top_header_banner",
+      "centered_punch"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -3552,7 +3586,8 @@
       "modern_neo_grotesque",
       "impact_bebas",
       "cinematic_serif",
-      "modern_neo_grotesque"
+      "modern_neo_grotesque",
+      "impact_bebas"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -3657,11 +3692,12 @@
       "glowing_brackets",
       "caution_hazard_tape",
       "neon_pill_badge",
-      "glowing_brackets"
+      "glowing_brackets",
+      "caution_hazard_tape"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "used_units": 1651
   }
 }
