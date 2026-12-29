@@ -1,0 +1,19 @@
+{
+  "video_id": "At5J52PvbXk",
+  "topic": "James Webb Spots Ancient Monster Black Hole",
+  "hook_type": "negative_constraint",
+  "script_length_sec": 23.75,
+  "subtitle_style": {
+    "font": "White/Cyan Neon",
+    "color_palette": "white_cyan",
+    "highlight_mode": "word_by_word"
+  },
+  "voice": "hi-IN-SwaraNeural",
+  "visual_style": "cinematic_35mm_portra",
+  "ending_type": "loop_ending",
+  "upload_time_utc": "2026-12-29T19:45:25.527811+00:00",
+  "youtube_video_id": "At5J52PvbXk",
+  "category": "bizarre_biology_anomalies",
+  "music_mood": "suspense_ticking_clock",
+  "camera_move": "dynamic_dutch_push"
+}

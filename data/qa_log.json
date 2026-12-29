@@ -598,5 +598,29 @@
       }
     },
     "failures": []
+  },
+  {
+    "timestamp": "2026-12-29T19:45:21.040811+00:00",
+    "video_path": "/home/runner/work/youtube-autopilot/youtube-autopilot/assets/output/reels_engine_short_1798573368.mp4",
+    "passed": true,
+    "checks": {
+      "duration": {
+        "passed": true,
+        "detail": "OK – 23.8s"
+      },
+      "subtitle_position": {
+        "passed": true,
+        "detail": "OK – 84 subtitle badge(s) checked, all within safe margins"
+      },
+      "hook_frame": {
+        "passed": true,
+        "detail": "OK – brightness=43.5"
+      },
+      "loudness": {
+        "passed": true,
+        "detail": "OK – -14.2 LUFS (target –14 LUFS)"
+      }
+    },
+    "failures": []
   }
 ]

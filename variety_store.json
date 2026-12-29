@@ -2631,6 +2631,31 @@
         "Dark investigative documentary noir aesthetic, atmospheric spotlight cutting through haze, rich charcoal and sepia tones, dramatic rim lighting, 8k vertical 9:16 laboratory microscope gas analysis glowing screen",
         "Dark investigative documentary noir aesthetic, atmospheric spotlight cutting through haze, rich charcoal and sepia tones, dramatic rim lighting, 8k vertical 9:16 glowing Martian meteorite resting on dark stone table"
       ]
+    },
+    {
+      "timestamp": "2026-12-29 19:45:25",
+      "video_id": "At5J52PvbXk",
+      "topic": "James Webb Spots Ancient Monster Black Hole",
+      "title": "NASA ne dhoondha yeh impossible monster #Shorts",
+      "category": "bizarre_biology_anomalies",
+      "hook_format": "negative_constraint",
+      "visual_style": "cinematic_35mm_portra",
+      "camera_move": "dynamic_dutch_push",
+      "caption_style": "white_cyan",
+      "voice": "hi_swara_expressive",
+      "music_mood": "suspense_ticking_clock",
+      "thumbnail_layout": "lower_third_bar",
+      "thumbnail_font": "cinematic_serif",
+      "thumbnail_badge": "clean_minimalist",
+      "image_prompts": [
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16, massive space telescope floating in dark void observing bright distant galaxy",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16, gigantic black hole bending starlight with glowing accretion disk in deep space",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16, swirling colorful cosmic gas clouds in the early universe with bright newborn stars",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16, massive glowing spiral galaxy with an intensely bright center pulling in surrounding matter",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16, astronomer analyzing complex digital data graphs on computer monitors in a dark observatory",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16, massive star collapsing and exploding in a brilliant cosmic supernova blast",
+        "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16, endless starry night sky with glowing constellations looping back into deep cosmos"
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2739,7 +2764,8 @@
       "cosmic_james_webb_deep_space",
       "graphic_novel_neo_noir",
       "3d_anatomical_zackd",
-      "investigative_noir_magnates"
+      "investigative_noir_magnates",
+      "cinematic_35mm_portra"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2845,7 +2871,8 @@
       "negative_constraint",
       "impossible_claim_in_media_res",
       "classified_declassified_reveal",
-      "direct_provocative_question"
+      "direct_provocative_question",
+      "negative_constraint"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2951,7 +2978,8 @@
       "dynamic_dutch_push",
       "parallax_subtle_pan_right",
       "ken_burns_slow_dolly_in",
-      "dramatic_pull_out_reveal"
+      "dramatic_pull_out_reveal",
+      "dynamic_dutch_push"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -3057,7 +3085,8 @@
       "white_yellow",
       "white_cyan",
       "yellow_white",
-      "white_green"
+      "white_green",
+      "white_cyan"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -3163,7 +3192,8 @@
       "suspense_ticking_clock",
       "ancient_tribal_reverberation",
       "epic_orchestral_crescendo",
-      "dark_sub_bass_pulse"
+      "dark_sub_bass_pulse",
+      "suspense_ticking_clock"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -3269,6 +3299,7 @@
       "hi_madhur_dynamic",
       "hi_swara_expressive",
       "hi_madhur_dynamic",
+      "hi_swara_expressive",
       "hi_swara_expressive"
     ],
     "category": [
@@ -3375,7 +3406,8 @@
       "extreme_physics_space",
       "dark_psychology_behavior",
       "how_it_actually_works",
-      "high_stakes_heists_scandals"
+      "high_stakes_heists_scandals",
+      "bizarre_biology_anomalies"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -3481,7 +3513,8 @@
       "split_bottom_contrast",
       "lower_third_bar",
       "top_header_banner",
-      "centered_punch"
+      "centered_punch",
+      "lower_third_bar"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -3587,7 +3620,8 @@
       "impact_bebas",
       "cinematic_serif",
       "modern_neo_grotesque",
-      "impact_bebas"
+      "impact_bebas",
+      "cinematic_serif"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -3693,11 +3727,12 @@
       "caution_hazard_tape",
       "neon_pill_badge",
       "glowing_brackets",
-      "caution_hazard_tape"
+      "caution_hazard_tape",
+      "clean_minimalist"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "used_units": 1651
   }
 }
