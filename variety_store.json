@@ -2656,6 +2656,32 @@
         "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16, massive star collapsing and exploding in a brilliant cosmic supernova blast",
         "Raw candid masterpiece photograph, shot on Kodak Portra 400, 35mm anamorphic lens, Arri Alexa 65 sensor, tack sharp focus, natural film grain, moody chiaroscuro lighting, subtle volumetric dust particles, 8k vertical 9:16, endless starry night sky with glowing constellations looping back into deep cosmos"
       ]
+    },
+    {
+      "timestamp": "2026-12-30 19:13:09",
+      "video_id": "_ztUW6NqSwA",
+      "topic": "AI chatbots secretly rewriting human memories",
+      "title": "AI Bot Rewrites Your Brain 🧠 #Shorts",
+      "category": "unexplained_history_enigmas",
+      "hook_format": "shocking_metric",
+      "visual_style": "ancient_indian_monolith",
+      "camera_move": "smooth_vertical_pedestal",
+      "caption_style": "white_yellow",
+      "voice": "hi_madhur_dynamic",
+      "music_mood": "mysterious_cyber_synth",
+      "thumbnail_layout": "split_bottom_contrast",
+      "thumbnail_font": "modern_neo_grotesque",
+      "thumbnail_badge": "glowing_brackets",
+      "image_prompts": [
+        "Ancient Indian monolithic temple architecture, golden hour sunbeams cutting through carved stone pillars, mystical divine atmosphere, weathered tactile stone textures, photorealistic cinematic lighting, vertical 9:16, 8k",
+        "Ancient Indian monolithic temple architecture, golden hour sunbeams cutting through carved stone pillars, mystical divine atmosphere, weathered tactile stone textures, photorealistic cinematic lighting, vertical 9:16, 8k",
+        "Ancient Indian monolithic temple architecture, golden hour sunbeams cutting through carved stone pillars, mystical divine atmosphere, weathered tactile stone textures, photorealistic cinematic lighting, vertical 9:16, 8k",
+        "Ancient Indian monolithic temple architecture, golden hour sunbeams cutting through carved stone pillars, mystical divine atmosphere, weathered tactile stone textures, photorealistic cinematic lighting, vertical 9:16, 8k",
+        "Ancient Indian monolithic temple architecture, golden hour sunbeams cutting through carved stone pillars, mystical divine atmosphere, weathered tactile stone textures, photorealistic cinematic lighting, vertical 9:16, 8k",
+        "Ancient Indian monolithic temple architecture, golden hour sunbeams cutting through carved stone pillars, mystical divine atmosphere, weathered tactile stone textures, photorealistic cinematic lighting, vertical 9:16, 8k",
+        "Ancient Indian monolithic temple architecture, golden hour sunbeams cutting through carved stone pillars, mystical divine atmosphere, weathered tactile stone textures, photorealistic cinematic lighting, vertical 9:16, 8k",
+        "Ancient Indian monolithic temple architecture, golden hour sunbeams cutting through carved stone pillars, mystical divine atmosphere, weathered tactile stone textures, photorealistic cinematic lighting, vertical 9:16, 8k"
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2765,7 +2791,8 @@
       "graphic_novel_neo_noir",
       "3d_anatomical_zackd",
       "investigative_noir_magnates",
-      "cinematic_35mm_portra"
+      "cinematic_35mm_portra",
+      "ancient_indian_monolith"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2872,7 +2899,8 @@
       "impossible_claim_in_media_res",
       "classified_declassified_reveal",
       "direct_provocative_question",
-      "negative_constraint"
+      "negative_constraint",
+      "shocking_metric"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -2979,7 +3007,8 @@
       "parallax_subtle_pan_right",
       "ken_burns_slow_dolly_in",
       "dramatic_pull_out_reveal",
-      "dynamic_dutch_push"
+      "dynamic_dutch_push",
+      "smooth_vertical_pedestal"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -3086,7 +3115,8 @@
       "white_cyan",
       "yellow_white",
       "white_green",
-      "white_cyan"
+      "white_cyan",
+      "white_yellow"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -3193,7 +3223,8 @@
       "ancient_tribal_reverberation",
       "epic_orchestral_crescendo",
       "dark_sub_bass_pulse",
-      "suspense_ticking_clock"
+      "suspense_ticking_clock",
+      "mysterious_cyber_synth"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -3300,7 +3331,8 @@
       "hi_swara_expressive",
       "hi_madhur_dynamic",
       "hi_swara_expressive",
-      "hi_swara_expressive"
+      "hi_swara_expressive",
+      "hi_madhur_dynamic"
     ],
     "category": [
       "bizarre_biology_anomalies",
@@ -3407,7 +3439,8 @@
       "dark_psychology_behavior",
       "how_it_actually_works",
       "high_stakes_heists_scandals",
-      "bizarre_biology_anomalies"
+      "bizarre_biology_anomalies",
+      "unexplained_history_enigmas"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -3514,7 +3547,8 @@
       "lower_third_bar",
       "top_header_banner",
       "centered_punch",
-      "lower_third_bar"
+      "lower_third_bar",
+      "split_bottom_contrast"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -3621,7 +3655,8 @@
       "cinematic_serif",
       "modern_neo_grotesque",
       "impact_bebas",
-      "cinematic_serif"
+      "cinematic_serif",
+      "modern_neo_grotesque"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -3728,11 +3763,12 @@
       "neon_pill_badge",
       "glowing_brackets",
       "caution_hazard_tape",
-      "clean_minimalist"
+      "clean_minimalist",
+      "glowing_brackets"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "used_units": 1651
   }
 }
