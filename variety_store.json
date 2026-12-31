@@ -2682,6 +2682,31 @@
         "Ancient Indian monolithic temple architecture, golden hour sunbeams cutting through carved stone pillars, mystical divine atmosphere, weathered tactile stone textures, photorealistic cinematic lighting, vertical 9:16, 8k",
         "Ancient Indian monolithic temple architecture, golden hour sunbeams cutting through carved stone pillars, mystical divine atmosphere, weathered tactile stone textures, photorealistic cinematic lighting, vertical 9:16, 8k"
       ]
+    },
+    {
+      "timestamp": "2026-12-31 19:40:20",
+      "video_id": "zMepD7A01U0",
+      "topic": "The World's First AI Robot Sushi Chef",
+      "title": "Robot bana duniya ka sabhi se tez chef 🍣 #Shorts",
+      "category": "extreme_physics_space",
+      "hook_format": "impossible_claim_in_media_res",
+      "visual_style": "cosmic_james_webb_deep_space",
+      "camera_move": "parallax_subtle_pan_right",
+      "caption_style": "yellow_white",
+      "voice": "hi_madhur_dynamic",
+      "music_mood": "epic_orchestral_crescendo",
+      "thumbnail_layout": "top_header_banner",
+      "thumbnail_font": "impact_bebas",
+      "thumbnail_badge": "neon_pill_badge",
+      "image_prompts": [
+        "An advanced robotic arm with a sharp blade slicing fresh salmon sushi with terrifying speed, cinematic macro lens lighting, vertical 9:16, 8k",
+        "Traditional Japanese sushi chef carefully cutting fish with a traditional knife in a traditional kitchen, cinematic lighting, vertical 9:16, 8k",
+        "High tech industrial kitchen automated food preparation machine with metallic arms and glowing digital displays, vertical 9:16, 8k",
+        "Macro shot of a high tech optical camera scanning raw fish texture with glowing laser grids, vertical 9:16, 8k",
+        "Ultra close up of a razor sharp mechanical blade slicing sushi rice and fish with exact laser alignment, vertical 9:16, 8k",
+        "Extreme close up of a diamond coated steel blade reflecting neon blue light, flawless metallic surface, vertical 9:16, 8k",
+        "Sleek futuristic robotic sushi bar operating autonomously with glowing neon accents, modern interior design, vertical 9:16, 8k"
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2792,7 +2817,8 @@
       "3d_anatomical_zackd",
       "investigative_noir_magnates",
       "cinematic_35mm_portra",
-      "ancient_indian_monolith"
+      "ancient_indian_monolith",
+      "cosmic_james_webb_deep_space"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2900,7 +2926,8 @@
       "classified_declassified_reveal",
       "direct_provocative_question",
       "negative_constraint",
-      "shocking_metric"
+      "shocking_metric",
+      "impossible_claim_in_media_res"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -3008,7 +3035,8 @@
       "ken_burns_slow_dolly_in",
       "dramatic_pull_out_reveal",
       "dynamic_dutch_push",
-      "smooth_vertical_pedestal"
+      "smooth_vertical_pedestal",
+      "parallax_subtle_pan_right"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -3116,7 +3144,8 @@
       "yellow_white",
       "white_green",
       "white_cyan",
-      "white_yellow"
+      "white_yellow",
+      "yellow_white"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -3224,7 +3253,8 @@
       "epic_orchestral_crescendo",
       "dark_sub_bass_pulse",
       "suspense_ticking_clock",
-      "mysterious_cyber_synth"
+      "mysterious_cyber_synth",
+      "epic_orchestral_crescendo"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -3332,6 +3362,7 @@
       "hi_madhur_dynamic",
       "hi_swara_expressive",
       "hi_swara_expressive",
+      "hi_madhur_dynamic",
       "hi_madhur_dynamic"
     ],
     "category": [
@@ -3440,7 +3471,8 @@
       "how_it_actually_works",
       "high_stakes_heists_scandals",
       "bizarre_biology_anomalies",
-      "unexplained_history_enigmas"
+      "unexplained_history_enigmas",
+      "extreme_physics_space"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -3548,7 +3580,8 @@
       "top_header_banner",
       "centered_punch",
       "lower_third_bar",
-      "split_bottom_contrast"
+      "split_bottom_contrast",
+      "top_header_banner"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -3656,7 +3689,8 @@
       "modern_neo_grotesque",
       "impact_bebas",
       "cinematic_serif",
-      "modern_neo_grotesque"
+      "modern_neo_grotesque",
+      "impact_bebas"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -3764,11 +3798,12 @@
       "glowing_brackets",
       "caution_hazard_tape",
       "clean_minimalist",
-      "glowing_brackets"
+      "glowing_brackets",
+      "neon_pill_badge"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "used_units": 1651
   }
 }

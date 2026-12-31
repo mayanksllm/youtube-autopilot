@@ -1483,6 +1483,20 @@
       "pinned_comment": "Kya aapko lagta hai AI insaanon ki jagah le lega? 👇",
       "youtube_video_id": "_ztUW6NqSwA",
       "status": "PUBLISHED"
+    },
+    {
+      "id": "REELS_1798746020",
+      "date": "2026-12-31 19:40:20",
+      "project": "AutonomousViralReelsEngine",
+      "topic": "The World's First AI Robot Sushi Chef",
+      "title": "Robot bana duniya ka sabhi se tez chef 🍣 #Shorts",
+      "category": "extreme_physics_space",
+      "duration": "25-42 seconds",
+      "file": "/home/runner/work/youtube-autopilot/youtube-autopilot/assets/output/reels_engine_short_1798745872.mp4",
+      "engine": "MultiTierFailoverCascade",
+      "pinned_comment": "Kya aap robot ke haath ka bana khana khaoge?",
+      "youtube_video_id": "zMepD7A01U0",
+      "status": "PUBLISHED"
     }
   ]
 }
