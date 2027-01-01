@@ -1497,6 +1497,20 @@
       "pinned_comment": "Kya aap robot ke haath ka bana khana khaoge?",
       "youtube_video_id": "zMepD7A01U0",
       "status": "PUBLISHED"
+    },
+    {
+      "id": "REELS_1798832218",
+      "date": "2027-01-01 19:36:58",
+      "project": "AutonomousViralReelsEngine",
+      "topic": "This Strange African Fruit Hacks Your Tongue",
+      "title": "Yeh Phal Khatte Ko Meetha Karde! 🤯 #Shorts",
+      "category": "high_stakes_heists_scandals",
+      "duration": "25-42 seconds",
+      "file": "/home/runner/work/youtube-autopilot/youtube-autopilot/assets/output/reels_engine_short_1798832031.mp4",
+      "engine": "MultiTierFailoverCascade",
+      "pinned_comment": "Kya aapne kabhi ye magic fruit khaya hai? Comments me batao!",
+      "youtube_video_id": "MuuDhHlRCN0",
+      "status": "PUBLISHED"
     }
   ]
 }

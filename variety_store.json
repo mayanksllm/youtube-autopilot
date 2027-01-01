@@ -2707,6 +2707,32 @@
         "Extreme close up of a diamond coated steel blade reflecting neon blue light, flawless metallic surface, vertical 9:16, 8k",
         "Sleek futuristic robotic sushi bar operating autonomously with glowing neon accents, modern interior design, vertical 9:16, 8k"
       ]
+    },
+    {
+      "timestamp": "2027-01-01 19:36:58",
+      "video_id": "MuuDhHlRCN0",
+      "topic": "This Strange African Fruit Hacks Your Tongue",
+      "title": "Yeh Phal Khatte Ko Meetha Karde! 🤯 #Shorts",
+      "category": "high_stakes_heists_scandals",
+      "hook_format": "classified_declassified_reveal",
+      "visual_style": "graphic_novel_neo_noir",
+      "camera_move": "ken_burns_slow_dolly_in",
+      "caption_style": "white_cyan",
+      "voice": "hi_swara_expressive",
+      "music_mood": "ancient_tribal_reverberation",
+      "thumbnail_layout": "lower_third_bar",
+      "thumbnail_font": "cinematic_serif",
+      "thumbnail_badge": "clean_minimalist",
+      "image_prompts": [
+        "Stylized graphic novel cel-shaded shot, extreme close up of a bright yellow lemon being squeezed, dramatic lighting, high contrast ink lines, vibrant colors, dynamic action lines.",
+        "Stylized graphic novel cel-shaded shot, dense tropical African jungle vines hanging down, mysterious deep green shadows, sharp ink outlines, vibrant comic book aesthetic.",
+        "Stylized graphic novel cel-shaded shot, close up of human tongue glowing with digital neon energy lines, tongue hack concept, graphic novel style, high contrast.",
+        "Stylized graphic novel cel-shaded shot, glowing bright red miracle berry on a branch, detailed texture, ink outlines, dynamic comic art style.",
+        "Stylized graphic novel cel-shaded shot, glowing molecular protein structure floating in dark space, comic book science visualization, bright glowing lines.",
+        "Stylized graphic novel cel-shaded shot, microscopic view of sweet receptors locking onto protein molecules, vibrant colors, clean vector ink lines.",
+        "Stylized graphic novel cel-shaded shot, person biting a sour lime with a joyful surprised expression, vibrant neon colors, dramatic comic panel style.",
+        "Stylized graphic novel cel-shaded shot, basket of glowing miracle fruits radiating magical light, dramatic shadows, bold ink strokes, satisfying loop background."
+      ]
     }
   ],
   "replied_comment_ids": {},
@@ -2818,7 +2844,8 @@
       "investigative_noir_magnates",
       "cinematic_35mm_portra",
       "ancient_indian_monolith",
-      "cosmic_james_webb_deep_space"
+      "cosmic_james_webb_deep_space",
+      "graphic_novel_neo_noir"
     ],
     "hook_format": [
       "shocking_metric",
@@ -2927,7 +2954,8 @@
       "direct_provocative_question",
       "negative_constraint",
       "shocking_metric",
-      "impossible_claim_in_media_res"
+      "impossible_claim_in_media_res",
+      "classified_declassified_reveal"
     ],
     "camera_move": [
       "dynamic_dutch_push",
@@ -3036,7 +3064,8 @@
       "dramatic_pull_out_reveal",
       "dynamic_dutch_push",
       "smooth_vertical_pedestal",
-      "parallax_subtle_pan_right"
+      "parallax_subtle_pan_right",
+      "ken_burns_slow_dolly_in"
     ],
     "caption_style": [
       "pure_white_heavy_stroke",
@@ -3145,7 +3174,8 @@
       "white_green",
       "white_cyan",
       "white_yellow",
-      "yellow_white"
+      "yellow_white",
+      "white_cyan"
     ],
     "music_mood": [
       "mysterious_cyber_synth",
@@ -3254,7 +3284,8 @@
       "dark_sub_bass_pulse",
       "suspense_ticking_clock",
       "mysterious_cyber_synth",
-      "epic_orchestral_crescendo"
+      "epic_orchestral_crescendo",
+      "ancient_tribal_reverberation"
     ],
     "voice": [
       "hi_madhur_dynamic",
@@ -3363,7 +3394,8 @@
       "hi_swara_expressive",
       "hi_swara_expressive",
       "hi_madhur_dynamic",
-      "hi_madhur_dynamic"
+      "hi_madhur_dynamic",
+      "hi_swara_expressive"
     ],
     "category": [
       "bizarre_biology_anomalies",
@@ -3472,7 +3504,8 @@
       "high_stakes_heists_scandals",
       "bizarre_biology_anomalies",
       "unexplained_history_enigmas",
-      "extreme_physics_space"
+      "extreme_physics_space",
+      "high_stakes_heists_scandals"
     ],
     "thumbnail_layout": [
       "top_header_banner",
@@ -3581,7 +3614,8 @@
       "centered_punch",
       "lower_third_bar",
       "split_bottom_contrast",
-      "top_header_banner"
+      "top_header_banner",
+      "lower_third_bar"
     ],
     "thumbnail_font": [
       "impact_bebas",
@@ -3690,7 +3724,8 @@
       "impact_bebas",
       "cinematic_serif",
       "modern_neo_grotesque",
-      "impact_bebas"
+      "impact_bebas",
+      "cinematic_serif"
     ],
     "thumbnail_badge": [
       "glowing_brackets",
@@ -3799,11 +3834,12 @@
       "caution_hazard_tape",
       "clean_minimalist",
       "glowing_brackets",
-      "neon_pill_badge"
+      "neon_pill_badge",
+      "clean_minimalist"
     ]
   },
   "quota_tracking": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "used_units": 1651
   }
 }
